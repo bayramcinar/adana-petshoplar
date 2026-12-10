@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Duru Petshop | Çukurova & Ceyhan / Adana</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0d9488;
+      --primary-dark: #115e59;
+      --accent: #f97316;
+      --bg: #f0fdfa;
+      --card: #ffffff;
+      --soft: #ccfbf1;
+      --ink: #1f2937;
+      --muted: #52606d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    h1, h2, h3, .brand-title { font-family: 'Baloo 2', cursive, sans-serif; }
+    a { text-decoration: none; color: inherit; }
+
+    .demo-bar {
+      background: var(--primary-dark);
+      color: #fff;
+      text-align: center;
+      font-size: 0.82rem;
+      padding: 8px 14px;
+    }
+    .demo-bar strong { color: #fde68a; }
+
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+    .nav {
+      max-width: 1140px; margin: 0 auto; padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-title { font-size: 1.4rem; font-weight: 700; color: var(--primary-dark); line-height: 1.05; }
+    .brand small { display: block; font-size: 0.75rem; color: var(--muted); font-weight: 600; }
+    nav { display: flex; gap: 22px; font-weight: 700; font-size: 0.94rem; }
+    nav a:hover { color: var(--primary); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 22px; border-radius: 999px; font-weight: 700; font-size: 0.93rem;
+      border: none; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary {
+      background: var(--primary); color: #fff;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.14);
+    }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { opacity: 0.92; transform: translateY(-2px); }
+    .btn-soft { background: var(--soft); color: var(--primary-dark); }
+
+    .hero {
+      max-width: 1140px; margin: 0 auto; padding: 58px 20px;
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #fff; border: 2px solid var(--soft); color: var(--primary-dark);
+      padding: 7px 15px; border-radius: 999px; font-weight: 700; font-size: 0.84rem;
+      margin-bottom: 18px;
+    }
+    .hero h1 { font-size: clamp(2.1rem, 4.2vw, 3.35rem); line-height: 1.12; color: var(--primary-dark); margin-bottom: 16px; }
+    .hero h1 span { color: var(--primary); }
+    .hero p { color: var(--muted); font-size: 1.05rem; margin-bottom: 26px; max-width: 550px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .quick-card {
+      background: #fff; border-radius: 28px; padding: 28px;
+      box-shadow: 0 20px 44px rgba(0,0,0,0.07);
+      border: 2px solid var(--soft);
+    }
+    .quick-card h3 { font-size: 1.45rem; color: var(--primary-dark); margin-bottom: 6px; }
+    .quick-card .sub { font-size: 0.9rem; color: var(--muted); margin-bottom: 18px; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.84rem; font-weight: 700; margin-bottom: 5px; color: var(--primary-dark); }
+    .field input, .field select {
+      width: 100%; padding: 11px 14px; border-radius: 14px;
+      border: 1.5px solid #e2e8f0; font-family: inherit; font-size: 0.94rem;
+    }
+
+    section { padding: 62px 20px; }
+    .container { max-width: 1140px; margin: 0 auto; }
+    .sec-head { text-align: center; max-width: 640px; margin: 0 auto 36px; }
+    .sec-head small { color: var(--primary); font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; }
+    .sec-head h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); color: var(--primary-dark); margin: 6px 0 8px; }
+    .sec-head p { color: var(--muted); }
+
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--card); border-radius: 24px; padding: 26px;
+      border: 2px solid var(--soft); transition: transform 0.2s;
+    }
+    .card:hover { transform: translateY(-4px); }
+    .card-ico {
+      width: 54px; height: 54px; border-radius: 18px; background: var(--soft);
+      display: grid; place-items: center; font-size: 1.65rem; margin-bottom: 14px;
+    }
+    .card h3 { font-size: 1.25rem; color: var(--primary-dark); margin-bottom: 8px; }
+    .card p { font-size: 0.93rem; color: var(--muted); }
+
+    .contact-wrap {
+      background: #fff; border-radius: 28px; padding: 32px;
+      border: 2px solid var(--soft);
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 22px;
+    }
+    .contact-wrap h4 { font-family: 'Baloo 2', sans-serif; color: var(--primary-dark); font-size: 1.15rem; margin-bottom: 6px; }
+    .contact-wrap p { color: var(--muted); font-size: 0.93rem; }
+
+    footer {
+      background: var(--primary-dark); color: #f8fafc; text-align: center;
+      padding: 28px 20px; font-size: 0.9rem; margin-top: 20px;
+    }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; }
+      nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    🐾 Bu sayfa <strong>Duru Petshop (Çukurova & Ceyhan / Adana)</strong> için özel olarak hazırlanmış örnek web sitesi tasarımıdır.
+  </div>
+
+  <header>
+    <div class="nav">
+      <a href="#" class="brand">
+        <svg width="46" height="46" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="64" height="64" rx="20" fill="#0d9488"/>
+          <path d="M32 14C32 14 20 26 20 35C20 41.6 25.4 47 32 47C38.6 47 44 41.6 44 35C44 26 32 14 32 14Z" fill="#ccfbf1"/>
+          <circle cx="27" cy="34" r="2.6" fill="#0d9488"/>
+          <circle cx="32" cy="30" r="2.8" fill="#f97316"/>
+          <circle cx="37" cy="34" r="2.6" fill="#0d9488"/>
+          <ellipse cx="32" cy="39.5" rx="5.5" ry="4" fill="#0d9488"/>
+        </svg>
+        <div>
+          <div class="brand-title">Duru Petshop</div>
+          <small>Çukurova & Ceyhan'ın Sevimli Pati Durağı</small>
+        </div>
+      </a>
+      <nav>
+        <a href="#urunler">Ürün &amp; Hizmetler</a>
+        <a href="#iletisim">İletişim &amp; Konum</a>
+      </nav>
+      <a class="btn btn-primary" href="https://wa.me/905441242537?text=Merhaba%20Duru%20Petshop%2C%20bilgi%20almak%20istiyorum." target="_blank">💬 WhatsApp</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <div class="pill">🐾 2 Şubeli Güvenilir Petshop • Çukurova & Ceyhan</div>
+        <h1>Patili Dostlarınıza <span>Duru</span> Bir Sevgi ve Taze Mamalar!</h1>
+        <p>Belediye Evleri ve Ceyhan şubelerimizde kedi, köpek, kuş ve akvaryum dostlarınız için en seçkin mamalar, sağlıklı ödüller ve rengarenk aksesuarlar sizi bekliyor.</p>
+        <div class="cta-row">
+          <a href="#urunler" class="btn btn-primary">🐾 Ürünleri İncele</a>
+          <a href="tel:+905441242537" class="btn btn-soft">📞 0544 124 25 37</a>
+        </div>
+      </div>
+
+      <div class="quick-card">
+        <h3>Hızlı WhatsApp Sipariş & Bilgi</h3>
+        <p class="sub">Bilgileri girin, mesajınız tek tıkla WhatsApp'ta açılsın.</p>
+        <form id="quickForm">
+          <div class="field">
+            <label for="cname">Adınız Soyadınız</label>
+            <input id="cname" type="text" placeholder="Örn: Ayşe Demir" required />
+          </div>
+          <div class="field">
+            <label for="ctopic">Konu / Talep</label>
+            <select id="ctopic">
+              <option>Mama / Kum Siparişi</option>
+<option>Stok & Fiyat Sorgulama</option>
+<option>Çukurova Şube Bilgi</option>
+<option>Ceyhan Şube Bilgi</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cnote">Kısa Notunuz</label>
+            <input id="cnote" type="text" placeholder="Örn: Yavru kedi maması veya randevu bilgisi..." required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">💬 WhatsApp ile Gönder</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="urunler">
+      <div class="container">
+        <div class="sec-head">
+          <small>Patili Dostlar İçin</small>
+          <h2>Öne Çıkan Ürün ve Hizmetlerimiz</h2>
+          <p>Dostunuzun mutluluğu ve sağlığı için özenle seçilmiş ürünler mağazamızda.</p>
+        </div>
+        <div class="grid-4">
+          <div class="card">
+            <div class="card-ico">🐱</div>
+            <h3>Kedi Mamaları & Kumları</h3>
+            <p>Kısırlaştırılmış, yavru ve yetişkin kediler için taze kuru/yaş mamalar ve tozsuz kumlar.</p>
+          </div>
+<div class="card">
+            <div class="card-ico">🐶</div>
+            <h3>Köpek Maması & Ödül</h3>
+            <p>Küçük ve büyük ırklar için dengeli beslenme sağlayan premium mamalar ve doğal kemikler.</p>
+          </div>
+<div class="card">
+            <div class="card-ico">🦜</div>
+            <h3>Kuş & Kafes Ürünleri</h3>
+            <p>Muhabbet kuşu, sultan papağanı yemleri, vitaminler ve geniş kafes çeşitleri.</p>
+          </div>
+<div class="card">
+            <div class="card-ico">🎀</div>
+            <h3>Tasma, Oyuncak & Yatak</h3>
+            <p>Yumuşacık kedi-köpek yatakları, dayanıklı tasmalar ve eğlenceli oyuncaklar.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="iletisim" style="padding-top:10px;">
+      <div class="container contact-wrap">
+        <div>
+          <h4>📍 Adresimiz</h4>
+          <p>Belediye Evleri Mah. Hilmi Kürklü Blv. Eren Sit. No:48-3C, Çukurova / Adana</p>
+          <p style="margin-top:8px;font-size:0.86rem;"><strong>Diğer Şube / Hat:</strong> Ceyhan Şubesi: Hükümet Cad. No:32 & Namık Kemal Mah., Ceyhan / Adana (0530 131 67 88)</p>
+        </div>
+        <div>
+          <h4>📞 Telefon</h4>
+          <p><a href="tel:+905441242537"><strong>0544 124 25 37</strong></a></p>
+        </div>
+        <div>
+          <h4>🐾 Ziyaret &amp; Bilgi</h4>
+          <p>Güncel stok, mama çeşitleri ve fiyat bilgisi için bizi arayabilir veya mesaj gönderebilirsiniz.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>Duru Petshop</strong> — Çukurova & Ceyhan / Adana © 2026
+  </footer>
+
+  <script>
+    document.getElementById('quickForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('cname').value.trim();
+      const topic = document.getElementById('ctopic').value;
+      const note = document.getElementById('cnote').value.trim();
+      const msg = `Merhaba Duru Petshop!%0AAdım: ${encodeURIComponent(name)}%0AKonu: ${encodeURIComponent(topic)}%0ANot: ${encodeURIComponent(note)}`; window.open(`https://wa.me/905441242537?text=${msg}`, '_blank');
+    });
+  </script>
+</body>
+</html>

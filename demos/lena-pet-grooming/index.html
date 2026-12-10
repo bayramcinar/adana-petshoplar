@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lena Pet Grooming &amp; Shop | Çukurova, Adana</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --plum: #4c1d95;
+      --plum-soft: #6d28d9;
+      --lavender: #f5f3ff;
+      --gold: #c28e3a;
+      --ivory: #fdfbf7;
+      --ink: #23192d;
+      --muted: #655972;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--ivory);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    h1, h2, h3, .serif { font-family: 'Cormorant Garamond', serif; }
+    a { text-decoration: none; color: inherit; }
+
+    .demo-strip {
+      background: var(--plum);
+      color: #f3e8ff;
+      text-align: center;
+      font-size: 0.82rem;
+      padding: 8px 14px;
+    }
+
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(253, 251, 247, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(76, 29, 149, 0.1);
+    }
+    .nav {
+      max-width: 1140px; margin: 0 auto; padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-title { font-family: 'Cormorant Garamond', serif; font-size: 1.65rem; font-weight: 700; color: var(--plum); line-height: 1; }
+    .brand small { display: block; font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+    nav { display: flex; gap: 26px; font-weight: 500; font-size: 0.95rem; }
+    nav a:hover { color: var(--plum-soft); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 24px; border-radius: 999px; font-weight: 700; font-size: 0.9rem;
+      border: none; cursor: pointer; transition: all 0.2s;
+    }
+    .btn-plum { background: var(--plum); color: #fff; box-shadow: 0 12px 26px rgba(76, 29, 149, 0.22); }
+    .btn-plum:hover { background: var(--plum-soft); transform: translateY(-2px); }
+    .btn-gold { background: var(--gold); color: #fff; }
+    .btn-gold:hover { opacity: 0.92; }
+
+    .hero {
+      max-width: 1140px; margin: 0 auto; padding: 70px 20px;
+      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 46px; align-items: center;
+    }
+    .rating-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--lavender); color: var(--plum); border: 1px solid rgba(109, 40, 217, 0.2);
+      padding: 6px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; margin-bottom: 18px;
+    }
+    .hero h1 { font-size: clamp(2.5rem, 4.6vw, 3.8rem); line-height: 1.05; margin-bottom: 16px; color: var(--ink); }
+    .hero h1 span { color: var(--plum-soft); font-style: italic; }
+    .hero p { color: var(--muted); font-size: 1.04rem; margin-bottom: 28px; }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .studio-card {
+      background: linear-gradient(155deg, #2e1065, #4c1d95);
+      color: #fff; border-radius: 28px; padding: 34px;
+      box-shadow: 0 24px 50px rgba(46, 16, 101, 0.2);
+    }
+    .studio-card .eyebrow { color: #fcd34d; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; }
+    .studio-card h3 { font-size: 2rem; margin: 6px 0 14px; }
+    .menu-list { list-style: none; display: grid; gap: 12px; margin-bottom: 24px; }
+    .menu-list li {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 14px; border-radius: 14px; background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12); font-size: 0.92rem;
+    }
+    .menu-list li span { color: #fde68a; font-weight: 700; font-size: 0.82rem; }
+
+    section { padding: 68px 20px; }
+    .container { max-width: 1140px; margin: 0 auto; }
+    .sec-head { text-align: center; max-width: 620px; margin: 0 auto 42px; }
+    .sec-head small { color: var(--gold); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+    .sec-head h2 { font-size: clamp(2rem, 3.4vw, 2.8rem); margin: 6px 0 8px; }
+    .sec-head p { color: var(--muted); }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+    .card {
+      background: #fff; border-radius: 22px; padding: 28px;
+      border: 1px solid rgba(76, 29, 149, 0.09);
+      box-shadow: 0 10px 26px rgba(35, 25, 45, 0.04);
+    }
+    .card h3 { font-size: 1.55rem; color: var(--plum); margin-bottom: 8px; }
+    .card p { font-size: 0.93rem; color: var(--muted); }
+
+    .faq { max-width: 780px; margin: 0 auto; display: grid; gap: 12px; }
+    details {
+      background: #fff; border: 1px solid rgba(76, 29, 149, 0.12);
+      border-radius: 16px; padding: 16px 20px;
+    }
+    summary { font-weight: 700; cursor: pointer; color: var(--ink); }
+    details p { margin-top: 10px; color: var(--muted); font-size: 0.93rem; }
+
+    .contact-bar {
+      background: var(--lavender); border-radius: 24px; padding: 34px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px;
+      border: 1px solid rgba(109, 40, 217, 0.15);
+    }
+    .contact-bar h4 { color: var(--plum); margin-bottom: 6px; }
+    .contact-bar p { color: var(--muted); font-size: 0.92rem; }
+
+    footer {
+      background: #23192d; color: #c4b5fd; text-align: center; padding: 30px 20px; font-size: 0.88rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; }
+      nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-strip">
+    ✨ Bu sayfa <strong>Lena Pet Grooming &amp; Shop (Huzurevleri / Adana)</strong> için özel olarak hazırlanmış örnek web sitesi tasarımıdır.
+  </div>
+
+  <header>
+    <div class="nav">
+      <a href="#" class="brand">
+        <!-- Custom Lena Wreath + Pet Silhouette SVG Logo -->
+        <svg width="46" height="46" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Lena Pet Grooming Logo">
+          <circle cx="32" cy="32" r="29" fill="#f5f3ff" stroke="#c28e3a" stroke-width="2"/>
+          <circle cx="32" cy="32" r="24" stroke="#4c1d95" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <path d="M23 39C23 32 27 27 32 27C37 27 41 32 41 39C41 42 38 44 32 44C26 44 23 42 23 39Z" fill="#4c1d95"/>
+          <circle cx="24" cy="23" r="3.2" fill="#c28e3a"/>
+          <circle cx="32" cy="20" r="3.5" fill="#c28e3a"/>
+          <circle cx="40" cy="23" r="3.2" fill="#c28e3a"/>
+        </svg>
+        <div>
+          <div class="brand-title">LENA</div>
+          <small>Pet Grooming &amp; Shop</small>
+        </div>
+      </a>
+      <nav>
+        <a href="#grooming">Grooming</a>
+        <a href="#shop">Butik Shop</a>
+        <a href="#sss">S.S.S.</a>
+        <a href="#iletisim">İletişim</a>
+      </nav>
+      <a class="btn btn-plum" href="https://wa.me/905335617328?text=Merhaba%20Lena%20Pet%20Grooming%2C%20randevu%20almak%20istiyorum." target="_blank">Randevu Al</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <div class="rating-pill">⭐ 4.9 / 5.0 Müşteri Memnuniyeti • Huzurevleri / Çukurova</div>
+        <h1>Patili Dostlarınız İçin <span>Butik Grooming</span> &amp; Bakım Deneyimi</h1>
+        <p>
+          Lena Pet Grooming &amp; Shop'ta kedi ve köpekleriniz için ırka özel profesyonel tıraş,
+          spa yıkama, tırnak törpüleme ve özenle seçilmiş petshop ürünleri tek bir zarif stüdyoda buluşuyor.
+        </p>
+        <div class="hero-btns">
+          <a href="https://wa.me/905335617328?text=Merhaba%20Lena%20Pet%20Grooming%2C%20randevu%20ve%20fiyat%20bilgisi%20alabilir%20miyim%3F" target="_blank" class="btn btn-plum">💬 WhatsApp Randevu</a>
+          <a href="https://instagram.com/lenagrooming" target="_blank" class="btn btn-gold">📸 @lenagrooming</a>
+        </div>
+      </div>
+
+      <div class="studio-card" id="grooming">
+        <div class="eyebrow">Signature Grooming Menu</div>
+        <h3>Öne Çıkan Bakımlar</h3>
+        <ul class="menu-list">
+          <li><div>✂️ Irka Özel Köpek &amp; Kedi Tıraşı</div><span>Randevulu</span></li>
+          <li><div>🛁 Profesyonel Banyo, Tarama &amp; Fön</div><span>Spa Bakım</span></li>
+          <li><div>🐾 Tırnak Kesimi, Törpü &amp; Pati Bakımı</div><span>Hijyen</span></li>
+          <li><div>🛍️ Butik Mama &amp; Aksesuar Seçkisi</div><span>Mağazada</span></li>
+        </ul>
+        <a href="tel:+905335617328" class="btn btn-gold" style="width:100%;">📞 Hemen Ara: 0533 561 73 28</a>
+      </div>
+    </section>
+
+    <section id="shop" style="background:#fff; border-top:1px solid rgba(76,29,149,0.08); border-bottom:1px solid rgba(76,29,149,0.08);">
+      <div class="container">
+        <div class="sec-head">
+          <small>Butik Shop &amp; Stüdyo</small>
+          <h2>Temizlik, Özen ve Kalite Bir Arada</h2>
+          <p>Huzurevleri'ndeki stüdyomuzda hem kuaför bakımı hem de günlük petshop ihtiyaçlarınız için yanınızdayız.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Irka Özel Stil Kesim</h3>
+            <p>Tüy yapısını bozmadan, dostunuzun konforunu ve estetiğini öne çıkaran profesyonel kesim teknikleri.</p>
+          </div>
+          <div class="card">
+            <h3>Hijyenik &amp; Sakin Ortam</h3>
+            <p>Her randevu sonrası sterilize edilen çalışma alanı ve hayvan dostu, sabırlı ekip.</p>
+          </div>
+          <div class="card">
+            <h3>Seçkin Petshop Köşesi</h3>
+            <p>Tüy bakım ürünleri, sağlıklı ödül mamaları, şık tasmalar ve günlük temel ihtiyaçlar.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sss">
+      <div class="container">
+        <div class="sec-head">
+          <small>Merak Edilenler</small>
+          <h2>Sıkça Sorulan Sorular</h2>
+        </div>
+        <div class="faq">
+          <details open>
+            <summary>Randevu almadan gelebilir miyim?</summary>
+            <p>Dostlarınızın beklemeden ve stressiz hizmet alabilmesi için randevulu çalışıyoruz. WhatsApp veya telefonla aynı gün uygun saatleri öğrenebilirsiniz.</p>
+          </details>
+          <details>
+            <summary>Bakım işlemi ortalama ne kadar sürer?</summary>
+            <p>Irk, tüy yoğunluğu ve seçilen bakım paketine göre genellikle 1 – 2 saat arasında tamamlanır.</p>
+          </details>
+          <details>
+            <summary>Hassas ciltli kedi ve köpekler için özel ürün kullanılıyor mu?</summary>
+            <p>Evet, işlem öncesinde cilt ve tüy hassasiyetini paylaşmanız halinde uygun dermatolojik şampuanlar tercih edilir.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="iletisim" style="padding-top:10px;">
+      <div class="container contact-bar">
+        <div>
+          <h4>📍 Adres</h4>
+          <p>Huzurevleri Mah. 77203. Sk. (77204 Sk. Cenkçi 2 Apt.) No:6, Çukurova / Adana</p>
+        </div>
+        <div>
+          <h4>📞 Telefon &amp; WhatsApp</h4>
+          <p><a href="tel:+905335617328"><strong>0533 561 73 28</strong></a></p>
+        </div>
+        <div>
+          <h4>📸 Instagram</h4>
+          <p><a href="https://instagram.com/lenagrooming" target="_blank"><strong>@lenagrooming</strong></a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>Lena Pet Grooming &amp; Shop</strong> — Huzurevleri, Çukurova / Adana © 2026
+  </footer>
+</body>
+</html>

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>İlk Pati Pet Kuaför | Anestezisiz Profesyonel Bakım • Adana</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0f172a;
+      --navy-2: #1e293b;
+      --sky: #0284c7;
+      --sky-light: #e0f2fe;
+      --mint: #10b981;
+      --bg: #f8fafc;
+      --white: #ffffff;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--navy);
+      line-height: 1.65;
+    }
+    h1, h2, h3, h4, .brand-name { font-family: 'Outfit', sans-serif; }
+    a { text-decoration: none; color: inherit; }
+
+    .demo-note {
+      background: var(--sky);
+      color: #fff;
+      text-align: center;
+      padding: 8px 16px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .nav {
+      max-width: 1140px; margin: 0 auto; padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-name { font-size: 1.4rem; font-weight: 800; color: var(--navy); line-height: 1.05; }
+    .brand small { display: block; font-size: 0.72rem; color: var(--sky); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+    nav { display: flex; gap: 24px; font-weight: 600; font-size: 0.92rem; color: var(--muted); }
+    nav a:hover { color: var(--sky); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 22px; border-radius: 12px; font-weight: 700; font-size: 0.92rem;
+      border: none; cursor: pointer; transition: all 0.2s;
+    }
+    .btn-primary { background: var(--navy); color: #fff; }
+    .btn-primary:hover { background: var(--sky); transform: translateY(-2px); }
+    .btn-sky { background: var(--sky); color: #fff; }
+    .btn-sky:hover { background: #0369a1; }
+    .btn-ghost { background: #fff; color: var(--navy); border: 1px solid #cbd5e1; }
+    .btn-ghost:hover { border-color: var(--sky); color: var(--sky); }
+
+    /* Hero */
+    .hero {
+      max-width: 1140px; margin: 0 auto; padding: 64px 20px;
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 44px; align-items: center;
+    }
+    .badge-safe {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0;
+      padding: 7px 14px; border-radius: 999px; font-weight: 700; font-size: 0.83rem;
+      margin-bottom: 18px;
+    }
+    .hero h1 { font-size: clamp(2.2rem, 4.2vw, 3.4rem); line-height: 1.12; margin-bottom: 16px; }
+    .hero h1 span { color: var(--sky); }
+    .hero p { color: var(--muted); font-size: 1.05rem; margin-bottom: 26px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
+
+    .stats {
+      display: flex; gap: 28px; flex-wrap: wrap;
+      padding-top: 20px; border-top: 1px solid #e2e8f0;
+    }
+    .stats div strong { display: block; font-family: 'Outfit', sans-serif; font-size: 1.5rem; color: var(--navy); }
+    .stats div span { font-size: 0.82rem; color: var(--muted); }
+
+    .usp-card {
+      background: var(--navy); color: #fff; border-radius: 26px; padding: 32px;
+      box-shadow: 0 24px 50px rgba(15, 23, 42, 0.16);
+    }
+    .usp-card h3 { font-size: 1.5rem; margin-bottom: 12px; color: #38bdf8; }
+    .usp-card p { color: #cbd5e1; font-size: 0.94rem; margin-bottom: 22px; }
+    .usp-list { display: grid; gap: 12px; }
+    .usp-row {
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1);
+      padding: 13px 15px; border-radius: 14px; font-size: 0.9rem;
+    }
+    .usp-row strong { color: #fff; display: block; }
+    .usp-row span { color: #94a3b8; font-size: 0.82rem; }
+
+    section { padding: 68px 20px; }
+    .container { max-width: 1140px; margin: 0 auto; }
+    .head { text-align: center; max-width: 650px; margin: 0 auto 40px; }
+    .head small { color: var(--sky); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+    .head h2 { font-size: clamp(1.8rem, 3vw, 2.45rem); margin: 8px 0 10px; }
+    .head p { color: var(--muted); }
+
+    .steps {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px;
+    }
+    .step {
+      background: #fff; border-radius: 20px; padding: 24px; border: 1px solid #e2e8f0;
+    }
+    .step-num {
+      width: 36px; height: 36px; border-radius: 10px; background: var(--sky-light); color: var(--sky);
+      display: grid; place-items: center; font-weight: 800; font-family: 'Outfit', sans-serif; margin-bottom: 14px;
+    }
+    .step h3 { font-size: 1.15rem; margin-bottom: 6px; }
+    .step p { font-size: 0.9rem; color: var(--muted); }
+
+    .booking-box {
+      background: #fff; border-radius: 24px; padding: 34px; border: 1px solid #e2e8f0;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center;
+      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.05);
+    }
+    .form-row { margin-bottom: 14px; }
+    .form-row label { display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: 6px; }
+    .form-row input, .form-row select {
+      width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid #cbd5e1; font-family: inherit;
+    }
+
+    footer {
+      background: var(--navy); color: #94a3b8; text-align: center; padding: 30px 20px; font-size: 0.88rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero, .booking-box { grid-template-columns: 1fr; }
+      nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-note">
+    ✨ Bu sayfa <strong>İlk Pati Pet Kuaför (Güzelyalı / Adana)</strong> için özel olarak hazırlanmış örnek web sitesi tasarımıdır.
+  </div>
+
+  <header>
+    <div class="nav">
+      <a href="#" class="brand">
+        <!-- Custom İlk Pati Shield + Paw SVG Logo -->
+        <svg width="44" height="44" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="İlk Pati Logo">
+          <path d="M32 4L56 14V31C56 46.5 45.6 56.2 32 60C18.4 56.2 8 46.5 8 31V14L32 4Z" fill="#0f172a"/>
+          <circle cx="22" cy="27" r="4" fill="#38bdf8"/>
+          <circle cx="32" cy="22" r="4.3" fill="#38bdf8"/>
+          <circle cx="42" cy="27" r="4" fill="#38bdf8"/>
+          <path d="M22 39C22 33.8 26.5 31 32 31C37.5 31 42 33.8 42 39C42 42.6 39 44.5 35.5 44.5H28.5C25 44.5 22 42.6 22 39Z" fill="#ffffff"/>
+        </svg>
+        <div>
+          <div class="brand-name">İLK PATİ</div>
+          <small>Anestezisiz Pet Kuaför • Adana</small>
+        </div>
+      </a>
+      <nav>
+        <a href="#anestezisiz">Anestezisiz Bakım</a>
+        <a href="#surec">Nasıl Çalışıyoruz?</a>
+        <a href="#randevu">Randevu Al</a>
+      </nav>
+      <a class="btn btn-primary" href="tel:+905415808903">📞 0541 580 89 03</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <div class="badge-safe">🛡️ %100 Anestezisiz &amp; Doğal Yaklaşım</div>
+        <h1>Dostunuzu <span>Uyutmadan</span>, Güvenle ve Sevgiyle Bakıma Alıyoruz.</h1>
+        <p>
+          Adana Çukurova Turgut Özal Bulvarı'ndaki köklü pet kuaför merkezimiz İlk Pati'de,
+          kedi ve köpekleriniz anestezi kullanılmadan, tecrübeli ekibimiz eşliğinde stressiz bir bakım deneyimi yaşar.
+        </p>
+        <div class="cta-row">
+          <a href="#randevu" class="btn btn-sky">📅 Online Randevu Talebi</a>
+          <a href="https://instagram.com/ilkpati" target="_blank" class="btn btn-ghost">📸 @ilkpati</a>
+        </div>
+        <div class="stats">
+          <div><strong>4.9 ★</strong><span>Harita Müşteri Puanı</span></div>
+          <div><strong>%0 Anestezi</strong><span>Sakin ve doğal tıraş</span></div>
+          <div><strong>Randevulu</strong><span>Beklemeden tam saatinde</span></div>
+        </div>
+      </div>
+
+      <div class="usp-card" id="anestezisiz">
+        <h3>Neden Anestezisiz Pet Kuaför?</h3>
+        <p>Anestezi, sağlıklı hayvanlar için bile gereksiz risk taşır. İlk Pati'de tüm işlemler sabır, tecrübe ve güven ilişkisiyle gerçekleştirilir.</p>
+        <div class="usp-list">
+          <div class="usp-row"><strong>✂️ Makas &amp; Makine Tıraşı</strong><span>Irk standartlarına uygun estetik ve rahatlatıcı kesimler</span></div>
+          <div class="usp-row"><strong>🛁 Hijyenik Banyo &amp; Kurutma</strong><span>Cilt pH'ına uygun dermatolojik pet şampuanları</span></div>
+          <div class="usp-row"><strong>🐾 Tırnak, Kulak &amp; Pati Bakımı</strong><span>Rutin hijyen ve hassas bölge temizliği</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="surec" style="background:#fff; border-top:1px solid #e2e8f0; border-bottom:1px solid #e2e8f0;">
+      <div class="container">
+        <div class="head">
+          <small>Adım Adım Süreç</small>
+          <h2>Randevudan Teslime Şeffaf Bakım</h2>
+          <p>Bekleme stresini önlemek için tamamen randevu sistemiyle çalışıyoruz.</p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">01</div>
+            <h3>Randevu Planlama</h3>
+            <p>Telefon veya WhatsApp üzerinden dostunuzun ırkına göre size özel saat aralığı ayrılır.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">02</div>
+            <h3>Tüy &amp; Hassasiyet Analizi</h3>
+            <p>Kıtık durumu, cilt hassasiyeti ve istediğiniz kesim modeli işlem öncesinde netleştirilir.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">03</div>
+            <h3>Anestezisiz Bakım</h3>
+            <p>Deneyimli kuaförlerimiz tarafından acele etmeden, sakinleştirici ilaçsız bakım uygulanır.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">04</div>
+            <h3>Zamanında Teslim</h3>
+            <p>Dostunuz mis kokulu, tertemiz ve mutlu şekilde tam söz verilen saatte size teslim edilir.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="randevu">
+      <div class="container booking-box">
+        <div>
+          <span class="badge-safe">📍 Güzelyalı / Turgut Özal Bulvarı (Mado Yanı)</span>
+          <h2 style="font-size:2rem;margin-bottom:12px;">Hemen Randevu Talebi Oluşturun</h2>
+          <p style="color:var(--muted);margin-bottom:18px;">
+            Bilgileri doldurduğunuzda WhatsApp hattımıza hazır randevu mesajı iletilir.
+          </p>
+          <p style="font-size:0.92rem;color:var(--muted);">
+            <strong>Adres:</strong> Güzelyalı Mah., Turgut Özal Blv. (Mado yanı), 81056. Sk. Abdulkerim Akray Apt. No:34/C, Çukurova / Adana<br><br>
+            <strong>Telefon:</strong> <a href="tel:+905415808903" style="color:var(--sky);font-weight:700;">0541 580 89 03</a> / <a href="tel:+905438940503" style="color:var(--sky);font-weight:700;">0543 894 05 03</a>
+          </p>
+        </div>
+
+        <form id="ilkPatiForm">
+          <div class="form-row">
+            <label for="owner">Adınız Soyadınız</label>
+            <input id="owner" type="text" placeholder="Örn: Zeynep Kaya" required />
+          </div>
+          <div class="form-row">
+            <label for="pet">Dostunuzun Türü &amp; Irkı</label>
+            <input id="pet" type="text" placeholder="Örn: British Shorthair / Toy Poodle" required />
+          </div>
+          <div class="form-row">
+            <label for="pkg">İstenilen Hizmet</label>
+            <select id="pkg">
+              <option>Makas Tıraşı + Banyo</option>
+              <option>Makine Tıraşı + Banyo</option>
+              <option>Sadece Banyo &amp; Tarama</option>
+              <option>Tırnak Kesimi &amp; Hijyen Bakımı</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-sky" style="width:100%;">💬 WhatsApp'tan Randevu İste</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>İlk Pati Pet Kuaför</strong> — Turgut Özal Bulvarı, Çukurova / Adana © 2026
+  </footer>
+
+  <script>
+    document.getElementById('ilkPatiForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const owner = document.getElementById('owner').value.trim();
+      const pet = document.getElementById('pet').value.trim();
+      const pkg = document.getElementById('pkg').value;
+      const msg = `Merhaba İlk Pati!%0AAdım: ${encodeURIComponent(owner)}%0ADostum: ${encodeURIComponent(pet)}%0AHizmet: ${encodeURIComponent(pkg)}%0AUygun randevu saatlerini öğrenebilir miyim?`;
+      window.open(`https://wa.me/905415808903?text=${msg}`, '_blank');
+    });
+  </script>
+</body>
+</html>

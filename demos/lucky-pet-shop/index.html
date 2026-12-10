@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lucky Pet Shop &amp; Pet Kuaför | Seyhan, Adana</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green-900: #14532d;
+      --green-800: #166534;
+      --green-600: #16a34a;
+      --green-100: #dcfce7;
+      --gold-500: #f59e0b;
+      --gold-400: #fbbf24;
+      --cream: #fffdf7;
+      --warm-bg: #f7f4ec;
+      --ink: #1c241e;
+      --muted: #556258;
+      --radius: 20px;
+      --shadow: 0 18px 40px rgba(20, 83, 45, 0.09);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, .brand-name { font-family: 'Fredoka', sans-serif; }
+    a { text-decoration: none; color: inherit; }
+
+    /* Top bar */
+    .topbar {
+      background: var(--green-900);
+      color: #ecfdf5;
+      font-size: 0.85rem;
+      padding: 8px 20px;
+      text-align: center;
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .topbar span strong { color: var(--gold-400); }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 253, 247, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(22, 101, 52, 0.1);
+    }
+    .nav-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo-text .brand-name {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--green-900);
+      line-height: 1.1;
+    }
+    .logo-text small {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    nav {
+      display: flex;
+      gap: 26px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+    nav a:hover { color: var(--green-600); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.93rem;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--green-800);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(22, 101, 52, 0.25);
+    }
+    .btn-primary:hover { background: var(--green-900); transform: translateY(-2px); }
+    .btn-gold {
+      background: var(--gold-500);
+      color: #1c1917;
+      box-shadow: 0 10px 24px rgba(245, 158, 11, 0.28);
+    }
+    .btn-gold:hover { background: var(--gold-400); transform: translateY(-2px); }
+    .btn-outline {
+      background: #fff;
+      color: var(--green-900);
+      border: 2px solid rgba(22, 101, 52, 0.2);
+    }
+    .btn-outline:hover { border-color: var(--green-800); background: var(--green-100); }
+
+    /* Hero */
+    .hero {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 56px 20px 64px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--green-100);
+      color: var(--green-900);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 4.3vw, 3.45rem);
+      line-height: 1.12;
+      color: var(--green-900);
+      margin-bottom: 18px;
+    }
+    .hero h1 span { color: var(--gold-500); }
+    .hero p {
+      font-size: 1.06rem;
+      color: var(--muted);
+      max-width: 560px;
+      margin-bottom: 28px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+    .trust-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      max-width: 520px;
+    }
+    .trust-item {
+      background: #fff;
+      border: 1px solid rgba(22, 101, 52, 0.1);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .trust-item strong { display: block; color: var(--green-900); font-size: 1.05rem; }
+    .trust-item span { font-size: 0.78rem; color: var(--muted); }
+
+    /* Hero Visual Card */
+    .hero-card {
+      background: linear-gradient(145deg, var(--green-800), var(--green-900));
+      color: #fff;
+      border-radius: 28px;
+      padding: 30px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: rgba(251, 191, 36, 0.16);
+      top: -80px;
+      right: -70px;
+    }
+    .hero-card-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .hero-card h3 { font-size: 1.65rem; margin-bottom: 10px; }
+    .hero-card p { color: #d1fae5; font-size: 0.93rem; margin-bottom: 22px; }
+    .pet-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .pet-chip {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 12px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Sections */
+    section { padding: 68px 20px; }
+    .container { max-width: 1180px; margin: 0 auto; }
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 40px;
+    }
+    .section-head .eyebrow {
+      color: var(--green-600);
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .section-head h2 {
+      font-size: clamp(1.8rem, 3vw, 2.45rem);
+      color: var(--green-900);
+      margin: 8px 0 10px;
+    }
+    .section-head p { color: var(--muted); }
+
+    /* Filterable Catalog */
+    .alt-bg { background: var(--warm-bg); }
+    .filter-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+    .tab-btn {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(22, 101, 52, 0.18);
+      background: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--green-900);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--green-800);
+      color: #fff;
+      border-color: var(--green-800);
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+    }
+    .card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 24px;
+      border: 1px solid rgba(22, 101, 52, 0.08);
+      box-shadow: 0 10px 26px rgba(0,0,0,0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s;
+    }
+    .card:hover { transform: translateY(-4px); }
+    .card-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--green-100);
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      margin-bottom: 14px;
+    }
+    .card h3 { font-size: 1.2rem; color: var(--green-900); margin-bottom: 8px; }
+    .card p { font-size: 0.92rem; color: var(--muted); margin-bottom: 18px; }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px dashed rgba(22, 101, 52, 0.15);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--green-800);
+    }
+    .card-footer a {
+      background: var(--green-100);
+      padding: 6px 12px;
+      border-radius: 999px;
+      color: var(--green-900);
+    }
+    .card-footer a:hover { background: var(--green-800); color: #fff; }
+
+    /* Grooming + Quick Order */
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .panel {
+      background: #fff;
+      border-radius: 24px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(22, 101, 52, 0.08);
+    }
+    .panel h3 { font-size: 1.5rem; color: var(--green-900); margin-bottom: 12px; }
+    .feature-list { list-style: none; display: grid; gap: 14px; margin-top: 18px; }
+    .feature-list li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: var(--warm-bg);
+      padding: 14px;
+      border-radius: 14px;
+    }
+    .form-group { margin-bottom: 14px; }
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-bottom: 6px;
+      color: var(--green-900);
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(22, 101, 52, 0.22);
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+
+    /* Location & Footer */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    .contact-box {
+      background: #fff;
+      border-radius: 18px;
+      padding: 22px;
+      border: 1px solid rgba(22, 101, 52, 0.1);
+    }
+    .contact-box h4 { color: var(--green-900); margin-bottom: 6px; font-size: 1.05rem; }
+    .contact-box p { color: var(--muted); font-size: 0.92rem; }
+
+    footer {
+      background: var(--green-900);
+      color: #d1fae5;
+      padding: 34px 20px;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+    .demo-banner {
+      background: #fef3c7;
+      color: #78350f;
+      text-align: center;
+      font-size: 0.82rem;
+      padding: 8px 14px;
+      font-weight: 600;
+    }
+
+    @media (max-width: 860px) {
+      .hero, .split { grid-template-columns: 1fr; }
+      nav { display: none; }
+      .trust-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">
+    ✨ Bu sayfa <strong>Lucky Pet Shop &amp; Pet Kuaför (luckypetshop.com.tr)</strong> için özel olarak hazırlanmış örnek web sitesi tasarımıdır.
+  </div>
+
+  <div class="topbar">
+    <span>📍 Reşatbey Mah., Şairler Parkı İçi (Muhtarlık Yanı) — <strong>Seyhan / Adana</strong></span>
+    <span>🕒 Her Gün Açık: <strong>09:00 – 21:00</strong></span>
+    <span>📞 <strong>0501 651 46 01</strong></span>
+  </div>
+
+  <header>
+    <div class="nav-wrap">
+      <a href="#" class="logo">
+        <!-- Custom Lucky Pet Shop SVG Logo: Four-leaf clover + Paw -->
+        <svg width="46" height="46" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Lucky Pet Shop Logo">
+          <rect width="64" height="64" rx="18" fill="#166534"/>
+          <circle cx="24" cy="23" r="8" fill="#4ade80"/>
+          <circle cx="40" cy="23" r="8" fill="#4ade80"/>
+          <circle cx="24" cy="39" r="8" fill="#4ade80"/>
+          <circle cx="40" cy="39" r="8" fill="#4ade80"/>
+          <circle cx="32" cy="34" r="7.5" fill="#fbbf24"/>
+          <circle cx="25" cy="25" r="3" fill="#fff"/>
+          <circle cx="32" cy="22" r="3" fill="#fff"/>
+          <circle cx="39" cy="25" r="3" fill="#fff"/>
+          <path d="M32 45C32 51 29 55 25 56" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+        <div class="logo-text">
+          <div class="brand-name">Lucky Pet Shop</div>
+          <small>Pet Market &amp; Pet Kuaför • Adana</small>
+        </div>
+      </a>
+      <nav>
+        <a href="#urunler">Ürünler</a>
+        <a href="#kuafor">Pet Kuaför</a>
+        <a href="#siparis">Hızlı Sipariş</a>
+        <a href="#iletisim">İletişim</a>
+      </nav>
+      <a class="btn btn-primary" href="https://wa.me/905016514601?text=Merhaba%20Lucky%20Pet%20Shop%2C%20bilgi%20almak%20istiyorum." target="_blank">
+        💬 WhatsApp'tan Yaz
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <div class="pill">🍀 Reşatbey'in Şanslı Patileri İçin • Pet Dostu Mağaza</div>
+        <h1>Patili Dostlarınız İçin <span>Sağlıklı Mama</span>, Aksesuar ve Kuaför Tek Adreste!</h1>
+        <p>
+          Seyhan Reşatbey Şairler Parkı içerisinde; kedi, köpek, kuş, balık ve kemirgen dostlarınız için
+          en kaliteli mamalar, akvaryum ürünleri ve şefkatli pet kuaför hizmeti haftanın 7 günü yanınızda.
+        </p>
+        <div class="hero-actions">
+          <a href="#siparis" class="btn btn-primary">🐾 Randevu / Sipariş Oluştur</a>
+          <a href="#urunler" class="btn btn-outline">Ürün Gruplarını İncele</a>
+        </div>
+        <div class="trust-row">
+          <div class="trust-item">
+            <strong>09:00 – 21:00</strong>
+            <span>Haftanın 7 günü açık</span>
+          </div>
+          <div class="trust-item">
+            <strong>Adana İçi Teslimat</strong>
+            <span>Hızlı kapıya gönderim</span>
+          </div>
+          <div class="trust-item">
+            <strong>Pet Dostu Mağaza</strong>
+            <span>Dostunuzla gelebilirsiniz</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-card-badge">✨ luckypetshop.com.tr — Yeni Web Vitrini</div>
+        <h3>Park Gezintisinde Uğrayın!</h3>
+        <p>Şairler Parkı'nda yürüyüş yaparken dostunuzla birlikte mağazamıza uğrayabilir, mamaları ve aksesuarları yerinde inceleyebilirsiniz.</p>
+        <div class="pet-grid">
+          <div class="pet-chip">🐱 Kedi Maması &amp; Kum</div>
+          <div class="pet-chip">🐶 Köpek Maması &amp; Tasma</div>
+          <div class="pet-chip">✂️ Pet Kuaför &amp; Bakım</div>
+          <div class="pet-chip">🐠 Akvaryum &amp; Kuş Yemleri</div>
+        </div>
+        <a class="btn btn-gold" style="width:100%;" href="tel:+905016514601">📞 Hemen Ara: 0501 651 46 01</a>
+      </div>
+    </section>
+
+    <section id="urunler" class="alt-bg">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Zengin Ürün Çeşitliliği</div>
+          <h2>Tüm Evcil Dostlarınız İçin Özenle Seçildi</h2>
+          <p>Kategoriye göre filtreleyin, aradığınız ürün için tek tıkla WhatsApp'tan anlık stok ve fiyat bilgisi alın.</p>
+        </div>
+
+        <div class="filter-tabs" role="tablist">
+          <button class="tab-btn active" data-cat="all">Tümü</button>
+          <button class="tab-btn" data-cat="kedi">🐱 Kedi</button>
+          <button class="tab-btn" data-cat="kopek">🐶 Köpek</button>
+          <button class="tab-btn" data-cat="kus-balik">🦜 Kuş &amp; Akvaryum</button>
+          <button class="tab-btn" data-cat="aksesuar">🎀 Aksesuar &amp; Bakım</button>
+        </div>
+
+        <div class="cards" id="catalog">
+          <article class="card" data-cat="kedi">
+            <div>
+              <div class="card-icon">🐱</div>
+              <h3>Kedi Kuru &amp; Yaş Mamaları</h3>
+              <p>Yavru, yetişkin, kısırlaştırılmış ve hassas kediler için seçkin markaların taze stok mamaları.</p>
+            </div>
+            <div class="card-footer">
+              <span>Stokta Mevcut</span>
+              <a href="https://wa.me/905016514601?text=Merhaba%2C%20kedi%20mamas%C4%B1%20stok%20ve%20fiyat%20bilgisi%20alabilir%20miyim%3F" target="_blank">Stok Sor →</a>
+            </div>
+          </article>
+
+          <article class="card" data-cat="kopek">
+            <div>
+              <div class="card-icon">🐶</div>
+              <h3>Köpek Mamaları &amp; Ödüller</h3>
+              <p>Küçük, orta ve büyük ırk köpekler için yüksek proteinli kuru mamalar, doğal kemikler ve ödül atıştırmalıkları.</p>
+            </div>
+            <div class="card-footer">
+              <span>Stokta Mevcut</span>
+              <a href="https://wa.me/905016514601?text=Merhaba%2C%20k%C3%B6pek%20mamas%C4%B1%20stok%20ve%20fiyat%20bilgisi%20alabilir%20miyim%3F" target="_blank">Stok Sor →</a>
+            </div>
+          </article>
+
+          <article class="card" data-cat="kus-balik">
+            <div>
+              <div class="card-icon">🐠</div>
+              <h3>Akvaryum &amp; Balık Ürünleri</h3>
+              <p>Akvaryum filtreleri, ısıtıcılar, su düzenleyiciler, dekorlar ve tüm süs balıkları için kaliteli yemler.</p>
+            </div>
+            <div class="card-footer">
+              <span>Mağazada &amp; Sipariş</span>
+              <a href="https://wa.me/905016514601?text=Merhaba%2C%20akvaryum%20%C3%BCr%C3%BCnleri%20hakk%C4%B1nda%20bilgi%20alabilir%20miyim%3F" target="_blank">Stok Sor →</a>
+            </div>
+          </article>
+
+          <article class="card" data-cat="kus-balik">
+            <div>
+              <div class="card-icon">🦜</div>
+              <h3>Kuş &amp; Kemirgen Yaşam Alanı</h3>
+              <p>Muhabbet kuşu, papağan ve hamsterlar için vitaminli yemler, kafesler, talaş ve eğlenceli oyuncaklar.</p>
+            </div>
+            <div class="card-footer">
+              <span>Stokta Mevcut</span>
+              <a href="https://wa.me/905016514601?text=Merhaba%2C%20ku%C5%9F%20ve%20kemirgen%20%C3%BCr%C3%BCnleri%20hakk%C4%B1nda%20bilgi%20alabilir%20miyim%3F" target="_blank">Stok Sor →</a>
+            </div>
+          </article>
+
+          <article class="card" data-cat="aksesuar">
+            <div>
+              <div class="card-icon">🎀</div>
+              <h3>Tasmalar, Kıyafet &amp; Oyuncaklar</h3>
+              <p>Göğüs tasmaları, gezdirme kayışları, mevsimlik pet kıyafetleri, kedi tırmalama tahtaları ve taşıma çantaları.</p>
+            </div>
+            <div class="card-footer">
+              <span>Yeni Sezon</span>
+              <a href="https://wa.me/905016514601?text=Merhaba%2C%20tasma%20ve%20aksesuar%20%C3%A7e%C5%9Fitleri%20hakk%C4%B1nda%20bilgi%20alabilir%20miyim%3F" target="_blank">Stok Sor →</a>
+            </div>
+          </article>
+
+          <article class="card" data-cat="kedi">
+            <div>
+              <div class="card-icon">🧼</div>
+              <h3>Kedi Kumu &amp; Hijyen Ürünleri</h3>
+              <p>Tozsuz bentonit, aktif karbonlu ve doğal çam kedi kumları; şampuanlar, taraklar ve koku gidericiler.</p>
+            </div>
+            <div class="card-footer">
+              <span>Adana İçi Teslimat</span>
+              <a href="https://wa.me/905016514601?text=Merhaba%2C%20kedi%20kumu%20sipari%C5%9Fi%20vermek%20istiyorum." target="_blank">Sipariş Ver →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="kuafor">
+      <div class="container split">
+        <div class="panel">
+          <div class="eyebrow" style="color:var(--green-600);font-weight:700;font-size:0.82rem;text-transform:uppercase;">Pet Kuaför Hizmeti</div>
+          <h3>Dostunuz İçin Şefkatli &amp; Hijyenik Bakım</h3>
+          <p style="color:var(--muted);">
+            Reşatbey'deki mağazamızda kedi ve köpekleriniz için stres yaratmadan, hijyenik koşullarda bakım ve tıraş hizmeti sunuyoruz.
+          </p>
+          <ul class="feature-list">
+            <li><span>✂️</span><div><strong>Irka Özel Tıraş &amp; Tarama</strong><br><small style="color:var(--muted);">Tüy yapısına uygun makas ve makine kesimi, kıtık açma.</small></div></li>
+            <li><span>🛁</span><div><strong>Banyo &amp; Kurutma</strong><br><small style="color:var(--muted);">Cilt dostu pet şampuanları ile rahatlatıcı yıkama.</small></div></li>
+            <li><span>🐾</span><div><strong>Tırnak Kesimi &amp; Temel Bakım</strong><br><small style="color:var(--muted);">Pati, kulak ve göz çevresi hijyen bakımı.</small></div></li>
+          </ul>
+        </div>
+
+        <div class="panel" id="siparis">
+          <h3>Hızlı WhatsApp Randevu &amp; Sipariş</h3>
+          <p style="color:var(--muted);font-size:0.92rem;margin-bottom:16px;">Formu doldurun, mesajınız otomatik olarak WhatsApp'ta hazır açılsın.</p>
+          <form id="waForm">
+            <div class="form-group">
+              <label for="name">Adınız Soyadınız</label>
+              <input id="name" type="text" placeholder="Örn: Ahmet Yılmaz" required />
+            </div>
+            <div class="form-group">
+              <label for="service">Talep Türü</label>
+              <select id="service">
+                <option value="Mama / Ürün Siparişi (Adana İçi Teslimat)">Mama / Ürün Siparişi (Adana İçi Teslimat)</option>
+                <option value="Pet Kuaför Randevusu">Pet Kuaför Randevusu</option>
+                <option value="Stok & Fiyat Bilgisi">Stok &amp; Fiyat Bilgisi</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="note">Dostunuzun Cinsi / Ürün Notu</label>
+              <textarea id="note" rows="3" placeholder="Örn: 2 kg kısır kedi maması veya Poodle tıraş randevusu..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">💬 WhatsApp ile Gönder</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="iletisim" class="alt-bg">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Bize Ulaşın</div>
+          <h2>Reşatbey Şairler Parkı'ndayız</h2>
+          <p>Haftanın her günü mağazamıza bekleriz.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-box">
+            <h4>📍 Adres</h4>
+            <p>Reşatbey Mah., Stadyum Cad. / 62029. Sk., Şairler Parkı İçi (Reşatbey Muhtarlık Yanı), Seyhan / Adana</p>
+          </div>
+          <div class="contact-box">
+            <h4>📞 Telefon &amp; WhatsApp</h4>
+            <p><a href="tel:+905016514601">0501 651 46 01</a><br><a href="tel:+905352065972">0535 206 59 72</a></p>
+          </div>
+          <div class="contact-box">
+            <h4>🕒 Çalışma Saatleri</h4>
+            <p>Pazartesi – Pazar<br><strong>09:00 – 21:00</strong></p>
+          </div>
+          <div class="contact-box">
+            <h4>📱 Sosyal Medya &amp; E-posta</h4>
+            <p>Instagram: <a href="https://instagram.com/luckypetshop001" target="_blank"><strong>@luckypetshop001</strong></a><br>volkan@luckypetshop.com.tr</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>Lucky Pet Shop &amp; Pet Kuaför</strong> — Seyhan / Adana • Tüm Hakları Saklıdır © 2026
+  </footer>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab-btn');
+    const cards = document.querySelectorAll('#catalog .card');
+    tabs.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabs.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const cat = btn.dataset.cat;
+        cards.forEach(card => {
+          card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'flex' : 'none';
+        });
+      });
+    });
+
+    document.getElementById('waForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const service = document.getElementById('service').value;
+      const note = document.getElementById('note').value.trim();
+      const text = `Merhaba Lucky Pet Shop!%0AAdım: ${encodeURIComponent(name)}%0ATalep: ${encodeURIComponent(service)}%0ADetay: ${encodeURIComponent(note)}`;
+      window.open(`https://wa.me/905016514601?text=${text}`, '_blank');
+    });
+  </script>
+</body>
+</html>

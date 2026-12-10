@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Senna Pet Kuaför &amp; Petshop | Çukurova, Adana</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --rose-700: #9f1239;
+      --rose-600: #be123c;
+      --rose-100: #ffe4e6;
+      --blush: #fff5f6;
+      --sand: #faf6f2;
+      --espresso: #29201d;
+      --muted: #6c5d58;
+      --white: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--espresso);
+      background: var(--white);
+      line-height: 1.65;
+    }
+    h1, h2, h3, .serif { font-family: 'Playfair Display', serif; }
+    a { text-decoration: none; color: inherit; }
+
+    .demo-bar {
+      background: var(--espresso);
+      color: #fde68a;
+      text-align: center;
+      font-size: 0.82rem;
+      padding: 8px 16px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(159, 18, 57, 0.1);
+    }
+    .nav {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 15px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--rose-700); line-height: 1.1; }
+    .brand-sub { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+    nav { display: flex; gap: 26px; font-weight: 600; font-size: 0.92rem; }
+    nav a:hover { color: var(--rose-600); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-rose { background: var(--rose-700); color: #fff; box-shadow: 0 10px 24px rgba(159, 18, 57, 0.24); }
+    .btn-rose:hover { background: var(--rose-600); transform: translateY(-2px); }
+    .btn-soft { background: var(--rose-100); color: var(--rose-700); }
+    .btn-soft:hover { background: #fecdd3; }
+
+    /* Hero */
+    .hero-wrap {
+      background: linear-gradient(135deg, var(--blush) 0%, var(--sand) 100%);
+      border-bottom: 1px solid rgba(159, 18, 57, 0.08);
+    }
+    .hero {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 64px 20px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .kicker {
+      display: inline-block;
+      color: var(--rose-700);
+      background: #fff;
+      border: 1px solid rgba(159, 18, 57, 0.18);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.2vw, 3.35rem);
+      line-height: 1.15;
+      color: var(--espresso);
+      margin-bottom: 18px;
+    }
+    .hero h1 em { color: var(--rose-700); font-style: italic; }
+    .hero p { color: var(--muted); font-size: 1.04rem; margin-bottom: 28px; max-width: 540px; }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    /* Interactive Booking Card in Hero */
+    .booking-card {
+      background: #fff;
+      border-radius: 26px;
+      padding: 28px;
+      box-shadow: 0 22px 46px rgba(41, 32, 29, 0.09);
+      border: 1px solid rgba(159, 18, 57, 0.1);
+    }
+    .booking-card h3 { font-size: 1.45rem; color: var(--rose-700); margin-bottom: 6px; }
+    .booking-card .sub { font-size: 0.88rem; color: var(--muted); margin-bottom: 18px; }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .chip {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(159, 18, 57, 0.2);
+      background: var(--blush);
+      color: var(--espresso);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--rose-700); color: #fff; border-color: var(--rose-700); }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 5px; color: var(--espresso); }
+    .field input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(41, 32, 29, 0.18);
+      font-family: inherit;
+    }
+
+    /* Sections */
+    section { padding: 70px 20px; }
+    .container { max-width: 1140px; margin: 0 auto; }
+    .sec-title { text-align: center; max-width: 640px; margin: 0 auto 42px; }
+    .sec-title span { color: var(--rose-700); font-weight: 700; font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase; }
+    .sec-title h2 { font-size: clamp(1.85rem, 3vw, 2.5rem); margin: 8px 0 10px; }
+    .sec-title p { color: var(--muted); }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
+    .service-card {
+      background: var(--sand);
+      border-radius: 22px;
+      padding: 28px;
+      border: 1px solid rgba(159, 18, 57, 0.08);
+      transition: transform 0.2s;
+    }
+    .service-card:hover { transform: translateY(-4px); }
+    .icon-circle {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: #fff;
+      display: grid; place-items: center;
+      font-size: 1.4rem;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 18px rgba(159, 18, 57, 0.1);
+    }
+    .service-card h3 { font-size: 1.28rem; margin-bottom: 8px; color: var(--espresso); }
+    .service-card p { font-size: 0.92rem; color: var(--muted); }
+
+    .why-band {
+      background: var(--espresso);
+      color: #fff;
+      border-radius: 28px;
+      padding: 42px 34px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+    .why-item strong { display: block; font-size: 1.15rem; color: #fda4af; margin-bottom: 6px; }
+    .why-item p { font-size: 0.9rem; color: #e7e5e4; }
+
+    .contact-strip {
+      background: var(--blush);
+      border-radius: 24px;
+      padding: 34px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      border: 1px solid rgba(159, 18, 57, 0.12);
+    }
+    .contact-strip h4 { color: var(--rose-700); margin-bottom: 6px; }
+    .contact-strip p { font-size: 0.92rem; color: var(--muted); }
+
+    footer {
+      background: var(--espresso);
+      color: #d6d3d1;
+      text-align: center;
+      padding: 30px 20px;
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; }
+      nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    ✨ Bu sayfa <strong>Senna Pet Kuaför &amp; Petshop (Çukurova / Adana)</strong> için özel olarak hazırlanmış örnek web sitesi tasarımıdır.
+  </div>
+
+  <header>
+    <div class="nav">
+      <a href="#" class="brand">
+        <!-- Custom Senna Boutique SVG Logo -->
+        <svg width="46" height="46" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Senna Pet Kuaför Logo">
+          <circle cx="32" cy="32" r="30" fill="#fff5f6" stroke="#9f1239" stroke-width="2.5"/>
+          <path d="M32 45C32 45 19 37.5 19 28.5C19 24.4 22.1 21.5 25.8 21.5C28.3 21.5 30.5 22.9 32 25C33.5 22.9 35.7 21.5 38.2 21.5C41.9 21.5 45 24.4 45 28.5C45 37.5 32 45 32 45Z" fill="#be123c"/>
+          <circle cx="24" cy="17" r="3" fill="#9f1239"/>
+          <circle cx="32" cy="14" r="3.2" fill="#9f1239"/>
+          <circle cx="40" cy="17" r="3" fill="#9f1239"/>
+        </svg>
+        <div>
+          <div class="brand-title">Senna Pet Kuaför</div>
+          <div class="brand-sub">&amp; Butik Petshop • Çukurova</div>
+        </div>
+      </a>
+      <nav>
+        <a href="#hizmetler">Hizmetler</a>
+        <a href="#neden-biz">Neden Senna?</a>
+        <a href="#petshop">Petshop</a>
+        <a href="#iletisim">İletişim</a>
+      </nav>
+      <a class="btn btn-rose" href="https://wa.me/905362609367?text=Merhaba%20Senna%20Pet%20Kuaf%C3%B6r%2C%20randevu%20almak%20istiyorum." target="_blank">Randevu Al</a>
+    </div>
+  </header>
+
+  <div class="hero-wrap">
+    <section class="hero">
+      <div>
+        <span class="kicker">🌸 Toros Mah. Hayal Park Civarı • Çukurova / Adana</span>
+        <h1>Patili Dostlarınız İçin <em>Şefkatli</em> ve Hijyenik Bakım Salonu</h1>
+        <p>
+          Senna Pet Kuaför &amp; Petshop'ta kedi ve köpekleriniz için ırka özel makas/makine kesimi,
+          spa banyo, tırnak-kulak bakımı ve seçkin petshop ürünleri bir arada. Sabırlı yaklaşım,
+          tam zamanında teslim ve kolay otopark rahatlığı!
+        </p>
+        <div class="hero-btns">
+          <a href="#hizmetler" class="btn btn-rose">Bakım Paketlerini Gör</a>
+          <a href="https://instagram.com/sennapetkuafor" target="_blank" class="btn btn-soft">📸 @sennapetkuafor</a>
+        </div>
+      </div>
+
+      <div class="booking-card">
+        <h3>Hızlı Randevu Oluştur</h3>
+        <p class="sub">Dostunuzu ve istediğiniz hizmeti seçin, tek tıkla WhatsApp randevu mesajı gönderin.</p>
+
+        <div class="field">
+          <label>Dostunuzun Türü</label>
+          <div class="pill-group" id="petType">
+            <button type="button" class="chip active" data-val="Kedi">🐱 Kedi</button>
+            <button type="button" class="chip" data-val="Küçük Irk Köpek">🐶 Küçük Irk</button>
+            <button type="button" class="chip" data-val="Orta/Büyük Irk Köpek">🐕 Orta / Büyük Irk</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Bakım Hizmeti</label>
+          <div class="pill-group" id="serviceType">
+            <button type="button" class="chip active" data-val="Irka Özel Tıraş + Banyo">✂️ Tıraş + Banyo</button>
+            <button type="button" class="chip" data-val="Spa Banyo & Fön">🛁 Banyo &amp; Fön</button>
+            <button type="button" class="chip" data-val="Tırnak & Kulak Bakımı">🐾 Tırnak &amp; Kulak</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="petBreed">Irk &amp; Tercih Ettiğiniz Gün</label>
+          <input id="petBreed" type="text" placeholder="Örn: Maltese Terrier, Cumartesi öğleden sonra" />
+        </div>
+
+        <button type="button" id="sendBooking" class="btn btn-rose" style="width:100%;">💬 WhatsApp'tan Randevu İste</button>
+      </div>
+    </section>
+  </div>
+
+  <section id="hizmetler">
+    <div class="container">
+      <div class="sec-title">
+        <span>Kuaför &amp; Spa</span>
+        <h2>Her Irka ve Tüy Yapısına Özel Bakım</h2>
+        <p>Dostunuzun cildine ve tüy yapısına uygun profesyonel ürünlerle hijyenik bakım.</p>
+      </div>
+      <div class="grid-3">
+        <div class="service-card">
+          <div class="icon-circle">✂️</div>
+          <h3>Irka Özel Tıraş &amp; Şekillendirme</h3>
+          <p>Poodle, Maltese, Pomeranian, Golden ve tüm kedi ırkları için tüy sağlığını koruyan özenli makas ve makine kesimleri.</p>
+        </div>
+        <div class="service-card">
+          <div class="icon-circle">🛁</div>
+          <h3>Spa Banyo, Tarama &amp; Fön</h3>
+          <p>Hassas ciltler için özel şampuanlarla yıkama, düğüm/kıtık açma ve günlerce süren ferah temizlik.</p>
+        </div>
+        <div class="service-card">
+          <div class="icon-circle">🐾</div>
+          <h3>Tırnak, Pati &amp; Kulak Bakımı</h3>
+          <p>Rutin tırnak kesimi, pati altı tüy temizliği, göz çevresi ve kulak hijyeni ile eksiksiz dış bakım.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="neden-biz" style="padding-top:0;">
+    <div class="container">
+      <div class="why-band">
+        <div class="why-item">
+          <strong>💗 Şefkatli &amp; Sabırlı Yaklaşım</strong>
+          <p>Dostlarınızın strese girmemesi için sakin, sevgi dolu ve birebir ilgilenen çalışma düzeni.</p>
+        </div>
+        <div class="why-item">
+          <strong>✨ Steril Salon &amp; Ekipman</strong>
+          <p>Her işlem sonrası dezenfekte edilen ekipmanlar ve tertemiz bakım ortamı.</p>
+        </div>
+        <div class="why-item">
+          <strong>⏱️ Tam Zamanında Teslim</strong>
+          <p>Randevu saatlerinize sadık kalınır; belirtilen sürede dostunuzu teslim alırsınız.</p>
+        </div>
+        <div class="why-item">
+          <strong>🚗 Kolay Park İmkanı</strong>
+          <p>Hayal Park civarındaki konumumuzda araç park sorunu yaşamadan rahatça ulaşın.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="petshop" style="background:var(--sand);">
+    <div class="container">
+      <div class="sec-title">
+        <span>Butik Petshop</span>
+        <h2>Bakım Sonrası İhtiyaçlarınız da Burada</h2>
+        <p>Salonumuzda kaliteli mamalar, bakım şampuanları, taraklar, tasmalar ve ödül ürünleri bulabilirsiniz.</p>
+      </div>
+      <div class="grid-3">
+        <div class="service-card" style="background:#fff;">
+          <h3>🥣 Seçkin Mamalar</h3>
+          <p>Kedi ve köpeklerinizin günlük beslenme düzenine uygun kuru ve yaş mama seçenekleri.</p>
+        </div>
+        <div class="service-card" style="background:#fff;">
+          <h3>🧴 Evde Bakım Ürünleri</h3>
+          <p>Tüy sağlığını destekleyen taraklar, koku gidericiler ve hassas şampuanlar.</p>
+        </div>
+        <div class="service-card" style="background:#fff;">
+          <h3>🎀 Aksesuar &amp; Ödüller</h3>
+          <p>Şık tasmalar, oyuncaklar ve kuaför sonrası mutlu eden doğal ödül mamaları.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="iletisim">
+    <div class="container">
+      <div class="sec-title">
+        <span>İletişim &amp; Konum</span>
+        <h2>Çukurova Toros Mahallesi'ndeyiz</h2>
+      </div>
+      <div class="contact-strip">
+        <div>
+          <h4>📍 Adres</h4>
+          <p>Toros Mah. 78149. Sk. No:6/1B (Hayal Park civarı), Çukurova / Adana</p>
+        </div>
+        <div>
+          <h4>📞 Telefon &amp; WhatsApp</h4>
+          <p><a href="tel:+905362609367"><strong>0536 260 93 67</strong></a></p>
+        </div>
+        <div>
+          <h4>📸 Instagram</h4>
+          <p><a href="https://instagram.com/sennapetkuafor" target="_blank"><strong>@sennapetkuafor</strong></a></p>
+        </div>
+        <div>
+          <h4>✉️ E-posta</h4>
+          <p><a href="mailto:senarlma67@gmail.com">senarlma67@gmail.com</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <strong>Senna Pet Kuaför &amp; Petshop</strong> — Çukurova / Adana © 2026
+  </footer>
+
+  <script>
+    let selectedPet = 'Kedi';
+    let selectedService = 'Irka Özel Tıraş + Banyo';
+
+    document.querySelectorAll('#petType .chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#petType .chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedPet = btn.dataset.val;
+      });
+    });
+
+    document.querySelectorAll('#serviceType .chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#serviceType .chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedService = btn.dataset.val;
+      });
+    });
+
+    document.getElementById('sendBooking').addEventListener('click', () => {
+      const detail = document.getElementById('petBreed').value.trim() || 'Uygun gün/saat bilgisi rica ederim';
+      const msg = `Merhaba Senna Pet Kuaför!%0ADostum: ${encodeURIComponent(selectedPet)}%0AHizmet: ${encodeURIComponent(selectedService)}%0ANot: ${encodeURIComponent(detail)}`;
+      window.open(`https://wa.me/905362609367?text=${msg}`, '_blank');
+    });
+  </script>
+</body>
+</html>

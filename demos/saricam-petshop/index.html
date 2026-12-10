@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sarıçam Petshop | Sarıçam / Şahintepe - Yeşiltepe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #15803d;
+      --primary-dark: #14532d;
+      --accent: #f97316;
+      --bg: #f0fdf4;
+      --card: #ffffff;
+      --soft: #dcfce7;
+      --ink: #1f2937;
+      --muted: #52606d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    h1, h2, h3, .brand-title { font-family: 'Fredoka', cursive, sans-serif; }
+    a { text-decoration: none; color: inherit; }
+
+    .demo-bar {
+      background: var(--primary-dark);
+      color: #fff;
+      text-align: center;
+      font-size: 0.82rem;
+      padding: 8px 14px;
+    }
+    .demo-bar strong { color: #fde68a; }
+
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+    .nav {
+      max-width: 1140px; margin: 0 auto; padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-title { font-size: 1.4rem; font-weight: 700; color: var(--primary-dark); line-height: 1.05; }
+    .brand small { display: block; font-size: 0.75rem; color: var(--muted); font-weight: 600; }
+    nav { display: flex; gap: 22px; font-weight: 700; font-size: 0.94rem; }
+    nav a:hover { color: var(--primary); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 22px; border-radius: 999px; font-weight: 700; font-size: 0.93rem;
+      border: none; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary {
+      background: var(--primary); color: #fff;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.14);
+    }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { opacity: 0.92; transform: translateY(-2px); }
+    .btn-soft { background: var(--soft); color: var(--primary-dark); }
+
+    .hero {
+      max-width: 1140px; margin: 0 auto; padding: 58px 20px;
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #fff; border: 2px solid var(--soft); color: var(--primary-dark);
+      padding: 7px 15px; border-radius: 999px; font-weight: 700; font-size: 0.84rem;
+      margin-bottom: 18px;
+    }
+    .hero h1 { font-size: clamp(2.1rem, 4.2vw, 3.35rem); line-height: 1.12; color: var(--primary-dark); margin-bottom: 16px; }
+    .hero h1 span { color: var(--primary); }
+    .hero p { color: var(--muted); font-size: 1.05rem; margin-bottom: 26px; max-width: 550px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .quick-card {
+      background: #fff; border-radius: 28px; padding: 28px;
+      box-shadow: 0 20px 44px rgba(0,0,0,0.07);
+      border: 2px solid var(--soft);
+    }
+    .quick-card h3 { font-size: 1.45rem; color: var(--primary-dark); margin-bottom: 6px; }
+    .quick-card .sub { font-size: 0.9rem; color: var(--muted); margin-bottom: 18px; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.84rem; font-weight: 700; margin-bottom: 5px; color: var(--primary-dark); }
+    .field input, .field select {
+      width: 100%; padding: 11px 14px; border-radius: 14px;
+      border: 1.5px solid #e2e8f0; font-family: inherit; font-size: 0.94rem;
+    }
+
+    section { padding: 62px 20px; }
+    .container { max-width: 1140px; margin: 0 auto; }
+    .sec-head { text-align: center; max-width: 640px; margin: 0 auto 36px; }
+    .sec-head small { color: var(--primary); font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; }
+    .sec-head h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); color: var(--primary-dark); margin: 6px 0 8px; }
+    .sec-head p { color: var(--muted); }
+
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--card); border-radius: 24px; padding: 26px;
+      border: 2px solid var(--soft); transition: transform 0.2s;
+    }
+    .card:hover { transform: translateY(-4px); }
+    .card-ico {
+      width: 54px; height: 54px; border-radius: 18px; background: var(--soft);
+      display: grid; place-items: center; font-size: 1.65rem; margin-bottom: 14px;
+    }
+    .card h3 { font-size: 1.25rem; color: var(--primary-dark); margin-bottom: 8px; }
+    .card p { font-size: 0.93rem; color: var(--muted); }
+
+    .contact-wrap {
+      background: #fff; border-radius: 28px; padding: 32px;
+      border: 2px solid var(--soft);
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 22px;
+    }
+    .contact-wrap h4 { font-family: 'Fredoka', sans-serif; color: var(--primary-dark); font-size: 1.15rem; margin-bottom: 6px; }
+    .contact-wrap p { color: var(--muted); font-size: 0.93rem; }
+
+    footer {
+      background: var(--primary-dark); color: #f8fafc; text-align: center;
+      padding: 28px 20px; font-size: 0.9rem; margin-top: 20px;
+    }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; }
+      nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    🐾 Bu sayfa <strong>Sarıçam Petshop (Sarıçam / Şahintepe - Yeşiltepe)</strong> için özel olarak hazırlanmış örnek web sitesi tasarımıdır.
+  </div>
+
+  <header>
+    <div class="nav">
+      <a href="#" class="brand">
+        <svg width="46" height="46" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="64" height="64" rx="20" fill="#15803d"/>
+          <path d="M32 13L46 35H18L32 13Z" fill="#86efac"/>
+          <path d="M32 24L49 46H15L32 24Z" fill="#dcfce7"/>
+          <circle cx="32" cy="40" r="5" fill="#f97316"/>
+        </svg>
+        <div>
+          <div class="brand-title">Sarıçam Petshop</div>
+          <small>Kozan Caddesi'nin Güvenilir Petshopu • Sarıçam</small>
+        </div>
+      </a>
+      <nav>
+        <a href="#urunler">Ürün &amp; Hizmetler</a>
+        <a href="#iletisim">İletişim &amp; Konum</a>
+      </nav>
+      <a class="btn btn-primary" href="https://wa.me/905451360800?text=Merhaba%20Sarıçam%20Petshop%2C%20bilgi%20almak%20istiyorum." target="_blank">💬 WhatsApp</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <div class="pill">🌲 Sarıçam Kozan Caddesi Üzerinde • Kolay Ulaşım</div>
+        <h1>Sarıçam'da Tüm Patili Dostlar İçin <span>Taze &amp; Uygun</span> Ürünler!</h1>
+        <p>Kozan Caddesi üzerindeki mağazamızda kedi, köpek, kuş ve akvaryum canlılarınız için kaliteli mamalar, yemler, kafesler ve bakım ürünleri her zaman elinizin altında.</p>
+        <div class="cta-row">
+          <a href="#urunler" class="btn btn-primary">🐾 Ürünleri İncele</a>
+          <a href="tel:+905451360800" class="btn btn-soft">📞 0545 136 08 00</a>
+        </div>
+      </div>
+
+      <div class="quick-card">
+        <h3>Hızlı WhatsApp Sipariş & Bilgi</h3>
+        <p class="sub">Bilgileri girin, mesajınız tek tıkla WhatsApp'ta açılsın.</p>
+        <form id="quickForm">
+          <div class="field">
+            <label for="cname">Adınız Soyadınız</label>
+            <input id="cname" type="text" placeholder="Örn: Ayşe Demir" required />
+          </div>
+          <div class="field">
+            <label for="ctopic">Konu / Talep</label>
+            <select id="ctopic">
+              <option>Mama / Kum Fiyat Sor</option>
+<option>Kuş & Akvaryum Ürünleri</option>
+<option>Toplu Alım / Çuval Mama</option>
+<option>Mağaza Konum Bilgisi</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cnote">Kısa Notunuz</label>
+            <input id="cnote" type="text" placeholder="Örn: Yavru kedi maması veya randevu bilgisi..." required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">💬 WhatsApp ile Gönder</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="urunler">
+      <div class="container">
+        <div class="sec-head">
+          <small>Patili Dostlar İçin</small>
+          <h2>Öne Çıkan Ürün ve Hizmetlerimiz</h2>
+          <p>Dostunuzun mutluluğu ve sağlığı için özenle seçilmiş ürünler mağazamızda.</p>
+        </div>
+        <div class="grid-4">
+          <div class="card">
+            <div class="card-ico">🐱</div>
+            <h3>Kedi Maması & Kum</h3>
+            <p>Açık ve kapalı paket taze kedi mamaları, ekonomik ve kaliteli kum çeşitleri.</p>
+          </div>
+<div class="card">
+            <div class="card-ico">🐶</div>
+            <h3>Köpek Maması & Tasma</h3>
+            <p>Her ırka uygun doyurucu köpek mamaları, sağlam tasmalar ve mama kapları.</p>
+          </div>
+<div class="card">
+            <div class="card-ico">🦜</div>
+            <h3>Kuş Yemleri & Kafesler</h3>
+            <p>Muhabbet, kanarya, papağan yemleri, gaga taşları ve geniş kafesler.</p>
+          </div>
+<div class="card">
+            <div class="card-ico">🐠</div>
+            <h3>Akvaryum Malzemeleri</h3>
+            <p>Balık yemleri, hava motorları, filtreler ve su düzenleyiciler.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="iletisim" style="padding-top:10px;">
+      <div class="container contact-wrap">
+        <div>
+          <h4>📍 Adresimiz</h4>
+          <p>Şahintepe / Yeşiltepe Mah. Kozan Cad. No:270/A, Sarıçam / Adana</p>
+          
+        </div>
+        <div>
+          <h4>📞 Telefon</h4>
+          <p><a href="tel:+905451360800"><strong>0545 136 08 00</strong></a></p>
+        </div>
+        <div>
+          <h4>🐾 Ziyaret &amp; Bilgi</h4>
+          <p>Güncel stok, mama çeşitleri ve fiyat bilgisi için bizi arayabilir veya mesaj gönderebilirsiniz.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>Sarıçam Petshop</strong> — Sarıçam / Şahintepe - Yeşiltepe © 2026
+  </footer>
+
+  <script>
+    document.getElementById('quickForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('cname').value.trim();
+      const topic = document.getElementById('ctopic').value;
+      const note = document.getElementById('cnote').value.trim();
+      const msg = `Merhaba Sarıçam Petshop!%0AAdım: ${encodeURIComponent(name)}%0AKonu: ${encodeURIComponent(topic)}%0ANot: ${encodeURIComponent(note)}`; window.open(`https://wa.me/905451360800?text=${msg}`, '_blank');
+    });
+  </script>
+</body>
+</html>
