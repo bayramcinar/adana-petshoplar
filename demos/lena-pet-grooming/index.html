@@ -24,6 +24,7 @@
     a { text-decoration: none; color: inherit; }
 
     .topbar { background: var(--primary-dark); color: #f8fafc; font-size: 0.82rem; padding: 7px 16px; display: flex; justify-content: center; gap: 8px 22px; flex-wrap: wrap; text-align: center; }
+    .topbar span { display: inline-flex; align-items: center; gap: 6px; }
     .topbar strong { color: #fde68a; }
 
     header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.96); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(0,0,0,0.06); }
@@ -37,21 +38,21 @@
 
     .mobile-nav { display: none; background: #fff; border-bottom: 1px solid rgba(0,0,0,0.06); padding: 8px 14px; gap: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
     .mobile-nav::-webkit-scrollbar { display: none; }
-    .mobile-nav a { flex-shrink: 0; padding: 6px 13px; border-radius: 999px; background: var(--bg); border: 1px solid var(--soft); color: var(--primary-dark); font-size: 0.82rem; font-weight: 700; }
+    .mobile-nav a { flex-shrink: 0; padding: 6px 13px; border-radius: 999px; background: var(--bg); border: 1px solid var(--soft); color: var(--primary-dark); font-size: 0.82rem; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; }
 
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 22px; border-radius: 999px; font-weight: 700; font-size: 0.92rem; border: none; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; white-space: nowrap; }
     .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 10px 24px rgba(0,0,0,0.14); }
     .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
     .btn-soft { background: var(--soft); color: var(--primary-dark); }
 
-    .pill { display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 2px solid var(--soft); color: var(--primary-dark); padding: 7px 15px; border-radius: 999px; font-weight: 700; font-size: 0.84rem; margin-bottom: 16px; }
+    .pill { display: inline-flex; align-items: center; gap: 7px; background: #fff; border: 2px solid var(--soft); color: var(--primary-dark); padding: 7px 15px; border-radius: 999px; font-weight: 700; font-size: 0.84rem; margin-bottom: 16px; }
     h1 { font-size: clamp(2rem, 4.1vw, 3.25rem); line-height: 1.12; color: var(--primary-dark); margin-bottom: 14px; }
     h1 span { color: var(--primary); }
     .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
 
     .ribbon { background: #fff; border-top: 1px solid rgba(0,0,0,0.05); border-bottom: 1px solid rgba(0,0,0,0.05); padding: 16px 20px; }
     .ribbon-inner { max-width: 1160px; margin: 0 auto; display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
-    .brand-chip { background: var(--bg); border: 1.5px solid var(--soft); color: var(--primary-dark); padding: 7px 15px; border-radius: 999px; font-weight: 700; font-size: 0.84rem; }
+    .brand-chip { background: var(--bg); border: 1.5px solid var(--soft); color: var(--primary-dark); padding: 7px 15px; border-radius: 999px; font-weight: 700; font-size: 0.84rem; display: inline-flex; align-items: center; gap: 6px; }
 
     section { padding: 62px 20px; }
     .container { max-width: 1160px; margin: 0 auto; }
@@ -60,13 +61,13 @@
     .sec-head h2 { font-size: clamp(1.75rem, 3vw, 2.4rem); color: var(--primary-dark); margin: 6px 0 8px; }
 
     .tabs { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
-    .tab { padding: 8px 16px; border-radius: 999px; border: 2px solid var(--soft); background: #fff; color: var(--primary-dark); font-weight: 700; font-size: 0.86rem; cursor: pointer; transition: all 0.2s; }
+    .tab { padding: 8px 16px; border-radius: 999px; border: 2px solid var(--soft); background: #fff; color: var(--primary-dark); font-weight: 700; font-size: 0.86rem; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 6px; }
     .tab.active, .tab:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
 
     .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 18px; }
     .card { background: #fff; border-radius: 24px; padding: 24px; border: 2px solid var(--soft); display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.25s, box-shadow 0.25s; }
     .card:hover { transform: translateY(-6px); box-shadow: 0 18px 34px rgba(0,0,0,0.07); }
-    .card-ico { width: 52px; height: 52px; border-radius: 16px; background: var(--soft); display: grid; place-items: center; font-size: 1.55rem; margin-bottom: 14px; }
+    .card-ico { width: 52px; height: 52px; border-radius: 16px; background: var(--soft); color: var(--primary); display: grid; place-items: center; margin-bottom: 14px; flex-shrink: 0; }
     .card h3 { font-size: 1.22rem; color: var(--primary-dark); margin-bottom: 8px; }
     .card p { font-size: 0.92rem; color: var(--muted); margin-bottom: 16px; }
     .card-link { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 0.86rem; color: var(--primary); }
@@ -82,12 +83,11 @@
     .ig-left strong { display: block; color: var(--primary-dark); font-size: 1.02rem; }
     .ig-left span { font-size: 0.88rem; color: var(--muted); }
     .ig-av { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; border: 3px solid var(--primary); flex-shrink: 0; }
-    .ig-av-ico { width: 50px; height: 50px; border-radius: 50%; background: var(--soft); display: grid; place-items: center; font-size: 1.4rem; flex-shrink: 0; }
+    .ig-av-ico { width: 50px; height: 50px; border-radius: 50%; background: var(--soft); color: var(--primary); display: grid; place-items: center; flex-shrink: 0; }
 
     .rev-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 18px; }
     .rev-card { background: #fff; border-radius: 22px; padding: 24px; border: 2px solid var(--soft); transition: transform 0.25s; }
     .rev-card:hover { transform: translateY(-4px); }
-    .stars { color: #f59e0b; font-size: 1rem; margin-bottom: 10px; }
     .rev-card p { font-size: 0.93rem; margin-bottom: 14px; }
     .rev-author { font-size: 0.84rem; color: var(--muted); font-weight: 700; }
 
@@ -98,7 +98,7 @@
 
     .contact-split { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: stretch; }
     .panel { background: #fff; border-radius: 26px; padding: 28px; border: 2px solid var(--soft); }
-    .panel h3 { font-size: 1.4rem; color: var(--primary-dark); margin-bottom: 10px; }
+    .panel h3 { font-size: 1.38rem; color: var(--primary-dark); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
     .c-meta { color: var(--muted); font-size: 0.93rem; margin-bottom: 7px; }
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 0.84rem; font-weight: 700; margin-bottom: 5px; color: var(--primary-dark); }
@@ -123,14 +123,16 @@
     }
     .reveal {
       opacity: 0;
-      transform: translateY(26px);
+      transform: translateY(24px);
       transition: opacity 0.65s cubic-bezier(.22,.61,.36,1), transform 0.65s cubic-bezier(.22,.61,.36,1);
     }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
     .float-anim { animation: floatY 4.5s ease-in-out infinite; }
+    .ic { width: 17px; height: 17px; stroke-width: 2.2; flex-shrink: 0; }
+    .ic-sm { width: 15px; height: 15px; stroke-width: 2.2; flex-shrink: 0; }
+    .ic-lg { width: 24px; height: 24px; stroke-width: 2; flex-shrink: 0; }
+    .star-row { display: inline-flex; gap: 3px; color: #f59e0b; margin-bottom: 10px; }
+    .star-row svg { width: 16px; height: 16px; fill: #f59e0b; stroke: #f59e0b; }
     .wa-fab {
       position: fixed; right: 18px; bottom: 18px; z-index: 70;
       background: #16a34a; color: #fff; padding: 12px 18px; border-radius: 999px;
@@ -147,7 +149,7 @@
     
           .hero-full {
             position: relative; min-height: 490px; display: grid; place-items: center; text-align: center;
-            background: linear-gradient(135deg, rgba(15,23,42,0.72), rgba(0,0,0,0.52)), url('https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=900&q=80') center/cover no-repeat;
+            background: linear-gradient(135deg, rgba(15,23,42,0.74), rgba(0,0,0,0.52)), url('https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=900&q=80') center/cover no-repeat;
             color: #fff; padding: 72px 20px 96px;
           }
           .hero-full-in { max-width: 760px; }
@@ -163,18 +165,18 @@
             display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; text-align: center;
             box-shadow: 0 20px 44px rgba(0,0,0,0.09);
           }
-          .glass-strip strong { display: block; color: var(--primary-dark); font-size: 1.05rem; }
-          .glass-strip span { font-size: 0.83rem; color: var(--muted); }
+          .glass-strip strong { display: inline-flex; align-items: center; justify-content: center; gap: 6px; color: var(--primary-dark); font-size: 1.02rem; }
+          .glass-strip span { display: block; font-size: 0.83rem; color: var(--muted); margin-top: 2px; }
           .salon-menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 18px; }
           .menu-row {
             background: #fff; border: 2px solid var(--soft); border-radius: 22px; padding: 22px;
             display: flex; align-items: center; justify-content: space-between; gap: 16px; transition: transform 0.2s, border-color 0.2s;
           }
           .menu-row:hover { transform: translateY(-4px); border-color: var(--primary); }
-          .m-ico { font-size: 1.5rem; margin-right: 8px; }
+          .m-left { display: flex; align-items: flex-start; gap: 14px; }
           .menu-row strong { font-family: 'Comfortaa', sans-serif; font-size: 1.18rem; color: var(--primary-dark); }
-          .menu-row p { font-size: 0.88rem; color: var(--muted); margin-top: 6px; }
-          .m-btn { flex-shrink: 0; background: var(--soft); color: var(--primary-dark); padding: 9px 14px; border-radius: 999px; font-weight: 700; font-size: 0.84rem; }
+          .menu-row p { font-size: 0.88rem; color: var(--muted); margin-top: 4px; }
+          .m-btn { flex-shrink: 0; background: var(--soft); color: var(--primary-dark); padding: 9px 14px; border-radius: 999px; font-weight: 700; font-size: 0.84rem; display: inline-flex; align-items: center; gap: 5px; }
           .m-btn:hover { background: var(--primary); color: #fff; }
           @media (max-width: 640px) {
             .hero-full { min-height: 410px; padding: 48px 16px 76px; }
@@ -212,9 +214,9 @@
 </head>
 <body>
   <div class="topbar">
-    <span>📍 <strong>Çukurova / Huzurevleri</strong></span>
-    <span class="hide-sm">🕒 Randevulu Hizmet</span>
-    <span>📞 <a href="tel:+905335617328"><strong>0533 561 73 28</strong></a></span>
+    <span><i data-lucide="map-pin" class="ic-sm"></i><strong>Çukurova / Huzurevleri</strong></span>
+    <span class="hide-sm"><i data-lucide="clock" class="ic-sm"></i>Randevulu Hizmet</span>
+    <span><i data-lucide="phone" class="ic-sm"></i><a href="tel:+905335617328"><strong>0533 561 73 28</strong></a></span>
   </div>
 
   <header>
@@ -232,14 +234,14 @@
         <a href="#yorumlar">Yorumlar</a>
         <a href="#iletisim">İletişim &amp; Harita</a>
       </nav>
-      <a class="btn btn-primary" href="https://wa.me/905335617328?text=Merhaba%20Lena%20Pet%20Grooming%20%26%20Shop%2C%20bilgi%20almak%20istiyorum." target="_blank">💬 WhatsApp</a>
+      <a class="btn btn-primary" href="https://wa.me/905335617328?text=Merhaba%20Lena%20Pet%20Grooming%20%26%20Shop%2C%20bilgi%20almak%20istiyorum." target="_blank"><i data-lucide="message-circle" class="ic-sm"></i> WhatsApp</a>
     </div>
     <div class="mobile-nav">
-      <a href="#urunler">🐾 Hizmetler</a>
-      <a href="#galeri">📸 Galeri</a>
-      <a href="#yorumlar">⭐ Yorumlar</a>
-      <a href="#sss">❓ S.S.S.</a>
-      <a href="#iletisim">📍 İletişim</a>
+      <a href="#urunler"><i data-lucide="paw-print" class="ic-sm"></i> Hizmetler</a>
+      <a href="#galeri"><i data-lucide="image" class="ic-sm"></i> Galeri</a>
+      <a href="#yorumlar"><i data-lucide="star" class="ic-sm"></i> Yorumlar</a>
+      <a href="#sss"><i data-lucide="help-circle" class="ic-sm"></i> S.S.S.</a>
+      <a href="#iletisim"><i data-lucide="map-pin" class="ic-sm"></i> İletişim</a>
     </div>
   </header>
 
@@ -247,41 +249,41 @@
     
         <section class="hero-full">
           <div class="hero-full-in reveal">
-            <div class="pill">⭐ 4.9 / 5.0 Yüksek Müşteri Puanı • Huzurevleri</div>
+            <div class="pill"><i data-lucide="award" class="ic-sm"></i><span>⭐ 4.9 / 5.0 Yüksek Müşteri Puanı • Huzurevleri</span></div>
             <h1>Patili Dostlarınız İçin <span>Butik Grooming</span> &amp; Zarif Bakım!</h1>
             <p>Huzurevleri'ndeki yüksek puanlı stüdyomuzda kedi ve köpekleriniz için ırka özel stil kesim, spa banyo, tırnak törpüleme ve seçkin petshop ürünleri bir arada.</p>
-            <div class="cta-row"><a href="#iletisim" class="btn btn-primary">💬 WhatsApp'tan Ulaş</a><a href="#urunler" class="btn btn-soft">Bakım Menüsü</a></div>
+            <div class="cta-row"><a href="#iletisim" class="btn btn-primary"><i data-lucide="message-circle" class="ic-sm"></i> WhatsApp'tan Ulaş</a><a href="#urunler" class="btn btn-soft">Bakım Menüsü</a></div>
           </div>
         </section>
         <div class="glass-strip reveal">
-          <div><strong>✨ 4.9 ★ Puan • Yüzlerce Mutlu Pati</strong><span>Özenli &amp; Hijyenik Salon</span></div>
-          <div><strong>📍 Çukurova / Huzurevleri</strong><span>Kolay Ulaşım</span></div>
-          <div><strong>📞 0533 561 73 28</strong><span>Hızlı Randevu Hattı</span></div>
+          <div><strong><i data-lucide="sparkles" class="ic-sm"></i> 4.9 Puan • Yüzlerce Mutlu Pati</strong><span>Özenli &amp; Hijyenik Salon</span></div>
+          <div><strong><i data-lucide="map-pin" class="ic-sm"></i> Çukurova / Huzurevleri</strong><span>Kolay Ulaşım</span></div>
+          <div><strong><i data-lucide="phone" class="ic-sm"></i> 0533 561 73 28</strong><span>Hızlı Randevu Hattı</span></div>
         </div>
         <section id="urunler">
           <div class="container">
             <div class="sec-head reveal"><small>Butik Hizmet Menüsü</small><h2>Salon &amp; Bakım Paketlerimiz</h2></div>
-            <div class="salon-menu"><div class="menu-row reveal"><div><span class="m-ico">✂️</span><strong>Irka Özel Köpek & Kedi Tıraşı</strong><p>Estetik, konforlu ve ırk standartlarına uygun profesyonel kesimler.</p></div><a class="m-btn" href="https://wa.me/905335617328?text=Merhaba%20Lena%20Pet%20Grooming%20%26%20Shop%2C%20Irka%20%C3%96zel%20K%C3%B6pek%20%26%20Kedi%20T%C4%B1ra%C5%9F%C4%B1%20i%C3%A7in%20randevu%20almak%20istiyorum." target="_blank">Randevu →</a></div>
-<div class="menu-row reveal"><div><span class="m-ico">🛁</span><strong>Spa Yıkama & Fön</strong><p>Özel bakım şampuanları, koku giderici bakım ve yumuşacık tüyler.</p></div><a class="m-btn" href="https://wa.me/905335617328?text=Merhaba%20Lena%20Pet%20Grooming%20%26%20Shop%2C%20Spa%20Y%C4%B1kama%20%26%20F%C3%B6n%20i%C3%A7in%20randevu%20almak%20istiyorum." target="_blank">Randevu →</a></div>
-<div class="menu-row reveal"><div><span class="m-ico">🐾</span><strong>Tırnak Kesimi & Törpüleme</strong><p>Tırmalamayı önleyen pürüzsüz törpüleme ve pati bakımı.</p></div><a class="m-btn" href="https://wa.me/905335617328?text=Merhaba%20Lena%20Pet%20Grooming%20%26%20Shop%2C%20T%C4%B1rnak%20Kesimi%20%26%20T%C3%B6rp%C3%BCleme%20i%C3%A7in%20randevu%20almak%20istiyorum." target="_blank">Randevu →</a></div>
-<div class="menu-row reveal"><div><span class="m-ico">🛍️</span><strong>Butik Petshop Seçkisi</strong><p>Özenle seçilmiş bakım ürünleri, sağlıklı ödüller ve şık tasmalar.</p></div><a class="m-btn" href="https://wa.me/905335617328?text=Merhaba%20Lena%20Pet%20Grooming%20%26%20Shop%2C%20Butik%20Petshop%20Se%C3%A7kisi%20i%C3%A7in%20randevu%20almak%20istiyorum." target="_blank">Randevu →</a></div></div>
+            <div class="salon-menu"><div class="menu-row reveal"><div class="m-left"><div class="card-ico" style="margin-bottom:0;"><i data-lucide="scissors" class="ic-lg"></i></div><div><strong>Irka Özel Köpek & Kedi Tıraşı</strong><p>Estetik, konforlu ve ırk standartlarına uygun profesyonel kesimler.</p></div></div><a class="m-btn" href="https://wa.me/905335617328?text=Merhaba%20Lena%20Pet%20Grooming%20%26%20Shop%2C%20Irka%20%C3%96zel%20K%C3%B6pek%20%26%20Kedi%20T%C4%B1ra%C5%9F%C4%B1%20i%C3%A7in%20randevu%20almak%20istiyorum." target="_blank"><span>Randevu</span><i data-lucide="arrow-right" class="ic-sm"></i></a></div>
+<div class="menu-row reveal"><div class="m-left"><div class="card-ico" style="margin-bottom:0;"><i data-lucide="bath" class="ic-lg"></i></div><div><strong>Spa Yıkama & Fön</strong><p>Özel bakım şampuanları, koku giderici bakım ve yumuşacık tüyler.</p></div></div><a class="m-btn" href="https://wa.me/905335617328?text=Merhaba%20Lena%20Pet%20Grooming%20%26%20Shop%2C%20Spa%20Y%C4%B1kama%20%26%20F%C3%B6n%20i%C3%A7in%20randevu%20almak%20istiyorum." target="_blank"><span>Randevu</span><i data-lucide="arrow-right" class="ic-sm"></i></a></div>
+<div class="menu-row reveal"><div class="m-left"><div class="card-ico" style="margin-bottom:0;"><i data-lucide="paw-print" class="ic-lg"></i></div><div><strong>Tırnak Kesimi & Törpüleme</strong><p>Tırmalamayı önleyen pürüzsüz törpüleme ve pati bakımı.</p></div></div><a class="m-btn" href="https://wa.me/905335617328?text=Merhaba%20Lena%20Pet%20Grooming%20%26%20Shop%2C%20T%C4%B1rnak%20Kesimi%20%26%20T%C3%B6rp%C3%BCleme%20i%C3%A7in%20randevu%20almak%20istiyorum." target="_blank"><span>Randevu</span><i data-lucide="arrow-right" class="ic-sm"></i></a></div>
+<div class="menu-row reveal"><div class="m-left"><div class="card-ico" style="margin-bottom:0;"><i data-lucide="shopping-bag" class="ic-lg"></i></div><div><strong>Butik Petshop Seçkisi</strong><p>Özenle seçilmiş bakım ürünleri, sağlıklı ödüller ve şık tasmalar.</p></div></div><a class="m-btn" href="https://wa.me/905335617328?text=Merhaba%20Lena%20Pet%20Grooming%20%26%20Shop%2C%20Butik%20Petshop%20Se%C3%A7kisi%20i%C3%A7in%20randevu%20almak%20istiyorum." target="_blank"><span>Randevu</span><i data-lucide="arrow-right" class="ic-sm"></i></a></div></div>
           </div>
         </section>
         <section id="galeri" style="background:#fff;"><div class="container"><div class="sec-head reveal"><small>Salonumuzdan Kareler</small><h2>Mutlu Patiler Galerisi</h2></div><div class="gallery-grid"><div class="gal-item reveal"><img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=900&q=80" alt="Stüdyo Banyo & Spa" loading="lazy" /><div class="gal-cap">Stüdyo Banyo & Spa</div></div>
 <div class="gal-item reveal"><img src="https://images.unsplash.com/photo-1591946614720-90a587da4a36?auto=format&fit=crop&w=900&q=80" alt="Irka Özel Stil Kesim" loading="lazy" /><div class="gal-cap">Irka Özel Stil Kesim</div></div>
 <div class="gal-item reveal"><img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=900&q=80" alt="Kedi Bakım Köşesi" loading="lazy" /><div class="gal-cap">Kedi Bakım Köşesi</div></div>
 <div class="gal-item reveal"><img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=900&q=80" alt="Mutlu Müşterilerimiz" loading="lazy" /><div class="gal-cap">Mutlu Müşterilerimiz</div></div></div><div class="ig-banner reveal">
-          <div class="ig-left"><img src="./avatar.jpg" alt="@lenagrooming" class="ig-av" /><div><strong>@lenagrooming • Instagram Sayfamız</strong><span>Güncel paylaşımlar, kampanyalar ve mutlu patiler için takip edin!</span></div></div>
-          <a class="btn btn-primary" href="https://instagram.com/lenagrooming" target="_blank">Instagram'da Gör →</a>
+          <div class="ig-left"><img src="./avatar.jpg" alt="@lenagrooming" class="ig-av" /><div><strong>@lenagrooming • Resmi Instagram Sayfamız</strong><span>Güncel paylaşımlar, kampanyalar ve mutlu patiler için takip edin.</span></div></div>
+          <a class="btn btn-primary" href="https://instagram.com/lenagrooming" target="_blank"><i data-lucide="instagram" class="ic-sm"></i> Instagram'da Gör</a>
         </div></div></section>
         
 
     <section id="yorumlar">
       <div class="container">
         <div class="sec-head reveal"><small>Müşteri Memnuniyeti</small><h2>Adana'dan Mutlu Pati Sahipleri</h2></div>
-        <div class="rev-grid"><div class="rev-card reveal"><div class="stars">★★★★★</div><p>"Adana'da gittiğimiz en temiz ve en özenli pet kuaför. Kesim kalitesi gerçekten harika!"</p><div class="rev-author">— Buse E. • Huzurevleri</div></div>
-<div class="rev-card reveal"><div class="stars">★★★★★</div><p>"Çalışanların hayvanlarla iletişimi mükemmel, Poodle'ımız burayı çok seviyor."</p><div class="rev-author">— Emre Ö. • Çukurova</div></div>
-<div class="rev-card reveal"><div class="stars">★★★★★</div><p>"Hem kuaför hem de küçük bakım ihtiyaçlarımızı tek seferde hallediyoruz."</p><div class="rev-author">— Nilüfer T. • Huzurevleri</div></div></div>
+        <div class="rev-grid"><div class="rev-card reveal"><div class="star-row"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div><p>"Adana'da gittiğimiz en temiz ve en özenli pet kuaför. Kesim kalitesi gerçekten harika!"</p><div class="rev-author">Buse E. • Huzurevleri</div></div>
+<div class="rev-card reveal"><div class="star-row"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div><p>"Çalışanların hayvanlarla iletişimi mükemmel, Poodle'ımız burayı çok seviyor."</p><div class="rev-author">Emre Ö. • Çukurova</div></div>
+<div class="rev-card reveal"><div class="star-row"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div><p>"Hem kuaför hem de küçük bakım ihtiyaçlarımızı tek seferde hallediyoruz."</p><div class="rev-author">Nilüfer T. • Huzurevleri</div></div></div>
       </div>
     </section>
 
@@ -297,18 +299,18 @@
     <section id="iletisim" style="padding-top:10px;">
       <div class="container contact-split">
         <div class="panel reveal">
-          <h3>💬 Hızlı WhatsApp Sipariş & Randevu</h3>
+          <h3><i data-lucide="message-square" class="ic"></i> Hızlı WhatsApp Sipariş &amp; Randevu</h3>
           <p class="c-meta" style="margin-bottom:16px;">Bilgileri doldurun, anında iletişime geçelim.</p>
           <form id="quickForm">
             <div class="field"><label for="cname">Adınız Soyadınız</label><input id="cname" type="text" placeholder="Örn: Ayşe Demir" required /></div>
             <div class="field"><label for="ctopic">Konu / Hizmet</label><select id="ctopic"><option>Irka Özel Tıraş + Banyo</option><option>Spa Banyo & Tarama</option><option>Tırnak Kesimi & Törpü</option><option>Butik Shop Ürün Sor</option></select></div>
             <div class="field"><label for="cnote">Kısa Notunuz</label><input id="cnote" type="text" placeholder="Örn: Mama siparişi veya uygun randevu saati..." required /></div>
-            <button type="submit" class="btn btn-primary" style="width:100%;">💬 WhatsApp ile Gönder</button>
+            <button type="submit" class="btn btn-primary" style="width:100%;"><i data-lucide="send" class="ic-sm"></i> WhatsApp ile Gönder</button>
           </form>
         </div>
 
         <div class="panel reveal">
-          <h3>📍 İletişim &amp; Konum</h3>
+          <h3><i data-lucide="map-pin" class="ic"></i> İletişim &amp; Konum</h3>
           <p class="c-meta"><strong>Adres:</strong> Huzurevleri Mah. 77203. Sk. (77204 Sk. Cenkçi 2 Apt.) No:6, Çukurova / Adana</p>
           
           <p class="c-meta"><strong>Telefon:</strong> <a href="tel:+905335617328" style="color:var(--primary);font-weight:700;">0533 561 73 28</a></p>
@@ -319,14 +321,17 @@
     </section>
   </main>
 
-  <a class="wa-fab" href="https://wa.me/905335617328?text=Merhaba%20Lena%20Pet%20Grooming%20%26%20Shop%2C%20bilgi%20almak%20istiyorum." target="_blank">💬 WhatsApp</a>
+  <a class="wa-fab" href="https://wa.me/905335617328?text=Merhaba%20Lena%20Pet%20Grooming%20%26%20Shop%2C%20bilgi%20almak%20istiyorum." target="_blank"><i data-lucide="message-circle" class="ic-sm"></i> WhatsApp</a>
 
   <footer>
     <strong>Lena Pet Grooming & Shop</strong> — Çukurova / Huzurevleri • Tüm Hakları Saklıdır © 2026
   </footer>
 
   
+  <script src="https://unpkg.com/lucide@latest"></script>
   <script>
+    if (window.lucide) { lucide.createIcons(); }
+
     const io = new IntersectionObserver((entries) => {
       entries.forEach(en => {
         if (en.isIntersecting) {

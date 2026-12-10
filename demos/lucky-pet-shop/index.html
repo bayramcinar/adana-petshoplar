@@ -24,6 +24,7 @@
     a { text-decoration: none; color: inherit; }
 
     .topbar { background: var(--primary-dark); color: #f8fafc; font-size: 0.82rem; padding: 7px 16px; display: flex; justify-content: center; gap: 8px 22px; flex-wrap: wrap; text-align: center; }
+    .topbar span { display: inline-flex; align-items: center; gap: 6px; }
     .topbar strong { color: #fde68a; }
 
     header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.96); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(0,0,0,0.06); }
@@ -37,21 +38,21 @@
 
     .mobile-nav { display: none; background: #fff; border-bottom: 1px solid rgba(0,0,0,0.06); padding: 8px 14px; gap: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
     .mobile-nav::-webkit-scrollbar { display: none; }
-    .mobile-nav a { flex-shrink: 0; padding: 6px 13px; border-radius: 999px; background: var(--bg); border: 1px solid var(--soft); color: var(--primary-dark); font-size: 0.82rem; font-weight: 700; }
+    .mobile-nav a { flex-shrink: 0; padding: 6px 13px; border-radius: 999px; background: var(--bg); border: 1px solid var(--soft); color: var(--primary-dark); font-size: 0.82rem; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; }
 
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 22px; border-radius: 999px; font-weight: 700; font-size: 0.92rem; border: none; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; white-space: nowrap; }
     .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 10px 24px rgba(0,0,0,0.14); }
     .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
     .btn-soft { background: var(--soft); color: var(--primary-dark); }
 
-    .pill { display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 2px solid var(--soft); color: var(--primary-dark); padding: 7px 15px; border-radius: 999px; font-weight: 700; font-size: 0.84rem; margin-bottom: 16px; }
+    .pill { display: inline-flex; align-items: center; gap: 7px; background: #fff; border: 2px solid var(--soft); color: var(--primary-dark); padding: 7px 15px; border-radius: 999px; font-weight: 700; font-size: 0.84rem; margin-bottom: 16px; }
     h1 { font-size: clamp(2rem, 4.1vw, 3.25rem); line-height: 1.12; color: var(--primary-dark); margin-bottom: 14px; }
     h1 span { color: var(--primary); }
     .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
 
     .ribbon { background: #fff; border-top: 1px solid rgba(0,0,0,0.05); border-bottom: 1px solid rgba(0,0,0,0.05); padding: 16px 20px; }
     .ribbon-inner { max-width: 1160px; margin: 0 auto; display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
-    .brand-chip { background: var(--bg); border: 1.5px solid var(--soft); color: var(--primary-dark); padding: 7px 15px; border-radius: 999px; font-weight: 700; font-size: 0.84rem; }
+    .brand-chip { background: var(--bg); border: 1.5px solid var(--soft); color: var(--primary-dark); padding: 7px 15px; border-radius: 999px; font-weight: 700; font-size: 0.84rem; display: inline-flex; align-items: center; gap: 6px; }
 
     section { padding: 62px 20px; }
     .container { max-width: 1160px; margin: 0 auto; }
@@ -60,13 +61,13 @@
     .sec-head h2 { font-size: clamp(1.75rem, 3vw, 2.4rem); color: var(--primary-dark); margin: 6px 0 8px; }
 
     .tabs { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
-    .tab { padding: 8px 16px; border-radius: 999px; border: 2px solid var(--soft); background: #fff; color: var(--primary-dark); font-weight: 700; font-size: 0.86rem; cursor: pointer; transition: all 0.2s; }
+    .tab { padding: 8px 16px; border-radius: 999px; border: 2px solid var(--soft); background: #fff; color: var(--primary-dark); font-weight: 700; font-size: 0.86rem; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 6px; }
     .tab.active, .tab:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
 
     .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 18px; }
     .card { background: #fff; border-radius: 24px; padding: 24px; border: 2px solid var(--soft); display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.25s, box-shadow 0.25s; }
     .card:hover { transform: translateY(-6px); box-shadow: 0 18px 34px rgba(0,0,0,0.07); }
-    .card-ico { width: 52px; height: 52px; border-radius: 16px; background: var(--soft); display: grid; place-items: center; font-size: 1.55rem; margin-bottom: 14px; }
+    .card-ico { width: 52px; height: 52px; border-radius: 16px; background: var(--soft); color: var(--primary); display: grid; place-items: center; margin-bottom: 14px; flex-shrink: 0; }
     .card h3 { font-size: 1.22rem; color: var(--primary-dark); margin-bottom: 8px; }
     .card p { font-size: 0.92rem; color: var(--muted); margin-bottom: 16px; }
     .card-link { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 0.86rem; color: var(--primary); }
@@ -82,12 +83,11 @@
     .ig-left strong { display: block; color: var(--primary-dark); font-size: 1.02rem; }
     .ig-left span { font-size: 0.88rem; color: var(--muted); }
     .ig-av { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; border: 3px solid var(--primary); flex-shrink: 0; }
-    .ig-av-ico { width: 50px; height: 50px; border-radius: 50%; background: var(--soft); display: grid; place-items: center; font-size: 1.4rem; flex-shrink: 0; }
+    .ig-av-ico { width: 50px; height: 50px; border-radius: 50%; background: var(--soft); color: var(--primary); display: grid; place-items: center; flex-shrink: 0; }
 
     .rev-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 18px; }
     .rev-card { background: #fff; border-radius: 22px; padding: 24px; border: 2px solid var(--soft); transition: transform 0.25s; }
     .rev-card:hover { transform: translateY(-4px); }
-    .stars { color: #f59e0b; font-size: 1rem; margin-bottom: 10px; }
     .rev-card p { font-size: 0.93rem; margin-bottom: 14px; }
     .rev-author { font-size: 0.84rem; color: var(--muted); font-weight: 700; }
 
@@ -98,7 +98,7 @@
 
     .contact-split { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: stretch; }
     .panel { background: #fff; border-radius: 26px; padding: 28px; border: 2px solid var(--soft); }
-    .panel h3 { font-size: 1.4rem; color: var(--primary-dark); margin-bottom: 10px; }
+    .panel h3 { font-size: 1.38rem; color: var(--primary-dark); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
     .c-meta { color: var(--muted); font-size: 0.93rem; margin-bottom: 7px; }
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 0.84rem; font-weight: 700; margin-bottom: 5px; color: var(--primary-dark); }
@@ -123,14 +123,16 @@
     }
     .reveal {
       opacity: 0;
-      transform: translateY(26px);
+      transform: translateY(24px);
       transition: opacity 0.65s cubic-bezier(.22,.61,.36,1), transform 0.65s cubic-bezier(.22,.61,.36,1);
     }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
     .float-anim { animation: floatY 4.5s ease-in-out infinite; }
+    .ic { width: 17px; height: 17px; stroke-width: 2.2; flex-shrink: 0; }
+    .ic-sm { width: 15px; height: 15px; stroke-width: 2.2; flex-shrink: 0; }
+    .ic-lg { width: 24px; height: 24px; stroke-width: 2; flex-shrink: 0; }
+    .star-row { display: inline-flex; gap: 3px; color: #f59e0b; margin-bottom: 10px; }
+    .star-row svg { width: 16px; height: 16px; fill: #f59e0b; stroke: #f59e0b; }
     .wa-fab {
       position: fixed; right: 18px; bottom: 18px; z-index: 70;
       background: #16a34a; color: #fff; padding: 12px 18px; border-radius: 999px;
@@ -148,7 +150,7 @@
           .hero { max-width: 1160px; margin: 0 auto; padding: 52px 20px 34px; display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 40px; align-items: center; }
           .blob-wrap { position: relative; }
           .blob-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 38% 62% 55% 45% / 44% 40% 60% 56%; border: 6px solid #fff; box-shadow: 0 24px 50px rgba(0,0,0,0.12); display: block; }
-          .float-tag { position: absolute; bottom: 14px; left: 14px; background: #fff; padding: 10px 16px; border-radius: 999px; font-weight: 700; font-size: 0.84rem; color: var(--primary-dark); box-shadow: 0 12px 28px rgba(0,0,0,0.12); }
+          .float-tag { position: absolute; bottom: 14px; left: 14px; background: #fff; padding: 10px 16px; border-radius: 999px; font-weight: 700; font-size: 0.84rem; color: var(--primary-dark); box-shadow: 0 12px 28px rgba(0,0,0,0.12); display: inline-flex; align-items: center; gap: 7px; }
           .wave-sep svg { display: block; width: 100%; height: 48px; }
         
 
@@ -181,9 +183,9 @@
 </head>
 <body>
   <div class="topbar">
-    <span>📍 <strong>Seyhan / Reşatbey</strong></span>
-    <span class="hide-sm">🕒 Her Gün: 09:00 – 21:00</span>
-    <span>📞 <a href="tel:+905016514601"><strong>0501 651 46 01</strong></a></span>
+    <span><i data-lucide="map-pin" class="ic-sm"></i><strong>Seyhan / Reşatbey</strong></span>
+    <span class="hide-sm"><i data-lucide="clock" class="ic-sm"></i>Her Gün: 09:00 – 21:00</span>
+    <span><i data-lucide="phone" class="ic-sm"></i><a href="tel:+905016514601"><strong>0501 651 46 01</strong></a></span>
   </div>
 
   <header>
@@ -201,14 +203,14 @@
         <a href="#yorumlar">Yorumlar</a>
         <a href="#iletisim">İletişim &amp; Harita</a>
       </nav>
-      <a class="btn btn-primary" href="https://wa.me/905016514601?text=Merhaba%20Lucky%20Pet%20Shop%20%26%20Pet%20Kuaf%C3%B6r%2C%20bilgi%20almak%20istiyorum." target="_blank">💬 WhatsApp</a>
+      <a class="btn btn-primary" href="https://wa.me/905016514601?text=Merhaba%20Lucky%20Pet%20Shop%20%26%20Pet%20Kuaf%C3%B6r%2C%20bilgi%20almak%20istiyorum." target="_blank"><i data-lucide="message-circle" class="ic-sm"></i> WhatsApp</a>
     </div>
     <div class="mobile-nav">
-      <a href="#urunler">🐾 Hizmetler</a>
-      <a href="#galeri">📸 Galeri</a>
-      <a href="#yorumlar">⭐ Yorumlar</a>
-      <a href="#sss">❓ S.S.S.</a>
-      <a href="#iletisim">📍 İletişim</a>
+      <a href="#urunler"><i data-lucide="paw-print" class="ic-sm"></i> Hizmetler</a>
+      <a href="#galeri"><i data-lucide="image" class="ic-sm"></i> Galeri</a>
+      <a href="#yorumlar"><i data-lucide="star" class="ic-sm"></i> Yorumlar</a>
+      <a href="#sss"><i data-lucide="help-circle" class="ic-sm"></i> S.S.S.</a>
+      <a href="#iletisim"><i data-lucide="map-pin" class="ic-sm"></i> İletişim</a>
     </div>
   </header>
 
@@ -216,45 +218,51 @@
     
         <section class="hero">
           <div class="reveal">
-            <div class="pill">🍀 Reşatbey Şairler Parkı İçi • Pet Dostu Mağaza</div>
+            <div class="pill"><i data-lucide="clover" class="ic-sm"></i><span>Reşatbey Şairler Parkı İçi • Pet Dostu Mağaza</span></div>
             <h1>Patili Dostlarınız İçin <span>Sağlıklı Mama</span>, Aksesuar ve Kuaför!</h1>
             <p>Şairler Parkı'nda yürüyüş yaparken dostunuzla birlikte uğrayabileceğiniz Lucky Pet Shop'ta kedi, köpek, kuş, balık ve kemirgen ürünleri ile şefkatli pet kuaför hizmeti haftanın 7 günü yanınızda.</p>
-            <div class="cta-row"><a href="#iletisim" class="btn btn-primary">💬 WhatsApp'tan Ulaş</a><a href="#urunler" class="btn btn-soft">Ürünleri İncele</a></div>
+            <div class="cta-row"><a href="#iletisim" class="btn btn-primary"><i data-lucide="message-circle" class="ic-sm"></i> WhatsApp'tan Ulaş</a><a href="#urunler" class="btn btn-soft">Ürünleri İncele</a></div>
           </div>
           <div class="blob-wrap reveal">
             <img class="blob-img float-anim" src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=900&q=80" alt="Lucky Pet Shop & Pet Kuaför" />
-            <div class="float-tag">🐾 09:00 – 21:00 • Her Gün Açık</div>
+            <div class="float-tag"><i data-lucide="paw-print" class="ic-sm"></i><span>09:00 – 21:00 • Her Gün Açık</span></div>
           </div>
         </section>
         <div class="wave-sep"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path fill="#ffffff" d="M0,40 C360,90 1080,-10 1440,45 L1440,80 L0,80 Z"></path></svg></div>
-        <div class="ribbon"><div class="ribbon-inner"><span class="brand-chip">🐾 Royal Canin</span><span class="brand-chip">🐾 Pro Plan</span><span class="brand-chip">🐾 N&D</span><span class="brand-chip">🐾 Brit Care</span><span class="brand-chip">🐾 Reflex</span><span class="brand-chip">🐾 Acana</span></div></div>
+        <div class="ribbon"><div class="ribbon-inner"><span class="brand-chip"><i data-lucide="check-circle-2" class="ic-sm"></i> Royal Canin</span><span class="brand-chip"><i data-lucide="check-circle-2" class="ic-sm"></i> Pro Plan</span><span class="brand-chip"><i data-lucide="check-circle-2" class="ic-sm"></i> N&D</span><span class="brand-chip"><i data-lucide="check-circle-2" class="ic-sm"></i> Brit Care</span><span class="brand-chip"><i data-lucide="check-circle-2" class="ic-sm"></i> Reflex</span><span class="brand-chip"><i data-lucide="check-circle-2" class="ic-sm"></i> Acana</span></div></div>
         <section id="urunler" style="background:#fff;">
           <div class="container">
             <div class="sec-head reveal"><small>Özenle Seçilmiş</small><h2>Ürün &amp; Hizmetlerimiz</h2></div>
-            <div class="tabs"><button class="tab active" data-cat="all">Tümü</button><button class="tab" data-cat="kedi">🐱 Kedi</button><button class="tab" data-cat="kopek">🐶 Köpek</button><button class="tab" data-cat="kuafor">✂️ Kuaför</button><button class="tab" data-cat="kus">🦜 Kuş &amp; Balık</button></div>
-            <div class="grid-cards" id="catalog"><article class="card reveal" data-cat="kedi"><div><div class="card-ico">🐱</div><h3>Kedi Kuru & Yaş Mamaları</h3><p>Kısırlaştırılmış, yavru ve hassas kediler için seçkin markaların taze stok mamaları.</p></div><a class="card-link" href="https://wa.me/905016514601?text=Merhaba%20Lucky%20Pet%20Shop%20%26%20Pet%20Kuaf%C3%B6r%2C%20Kedi%20Kuru%20%26%20Ya%C5%9F%20Mamalar%C4%B1%20hakk%C4%B1nda%20bilgi%20alabilir%20miyim%3F" target="_blank">💬 WhatsApp'tan Sor →</a></article>
-<article class="card reveal" data-cat="kopek"><div><div class="card-ico">🐶</div><h3>Köpek Mamaları & Ödüller</h3><p>Küçük, orta ve büyük ırklar için yüksek proteinli mamalar ve doğal ödül kemikleri.</p></div><a class="card-link" href="https://wa.me/905016514601?text=Merhaba%20Lucky%20Pet%20Shop%20%26%20Pet%20Kuaf%C3%B6r%2C%20K%C3%B6pek%20Mamalar%C4%B1%20%26%20%C3%96d%C3%BCller%20hakk%C4%B1nda%20bilgi%20alabilir%20miyim%3F" target="_blank">💬 WhatsApp'tan Sor →</a></article>
-<article class="card reveal" data-cat="kuafor"><div><div class="card-ico">✂️</div><h3>Pet Kuaför & Banyo</h3><p>Reşatbey'deki mağazamızda hijyenik tüy kesimi, banyo, tarama ve tırnak bakımı.</p></div><a class="card-link" href="https://wa.me/905016514601?text=Merhaba%20Lucky%20Pet%20Shop%20%26%20Pet%20Kuaf%C3%B6r%2C%20Pet%20Kuaf%C3%B6r%20%26%20Banyo%20hakk%C4%B1nda%20bilgi%20alabilir%20miyim%3F" target="_blank">💬 WhatsApp'tan Sor →</a></article>
-<article class="card reveal" data-cat="kus"><div><div class="card-ico">🐠</div><h3>Akvaryum, Kuş & Kemirgen</h3><p>Balık filtreleri, süs balığı yemleri, kuş kafesleri ve vitamin çeşitleri.</p></div><a class="card-link" href="https://wa.me/905016514601?text=Merhaba%20Lucky%20Pet%20Shop%20%26%20Pet%20Kuaf%C3%B6r%2C%20Akvaryum%2C%20Ku%C5%9F%20%26%20Kemirgen%20hakk%C4%B1nda%20bilgi%20alabilir%20miyim%3F" target="_blank">💬 WhatsApp'tan Sor →</a></article>
-<article class="card reveal" data-cat="kedi"><div><div class="card-ico">🧼</div><h3>Kedi Kumu & Hijyen</h3><p>Tozsuz bentonit, aktif karbonlu kumlar, pet şampuanları ve taraklar.</p></div><a class="card-link" href="https://wa.me/905016514601?text=Merhaba%20Lucky%20Pet%20Shop%20%26%20Pet%20Kuaf%C3%B6r%2C%20Kedi%20Kumu%20%26%20Hijyen%20hakk%C4%B1nda%20bilgi%20alabilir%20miyim%3F" target="_blank">💬 WhatsApp'tan Sor →</a></article>
-<article class="card reveal" data-cat="kopek"><div><div class="card-ico">🎀</div><h3>Tasma, Kıyafet & Oyuncak</h3><p>Göğüs tasmaları, gezdirme kayışları, kedi tırmalama tahtaları ve taşıma çantaları.</p></div><a class="card-link" href="https://wa.me/905016514601?text=Merhaba%20Lucky%20Pet%20Shop%20%26%20Pet%20Kuaf%C3%B6r%2C%20Tasma%2C%20K%C4%B1yafet%20%26%20Oyuncak%20hakk%C4%B1nda%20bilgi%20alabilir%20miyim%3F" target="_blank">💬 WhatsApp'tan Sor →</a></article></div>
+            <div class="tabs">
+      <button class="tab active" data-cat="all"><i data-lucide="layout-grid" class="ic-sm"></i> Tümü</button>
+      <button class="tab" data-cat="kedi"><i data-lucide="cat" class="ic-sm"></i> Kedi</button>
+      <button class="tab" data-cat="kopek"><i data-lucide="dog" class="ic-sm"></i> Köpek</button>
+      <button class="tab" data-cat="kuafor"><i data-lucide="scissors" class="ic-sm"></i> Kuaför</button>
+      <button class="tab" data-cat="kus"><i data-lucide="bird" class="ic-sm"></i> Kuş &amp; Balık</button>
+    </div>
+            <div class="grid-cards" id="catalog"><article class="card reveal" data-cat="kedi"><div><div class="card-ico"><i data-lucide="cat" class="ic-lg"></i></div><h3>Kedi Kuru & Yaş Mamaları</h3><p>Kısırlaştırılmış, yavru ve hassas kediler için seçkin markaların taze stok mamaları.</p></div><a class="card-link" href="https://wa.me/905016514601?text=Merhaba%20Lucky%20Pet%20Shop%20%26%20Pet%20Kuaf%C3%B6r%2C%20Kedi%20Kuru%20%26%20Ya%C5%9F%20Mamalar%C4%B1%20hakk%C4%B1nda%20bilgi%20alabilir%20miyim%3F" target="_blank"><span>WhatsApp'tan Sor</span><i data-lucide="arrow-right" class="ic-sm"></i></a></article>
+<article class="card reveal" data-cat="kopek"><div><div class="card-ico"><i data-lucide="dog" class="ic-lg"></i></div><h3>Köpek Mamaları & Ödüller</h3><p>Küçük, orta ve büyük ırklar için yüksek proteinli mamalar ve doğal ödül kemikleri.</p></div><a class="card-link" href="https://wa.me/905016514601?text=Merhaba%20Lucky%20Pet%20Shop%20%26%20Pet%20Kuaf%C3%B6r%2C%20K%C3%B6pek%20Mamalar%C4%B1%20%26%20%C3%96d%C3%BCller%20hakk%C4%B1nda%20bilgi%20alabilir%20miyim%3F" target="_blank"><span>WhatsApp'tan Sor</span><i data-lucide="arrow-right" class="ic-sm"></i></a></article>
+<article class="card reveal" data-cat="kuafor"><div><div class="card-ico"><i data-lucide="scissors" class="ic-lg"></i></div><h3>Pet Kuaför & Banyo</h3><p>Reşatbey'deki mağazamızda hijyenik tüy kesimi, banyo, tarama ve tırnak bakımı.</p></div><a class="card-link" href="https://wa.me/905016514601?text=Merhaba%20Lucky%20Pet%20Shop%20%26%20Pet%20Kuaf%C3%B6r%2C%20Pet%20Kuaf%C3%B6r%20%26%20Banyo%20hakk%C4%B1nda%20bilgi%20alabilir%20miyim%3F" target="_blank"><span>WhatsApp'tan Sor</span><i data-lucide="arrow-right" class="ic-sm"></i></a></article>
+<article class="card reveal" data-cat="kus"><div><div class="card-ico"><i data-lucide="fish" class="ic-lg"></i></div><h3>Akvaryum, Kuş & Kemirgen</h3><p>Balık filtreleri, süs balığı yemleri, kuş kafesleri ve vitamin çeşitleri.</p></div><a class="card-link" href="https://wa.me/905016514601?text=Merhaba%20Lucky%20Pet%20Shop%20%26%20Pet%20Kuaf%C3%B6r%2C%20Akvaryum%2C%20Ku%C5%9F%20%26%20Kemirgen%20hakk%C4%B1nda%20bilgi%20alabilir%20miyim%3F" target="_blank"><span>WhatsApp'tan Sor</span><i data-lucide="arrow-right" class="ic-sm"></i></a></article>
+<article class="card reveal" data-cat="kedi"><div><div class="card-ico"><i data-lucide="sparkles" class="ic-lg"></i></div><h3>Kedi Kumu & Hijyen</h3><p>Tozsuz bentonit, aktif karbonlu kumlar, pet şampuanları ve taraklar.</p></div><a class="card-link" href="https://wa.me/905016514601?text=Merhaba%20Lucky%20Pet%20Shop%20%26%20Pet%20Kuaf%C3%B6r%2C%20Kedi%20Kumu%20%26%20Hijyen%20hakk%C4%B1nda%20bilgi%20alabilir%20miyim%3F" target="_blank"><span>WhatsApp'tan Sor</span><i data-lucide="arrow-right" class="ic-sm"></i></a></article>
+<article class="card reveal" data-cat="kopek"><div><div class="card-ico"><i data-lucide="gift" class="ic-lg"></i></div><h3>Tasma, Kıyafet & Oyuncak</h3><p>Göğüs tasmaları, gezdirme kayışları, kedi tırmalama tahtaları ve taşıma çantaları.</p></div><a class="card-link" href="https://wa.me/905016514601?text=Merhaba%20Lucky%20Pet%20Shop%20%26%20Pet%20Kuaf%C3%B6r%2C%20Tasma%2C%20K%C4%B1yafet%20%26%20Oyuncak%20hakk%C4%B1nda%20bilgi%20alabilir%20miyim%3F" target="_blank"><span>WhatsApp'tan Sor</span><i data-lucide="arrow-right" class="ic-sm"></i></a></article></div>
           </div>
         </section>
         <section id="galeri"><div class="container"><div class="sec-head reveal"><small>Fotoğraf Galerisi</small><h2>Mağazamızdan &amp; Mutlu Patilerden</h2></div><div class="gallery-grid"><div class="gal-item reveal"><img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=900&q=80" alt="Kedi Mamaları & Kum" loading="lazy" /><div class="gal-cap">Kedi Mamaları & Kum</div></div>
 <div class="gal-item reveal"><img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=900&q=80" alt="Şefkatli Pet Kuaför" loading="lazy" /><div class="gal-cap">Şefkatli Pet Kuaför</div></div>
 <div class="gal-item reveal"><img src="https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?auto=format&fit=crop&w=900&q=80" alt="Akvaryum & Balık" loading="lazy" /><div class="gal-cap">Akvaryum & Balık</div></div>
 <div class="gal-item reveal"><img src="https://images.unsplash.com/photo-1552728089-57bdde30beb3?auto=format&fit=crop&w=900&q=80" alt="Kuş & Kafes Ürünleri" loading="lazy" /><div class="gal-cap">Kuş & Kafes Ürünleri</div></div></div><div class="ig-banner reveal">
-          <div class="ig-left"><div class="ig-av-ico">📸</div><div><strong>@luckypetshop001 • Instagram Sayfamız</strong><span>Güncel paylaşımlar, kampanyalar ve mutlu patiler için takip edin!</span></div></div>
-          <a class="btn btn-primary" href="https://instagram.com/luckypetshop001" target="_blank">Instagram'da Gör →</a>
+          <div class="ig-left"><div class="ig-av-ico"><i data-lucide="instagram" class="ic-lg"></i></div><div><strong>@luckypetshop001 • Resmi Instagram Sayfamız</strong><span>Güncel paylaşımlar, kampanyalar ve mutlu patiler için takip edin.</span></div></div>
+          <a class="btn btn-primary" href="https://instagram.com/luckypetshop001" target="_blank"><i data-lucide="instagram" class="ic-sm"></i> Instagram'da Gör</a>
         </div></div></section>
         
 
     <section id="yorumlar">
       <div class="container">
         <div class="sec-head reveal"><small>Müşteri Memnuniyeti</small><h2>Adana'dan Mutlu Pati Sahipleri</h2></div>
-        <div class="rev-grid"><div class="rev-card reveal"><div class="stars">★★★★★</div><p>"Şairler Parkı'nda köpeğimizi gezdirirken hep uğruyoruz. Hem çok ilgililer hem de mamalar her zaman taze."</p><div class="rev-author">— Merve A. • Reşatbey</div></div>
-<div class="rev-card reveal"><div class="stars">★★★★★</div><p>"Adana içi teslimatları çok hızlı, WhatsApp'tan yazdığım gibi aynı gün kapımıza geldi."</p><div class="rev-author">— Burak K. • Seyhan</div></div>
-<div class="rev-card reveal"><div class="stars">★★★★★</div><p>"Kedimizin kuaför bakımını burada yaptırdık, çok sakin ve temiz bir ortam."</p><div class="rev-author">— Selin T. • Reşatbey</div></div></div>
+        <div class="rev-grid"><div class="rev-card reveal"><div class="star-row"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div><p>"Şairler Parkı'nda köpeğimizi gezdirirken hep uğruyoruz. Hem çok ilgililer hem de mamalar her zaman taze."</p><div class="rev-author">Merve A. • Reşatbey</div></div>
+<div class="rev-card reveal"><div class="star-row"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div><p>"Adana içi teslimatları çok hızlı, WhatsApp'tan yazdığım gibi aynı gün kapımıza geldi."</p><div class="rev-author">Burak K. • Seyhan</div></div>
+<div class="rev-card reveal"><div class="star-row"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div><p>"Kedimizin kuaför bakımını burada yaptırdık, çok sakin ve temiz bir ortam."</p><div class="rev-author">Selin T. • Reşatbey</div></div></div>
       </div>
     </section>
 
@@ -270,18 +278,18 @@
     <section id="iletisim" style="padding-top:10px;">
       <div class="container contact-split">
         <div class="panel reveal">
-          <h3>💬 Hızlı WhatsApp Sipariş & Randevu</h3>
+          <h3><i data-lucide="message-square" class="ic"></i> Hızlı WhatsApp Sipariş &amp; Randevu</h3>
           <p class="c-meta" style="margin-bottom:16px;">Bilgileri doldurun, anında iletişime geçelim.</p>
           <form id="quickForm">
             <div class="field"><label for="cname">Adınız Soyadınız</label><input id="cname" type="text" placeholder="Örn: Ayşe Demir" required /></div>
             <div class="field"><label for="ctopic">Konu / Hizmet</label><select id="ctopic"><option>Mama / Ürün Siparişi (Adana İçi Teslimat)</option><option>Pet Kuaför Randevusu</option><option>Stok & Fiyat Bilgisi</option></select></div>
             <div class="field"><label for="cnote">Kısa Notunuz</label><input id="cnote" type="text" placeholder="Örn: Mama siparişi veya uygun randevu saati..." required /></div>
-            <button type="submit" class="btn btn-primary" style="width:100%;">💬 WhatsApp ile Gönder</button>
+            <button type="submit" class="btn btn-primary" style="width:100%;"><i data-lucide="send" class="ic-sm"></i> WhatsApp ile Gönder</button>
           </form>
         </div>
 
         <div class="panel reveal">
-          <h3>📍 İletişim &amp; Konum</h3>
+          <h3><i data-lucide="map-pin" class="ic"></i> İletişim &amp; Konum</h3>
           <p class="c-meta"><strong>Adres:</strong> Reşatbey Mah., Stadyum Cad. 62029. Sk., Şairler Parkı İçi (Muhtarlık Yanı), Seyhan / Adana</p>
           
           <p class="c-meta"><strong>Telefon:</strong> <a href="tel:+905016514601" style="color:var(--primary);font-weight:700;">0501 651 46 01</a> / <a href="tel:+905352065972"><strong>0535 206 59 72</strong></a></p>
@@ -292,14 +300,17 @@
     </section>
   </main>
 
-  <a class="wa-fab" href="https://wa.me/905016514601?text=Merhaba%20Lucky%20Pet%20Shop%20%26%20Pet%20Kuaf%C3%B6r%2C%20bilgi%20almak%20istiyorum." target="_blank">💬 WhatsApp</a>
+  <a class="wa-fab" href="https://wa.me/905016514601?text=Merhaba%20Lucky%20Pet%20Shop%20%26%20Pet%20Kuaf%C3%B6r%2C%20bilgi%20almak%20istiyorum." target="_blank"><i data-lucide="message-circle" class="ic-sm"></i> WhatsApp</a>
 
   <footer>
     <strong>Lucky Pet Shop & Pet Kuaför</strong> — Seyhan / Reşatbey • Tüm Hakları Saklıdır © 2026
   </footer>
 
   
+  <script src="https://unpkg.com/lucide@latest"></script>
   <script>
+    if (window.lucide) { lucide.createIcons(); }
+
     const io = new IntersectionObserver((entries) => {
       entries.forEach(en => {
         if (en.isIntersecting) {
