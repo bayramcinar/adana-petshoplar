@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mavi Pet Shop | Çukurova / Beyazevler</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0284c7;
+      --primary-dark: #075985;
+      --accent: #38bdf8;
+      --bg: #f0f9ff;
+      --soft: #e0f2fe;
+      --ink: #1f2937;
+      --muted: #52606d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+    body { font-family: 'Nunito', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; overflow-x: hidden; }
+    h1, h2, h3, h4, .brand-title { font-family: 'Comfortaa', cursive, sans-serif; }
+    a { text-decoration: none; color: inherit; }
+
+    .topbar { background: var(--primary-dark); color: #f8fafc; font-size: 0.82rem; padding: 7px 16px; display: flex; justify-content: center; gap: 8px 22px; flex-wrap: wrap; text-align: center; }
+    .topbar span { display: inline-flex; align-items: center; gap: 6px; }
+    .topbar strong { color: #fde68a; }
+
+    header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.96); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(0,0,0,0.06); }
+    .nav { max-width: 1160px; margin: 0 auto; padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand svg { flex-shrink: 0; }
+    .brand-title { font-size: 1.3rem; font-weight: 700; color: var(--primary-dark); line-height: 1.1; }
+    .brand small { display: block; font-size: 0.74rem; color: var(--muted); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px; }
+    nav { display: flex; gap: 22px; font-weight: 700; font-size: 0.92rem; }
+    nav a:hover { color: var(--primary); }
+
+    .mobile-nav { display: none; background: #fff; border-bottom: 1px solid rgba(0,0,0,0.06); padding: 8px 14px; gap: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .mobile-nav::-webkit-scrollbar { display: none; }
+    .mobile-nav a { flex-shrink: 0; padding: 6px 13px; border-radius: 999px; background: var(--bg); border: 1px solid var(--soft); color: var(--primary-dark); font-size: 0.82rem; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 22px; border-radius: 999px; font-weight: 700; font-size: 0.92rem; border: none; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; white-space: nowrap; }
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 10px 24px rgba(0,0,0,0.14); }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
+    .btn-soft { background: var(--soft); color: var(--primary-dark); }
+
+    .pill { display: inline-flex; align-items: center; gap: 7px; background: #fff; border: 2px solid var(--soft); color: var(--primary-dark); padding: 7px 15px; border-radius: 999px; font-weight: 700; font-size: 0.84rem; margin-bottom: 16px; }
+    h1 { font-size: clamp(2rem, 4.1vw, 3.25rem); line-height: 1.12; color: var(--primary-dark); margin-bottom: 14px; }
+    h1 span { color: var(--primary); }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .ribbon { background: #fff; border-top: 1px solid rgba(0,0,0,0.05); border-bottom: 1px solid rgba(0,0,0,0.05); padding: 16px 20px; }
+    .ribbon-inner { max-width: 1160px; margin: 0 auto; display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .brand-chip { background: var(--bg); border: 1.5px solid var(--soft); color: var(--primary-dark); padding: 7px 15px; border-radius: 999px; font-weight: 700; font-size: 0.84rem; display: inline-flex; align-items: center; gap: 6px; }
+
+    section { padding: 62px 20px; }
+    .container { max-width: 1160px; margin: 0 auto; }
+    .sec-head { text-align: center; max-width: 640px; margin: 0 auto 34px; }
+    .sec-head small { color: var(--primary); font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; }
+    .sec-head h2 { font-size: clamp(1.75rem, 3vw, 2.4rem); color: var(--primary-dark); margin: 6px 0 8px; }
+
+    .tabs { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+    .tab { padding: 8px 16px; border-radius: 999px; border: 2px solid var(--soft); background: #fff; color: var(--primary-dark); font-weight: 700; font-size: 0.86rem; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 6px; }
+    .tab.active, .tab:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 18px; }
+    .card { background: #fff; border-radius: 24px; padding: 24px; border: 2px solid var(--soft); display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.25s, box-shadow 0.25s; }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 18px 34px rgba(0,0,0,0.07); }
+    .card-ico { width: 52px; height: 52px; border-radius: 16px; background: var(--soft); color: var(--primary); display: grid; place-items: center; margin-bottom: 14px; flex-shrink: 0; }
+    .card h3 { font-size: 1.22rem; color: var(--primary-dark); margin-bottom: 8px; }
+    .card p { font-size: 0.92rem; color: var(--muted); margin-bottom: 16px; }
+    .card-link { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 0.86rem; color: var(--primary); }
+
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px; }
+    .gal-item { position: relative; border-radius: 22px; overflow: hidden; aspect-ratio: 4/3; border: 4px solid #fff; box-shadow: 0 12px 26px rgba(0,0,0,0.07); }
+    .gal-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; display: block; }
+    .gal-item:hover img { transform: scale(1.07); }
+    .gal-cap { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.72)); color: #fff; padding: 18px 14px 10px; font-weight: 700; font-size: 0.88rem; }
+
+    .ig-banner { margin-top: 26px; background: var(--bg); border: 2px solid var(--soft); border-radius: 22px; padding: 18px 22px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .ig-left { display: flex; align-items: center; gap: 14px; }
+    .ig-left strong { display: block; color: var(--primary-dark); font-size: 1.02rem; }
+    .ig-left span { font-size: 0.88rem; color: var(--muted); }
+    .ig-av { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; border: 3px solid var(--primary); flex-shrink: 0; }
+    .ig-av-ico { width: 50px; height: 50px; border-radius: 50%; background: var(--soft); color: var(--primary); display: grid; place-items: center; flex-shrink: 0; }
+
+    .rev-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 18px; }
+    .rev-card { background: #fff; border-radius: 22px; padding: 24px; border: 2px solid var(--soft); transition: transform 0.25s; }
+    .rev-card:hover { transform: translateY(-4px); }
+    .rev-card p { font-size: 0.93rem; margin-bottom: 14px; }
+    .rev-author { font-size: 0.84rem; color: var(--muted); font-weight: 700; }
+
+    .faq-list { max-width: 780px; margin: 0 auto; display: grid; gap: 12px; }
+    details { background: #fff; border: 2px solid var(--soft); border-radius: 18px; padding: 16px 20px; }
+    summary { font-weight: 700; cursor: pointer; color: var(--primary-dark); }
+    details p { margin-top: 10px; color: var(--muted); font-size: 0.93rem; }
+
+    .contact-split { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: stretch; }
+    .panel { background: #fff; border-radius: 26px; padding: 28px; border: 2px solid var(--soft); }
+    .panel h3 { font-size: 1.38rem; color: var(--primary-dark); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+    .c-meta { color: var(--muted); font-size: 0.93rem; margin-bottom: 7px; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.84rem; font-weight: 700; margin-bottom: 5px; color: var(--primary-dark); }
+    .field input, .field select { width: 100%; padding: 12px 14px; border-radius: 14px; border: 1.5px solid #e2e8f0; font-family: inherit; font-size: 16px; background: #fff; }
+    .map-frame { width: 100%; height: 235px; border: 0; border-radius: 18px; margin-top: 12px; }
+
+    footer { background: var(--primary-dark); color: #f8fafc; text-align: center; padding: 28px 20px; font-size: 0.9rem; }
+
+    
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+    @keyframes waPulse {
+      0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.55); }
+      70% { box-shadow: 0 0 0 14px rgba(22, 163, 74, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+    }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s cubic-bezier(.22,.61,.36,1), transform 0.65s cubic-bezier(.22,.61,.36,1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .float-anim { animation: floatY 4.5s ease-in-out infinite; }
+    .ic { width: 17px; height: 17px; stroke-width: 2.2; flex-shrink: 0; }
+    .ic-sm { width: 15px; height: 15px; stroke-width: 2.2; flex-shrink: 0; }
+    .ic-lg { width: 24px; height: 24px; stroke-width: 2; flex-shrink: 0; }
+    .star-row { display: inline-flex; gap: 3px; color: #f59e0b; margin-bottom: 10px; }
+    .star-row svg { width: 16px; height: 16px; fill: #f59e0b; stroke: #f59e0b; }
+    .wa-fab {
+      position: fixed; right: 18px; bottom: 18px; z-index: 70;
+      background: #16a34a; color: #fff; padding: 12px 18px; border-radius: 999px;
+      font-weight: 700; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 8px;
+      animation: waPulse 2.4s infinite; transition: transform 0.2s, background 0.2s;
+    }
+    .wa-fab:hover { background: #15803d; transform: scale(1.04); }
+    .brand-avatar {
+      width: 46px; height: 46px; border-radius: 50%; object-fit: cover;
+      border: 2.5px solid var(--primary); flex-shrink: 0; background: #fff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    }
+
+    
+          .dark-hero-wrap {
+            background: radial-gradient(circle at 80% 20%, var(--primary), var(--primary-dark) 65%);
+            color: #fff; padding: 56px 20px 64px; position: relative; overflow: hidden;
+          }
+          .dark-hero { max-width: 1160px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; }
+          .dark-hero .pill { background: rgba(255,255,255,0.14); color: #fde68a; border-color: rgba(255,255,255,0.22); }
+          .dark-hero h1 { color: #fff; }
+          .dark-hero h1 span { color: #fde047; }
+          .dark-hero p { color: #e2e8f0; }
+          .dark-hero .btn-soft { background: rgba(255,255,255,0.14); color: #fff; }
+          .dark-photo { border-radius: 28px; overflow: hidden; border: 4px solid rgba(255,255,255,0.28); box-shadow: 0 26px 56px rgba(0,0,0,0.35); aspect-ratio: 4/3; }
+          .dark-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+          .marquee-bar { background: #111827; padding: 14px 0; overflow: hidden; white-space: nowrap; }
+          .marquee-track { display: inline-flex; gap: 16px; animation: marquee 22s linear infinite; }
+          .marquee-bar .brand-chip { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.16); color: #fde68a; }
+          @media (max-width: 860px) { .dark-hero { grid-template-columns: 1fr; gap: 26px; } .dark-hero-wrap { padding: 34px 16px 42px; } }
+        
+
+    @media (max-width: 860px) {
+      .hero, .contact-split { grid-template-columns: 1fr; }
+      nav { display: none; }
+      .mobile-nav { display: flex; }
+    }
+    @media (max-width: 640px) {
+      .topbar { font-size: 0.74rem; padding: 6px 12px; }
+      .topbar .hide-sm { display: none; }
+      .nav { padding: 10px 14px; }
+      .brand svg, .brand-avatar { width: 38px; height: 38px; }
+      .brand-title { font-size: 1.05rem; }
+      .brand small { font-size: 0.68rem; max-width: 150px; }
+      header .btn { padding: 8px 13px; font-size: 0.8rem; }
+      h1 { font-size: 1.82rem; }
+      section { padding: 40px 16px; }
+      .cta-row { flex-direction: column; gap: 10px; }
+      .cta-row .btn { width: 100%; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .gal-item { border-width: 3px; border-radius: 16px; }
+      .gal-cap { padding: 12px 10px 8px; font-size: 0.76rem; }
+      .ig-banner .btn { width: 100%; }
+      .panel { padding: 20px; border-radius: 20px; }
+      .wa-fab { right: 14px; bottom: 14px; padding: 10px 15px; font-size: 0.84rem; }
+      footer { padding: 24px 16px 82px; font-size: 0.84rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <span><i data-lucide="map-pin" class="ic-sm"></i><strong>Çukurova / Beyazevler</strong></span>
+    <span class="hide-sm"><i data-lucide="clock" class="ic-sm"></i>Pazartesi – Pazar: 09:00 – 20:30</span>
+    <span><i data-lucide="phone" class="ic-sm"></i><a href="tel:+905075836694"><strong>0507 583 66 94</strong></a></span>
+  </div>
+
+  <header>
+    <div class="nav">
+      <a href="#" class="brand">
+        <svg width="46" height="46" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="18" fill="#0284c7"/><circle cx="23" cy="26" r="4" fill="#e0f2fe"/><circle cx="32" cy="21" r="4.5" fill="#e0f2fe"/><circle cx="41" cy="26" r="4" fill="#e0f2fe"/><ellipse cx="32" cy="39" rx="10" ry="7" fill="#ffffff"/></svg>
+        <div>
+          <div class="brand-title">Mavi Pet Shop</div>
+          <small>Beyazevler'in Samimi Pet Shopu • Çukurova</small>
+        </div>
+      </a>
+      <nav>
+        <a href="#urunler">Ürün &amp; Hizmetler</a>
+        <a href="#galeri">Galeri</a>
+        <a href="#yorumlar">Yorumlar</a>
+        <a href="#iletisim">İletişim &amp; Harita</a>
+      </nav>
+      <a class="btn btn-primary" href="https://wa.me/905075836694?text=Merhaba%20Mavi%20Pet%20Shop%2C%20bilgi%20almak%20istiyorum." target="_blank"><i data-lucide="message-circle" class="ic-sm"></i> WhatsApp</a>
+    </div>
+    <div class="mobile-nav">
+      <a href="#urunler"><i data-lucide="paw-print" class="ic-sm"></i> Hizmetler</a>
+      <a href="#galeri"><i data-lucide="image" class="ic-sm"></i> Galeri</a>
+      <a href="#yorumlar"><i data-lucide="star" class="ic-sm"></i> Yorumlar</a>
+      <a href="#sss"><i data-lucide="help-circle" class="ic-sm"></i> S.S.S.</a>
+      <a href="#iletisim"><i data-lucide="map-pin" class="ic-sm"></i> İletişim</a>
+    </div>
+  </header>
+
+  <main>
+    
+        <div class="dark-hero-wrap">
+          <div class="dark-hero">
+            <div class="reveal">
+              <div class="pill"><i data-lucide="paw-print" class="ic-sm"></i><span>Beyazevler'in Güler Yüzlü Pet Shopu • Çukurova</span></div>
+              <h1>Beyazevler'de Minik Dostlar İçin <span>Ferah &amp; Güvenilir</span> Alışveriş!</h1>
+              <p>Beyazevler 80054. Sokak'taki Mavi Pet Shop'ta kedi, köpek, kuş ve balık dostlarınız için taze mamalar, kumlar ve bakım ürünleri her zaman elinizin altında.</p>
+              <div class="cta-row"><a href="#iletisim" class="btn btn-primary"><i data-lucide="message-circle" class="ic-sm"></i> WhatsApp'tan Ulaş</a><a href="#urunler" class="btn btn-soft">Ürünleri Keşfet</a></div>
+            </div>
+            <div class="dark-photo reveal float-anim"><img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=900&q=80" alt="Mavi Pet Shop" /></div>
+          </div>
+        </div>
+        <div class="marquee-bar"><div class="marquee-track"><span class="brand-chip"><i data-lucide="check-circle-2" class="ic-sm"></i> Royal Canin</span><span class="brand-chip"><i data-lucide="check-circle-2" class="ic-sm"></i> Pro Plan</span><span class="brand-chip"><i data-lucide="check-circle-2" class="ic-sm"></i> Reflex</span><span class="brand-chip"><i data-lucide="check-circle-2" class="ic-sm"></i> Enjoy</span><span class="brand-chip"><i data-lucide="check-circle-2" class="ic-sm"></i> Brit</span><span class="brand-chip"><i data-lucide="check-circle-2" class="ic-sm"></i> Goody</span><span class="brand-chip"><i data-lucide="check-circle-2" class="ic-sm"></i> Royal Canin</span><span class="brand-chip"><i data-lucide="check-circle-2" class="ic-sm"></i> Pro Plan</span><span class="brand-chip"><i data-lucide="check-circle-2" class="ic-sm"></i> Reflex</span><span class="brand-chip"><i data-lucide="check-circle-2" class="ic-sm"></i> Enjoy</span><span class="brand-chip"><i data-lucide="check-circle-2" class="ic-sm"></i> Brit</span><span class="brand-chip"><i data-lucide="check-circle-2" class="ic-sm"></i> Goody</span></div></div>
+        <section id="urunler"><div class="container"><div class="sec-head reveal"><small>Zengin Çeşitlilik</small><h2>Öne Çıkan Ürünlerimiz</h2></div><div class="grid-cards" id="catalog"><article class="card reveal" data-cat="kedi"><div><div class="card-ico"><i data-lucide="cat" class="ic-lg"></i></div><h3>Kedi Maması & Kum</h3><p>Taze kedi mamaları ve yüksek emicilikli bentonit kumlar.</p></div><a class="card-link" href="https://wa.me/905075836694?text=Merhaba%20Mavi%20Pet%20Shop%2C%20Kedi%20Mamas%C4%B1%20%26%20Kum%20hakk%C4%B1nda%20bilgi%20alabilir%20miyim%3F" target="_blank"><span>WhatsApp'tan Sor</span><i data-lucide="arrow-right" class="ic-sm"></i></a></article>
+<article class="card reveal" data-cat="kopek"><div><div class="card-ico"><i data-lucide="dog" class="ic-lg"></i></div><h3>Köpek Maması & Tasma</h3><p>Her yaşa uygun köpek mamaları ve dayanıklı gezdirme tasmaları.</p></div><a class="card-link" href="https://wa.me/905075836694?text=Merhaba%20Mavi%20Pet%20Shop%2C%20K%C3%B6pek%20Mamas%C4%B1%20%26%20Tasma%20hakk%C4%B1nda%20bilgi%20alabilir%20miyim%3F" target="_blank"><span>WhatsApp'tan Sor</span><i data-lucide="arrow-right" class="ic-sm"></i></a></article>
+<article class="card reveal" data-cat="kus"><div><div class="card-ico"><i data-lucide="bird" class="ic-lg"></i></div><h3>Kuş & Kemirgen Ürünleri</h3><p>Muhabbet kuşu, papağan yemleri, vitamin ve kafes aksesuarları.</p></div><a class="card-link" href="https://wa.me/905075836694?text=Merhaba%20Mavi%20Pet%20Shop%2C%20Ku%C5%9F%20%26%20Kemirgen%20%C3%9Cr%C3%BCnleri%20hakk%C4%B1nda%20bilgi%20alabilir%20miyim%3F" target="_blank"><span>WhatsApp'tan Sor</span><i data-lucide="arrow-right" class="ic-sm"></i></a></article>
+<article class="card reveal" data-cat="kus"><div><div class="card-ico"><i data-lucide="fish" class="ic-lg"></i></div><h3>Balık Yemleri & Bakım</h3><p>Süs balıkları için kaliteli yemler ve su düzenleyiciler.</p></div><a class="card-link" href="https://wa.me/905075836694?text=Merhaba%20Mavi%20Pet%20Shop%2C%20Bal%C4%B1k%20Yemleri%20%26%20Bak%C4%B1m%20hakk%C4%B1nda%20bilgi%20alabilir%20miyim%3F" target="_blank"><span>WhatsApp'tan Sor</span><i data-lucide="arrow-right" class="ic-sm"></i></a></article></div></div></section>
+        <section id="galeri" style="background:#fff;"><div class="container"><div class="sec-head reveal"><small>Fotoğraf Vitrini</small><h2>Mağazamızdan Kareler</h2></div><div class="gallery-grid"><div class="gal-item reveal"><img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=900&q=80" alt="Kedi Ürünleri" loading="lazy" /><div class="gal-cap">Kedi Ürünleri</div></div>
+<div class="gal-item reveal"><img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=900&q=80" alt="Köpek Mamaları" loading="lazy" /><div class="gal-cap">Köpek Mamaları</div></div>
+<div class="gal-item reveal"><img src="https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?auto=format&fit=crop&w=900&q=80" alt="Akvaryum Köşesi" loading="lazy" /><div class="gal-cap">Akvaryum Köşesi</div></div>
+<div class="gal-item reveal"><img src="https://images.unsplash.com/photo-1552728089-57bdde30beb3?auto=format&fit=crop&w=900&q=80" alt="Kuş Yemleri" loading="lazy" /><div class="gal-cap">Kuş Yemleri</div></div></div></div></section>
+        
+
+    <section id="yorumlar">
+      <div class="container">
+        <div class="sec-head reveal"><small>Müşteri Memnuniyeti</small><h2>Adana'dan Mutlu Pati Sahipleri</h2></div>
+        <div class="rev-grid"><div class="rev-card reveal"><div class="star-row"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div><p>"Mahallemizin en samimi petshopu, her zaman taze ürün buluyoruz."</p><div class="rev-author">Barış Ö. • Beyazevler</div></div>
+<div class="rev-card reveal"><div class="star-row"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div><p>"Fiyatları çok makul ve ürün önerileri çok yerinde."</p><div class="rev-author">Melike A. • Çukurova</div></div>
+<div class="rev-card reveal"><div class="star-row"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div><p>"WhatsApp'tan yazıp hemen stok teyidi yapabiliyoruz, çok pratik."</p><div class="rev-author">Serhat Y. • Beyazevler</div></div></div>
+      </div>
+    </section>
+
+    <section id="sss" style="padding-top:0;">
+      <div class="container">
+        <div class="sec-head reveal"><small>Merak Edilenler</small><h2>Sıkça Sorulan Sorular</h2></div>
+        <div class="faq-list"><details class="reveal" open><summary>Hangi saatler arasında açıksınız?</summary><p>Haftanın her günü 09:00 – 20:30 arasında hizmet veriyoruz.</p></details>
+<details class="reveal" ><summary>Açık mama seçeneğiniz var mı?</summary><p>Evet, hem paket hem de taze açık mama seçeneklerimiz mevcuttur.</p></details></div>
+      </div>
+    </section>
+
+    <section id="iletisim" style="padding-top:10px;">
+      <div class="container contact-split">
+        <div class="panel reveal">
+          <h3><i data-lucide="message-square" class="ic"></i> Hızlı WhatsApp Sipariş &amp; Randevu</h3>
+          <p class="c-meta" style="margin-bottom:16px;">Bilgileri doldurun, anında iletişime geçelim.</p>
+          <form id="quickForm">
+            <div class="field"><label for="cname">Adınız Soyadınız</label><input id="cname" type="text" placeholder="Örn: Ayşe Demir" required /></div>
+            <div class="field"><label for="ctopic">Konu / Hizmet</label><select id="ctopic"><option>Mama / Kum Fiyat Sor</option><option>Kuş & Balık Ürünleri</option><option>Stok Bilgisi</option></select></div>
+            <div class="field"><label for="cnote">Kısa Notunuz</label><input id="cnote" type="text" placeholder="Örn: Mama siparişi veya uygun randevu saati..." required /></div>
+            <button type="submit" class="btn btn-primary" style="width:100%;"><i data-lucide="send" class="ic-sm"></i> WhatsApp ile Gönder</button>
+          </form>
+        </div>
+
+        <div class="panel reveal">
+          <h3><i data-lucide="map-pin" class="ic"></i> İletişim &amp; Konum</h3>
+          <p class="c-meta"><strong>Adres:</strong> Beyazevler Mah. 80054. Sk., Çukurova / Adana</p>
+          
+          <p class="c-meta"><strong>Telefon:</strong> <a href="tel:+905075836694" style="color:var(--primary);font-weight:700;">0507 583 66 94</a></p>
+          
+          <iframe class="map-frame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Beyazevler%2080054%20Sokak%20%C3%87ukurova%20Adana&t=&z=15&ie=UTF8&iwloc=&output=embed" title="Mavi Pet Shop Harita"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <a class="wa-fab" href="https://wa.me/905075836694?text=Merhaba%20Mavi%20Pet%20Shop%2C%20bilgi%20almak%20istiyorum." target="_blank"><i data-lucide="message-circle" class="ic-sm"></i> WhatsApp</a>
+
+  <footer>
+    <strong>Mavi Pet Shop</strong> — Çukurova / Beyazevler • Tüm Hakları Saklıdır © 2026
+  </footer>
+
+  
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    if (window.lucide) { lucide.createIcons(); }
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          en.target.classList.add('visible');
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el, idx) => {
+      el.style.transitionDelay = `${(idx % 4) * 75}ms`;
+      io.observe(el);
+    });
+
+    const tabs = document.querySelectorAll('.tab');
+    const cards = document.querySelectorAll('#catalog .card');
+    tabs.forEach(t => {
+      t.addEventListener('click', () => {
+        tabs.forEach(x => x.classList.remove('active'));
+        t.classList.add('active');
+        const c = t.dataset.cat;
+        cards.forEach(card => {
+          card.style.display = (c === 'all' || card.dataset.cat === c) ? 'flex' : 'none';
+        });
+      });
+    });
+
+    const qf = document.getElementById('quickForm');
+    if (qf) {
+      qf.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const name = document.getElementById('cname').value.trim();
+        const topic = document.getElementById('ctopic').value;
+        const note = document.getElementById('cnote').value.trim();
+        const msg = `Merhaba Mavi Pet Shop!%0AAdım: ${encodeURIComponent(name)}%0AKonu: ${encodeURIComponent(topic)}%0ANot: ${encodeURIComponent(note)}`; window.open(`https://wa.me/905075836694?text=${msg}`, '_blank');
+      });
+    }
+  </script>
+
+</body>
+</html>

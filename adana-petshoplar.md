@@ -1,42 +1,29 @@
-# Adana Web Sitesi Olmayan Pet Shoplar Listesi
+# Adana Web Sitesi Olmayan Pet Shoplar Listesi (25 İşletme)
 
-Web araştırması sonucunda aktif web sitesi bulunmayan (veya sitesi yapım aşamasında olan) Adana'daki yerel pet shop ve pet kuaför işletmeleri aşağıda öncelik sırasına göre listelenmiştir.
-
-> **Not:** Web sitesi zaten aktif olan işletmeler (*Evcilal*, *Pet Adana 01*, *Hayta.pet*, *Fika's*, *Canser Pet Market*) listeden elenmiştir.
-
----
-
-## 🔥 1. Öncelik: E-posta + Instagram + WhatsApp Ulaşılabilir (En Sıcak Adaylar)
-
-| # | İşletme Adı | İlçe / Mahalle | Web Sitesi Durumu | E-posta | Telefon / WhatsApp | Instagram | Hizmetler |
-|---|---|---|---|---|---|---|---|
-| 1 | **Lucky Pet Shop & Pet Kuaför** | Seyhan / Reşatbey (Şairler Parkı civarı) | `luckypetshop.com.tr` *(Yapım aşamasında!)* | `volkan@luckypetshop.com.tr` | `0501 651 46 01` / `0535 206 59 72` | `@luckypetshop001` | Pet shop & Pet kuaför |
-| 2 | **Senna Pet Kuaför & Petshop** | Çukurova / Toros Mah. (78149. Sk. No:6/1B) | Yok | `senarlma67@gmail.com` | `0536 260 93 67` | `@sennapetkuafor` | Pet kuaför, tıraş, banyo, pet shop |
-
----
-
-## ⭐ 2. Öncelik: Instagram + WhatsApp/Telefon Aktif (Hızlı Ulaşım)
-
-| # | İşletme Adı | İlçe / Adres | Web Sitesi Durumu | Telefon / WhatsApp | Instagram | Hizmetler |
+| # | İşletme Adı | İlçe | Telefon | Instagram | E-posta | Canlı Site |
 |---|---|---|---|---|---|---|
-| 3 | **İlk Pati Pet Kuaför** | Çukurova / Güzelyalı Mah. Turgut Özal Blv. 81056. Sk. No:34/C | Yok | `0541 580 89 03` / `0543 894 05 03` | `@ilkpati` | Pet kuaför & bakım |
-| 4 | **Lena Pet Grooming & Shop** | Çukurova / Huzurevleri Mah. 77203. Sk. No:6 | Yok | `0533 561 73 28` | `@lenagrooming` | Pet kuaför & pet shop |
-
----
-
-## 📞 3. Öncelik: Telefon / WhatsApp ile Ulaşılabilecek Yerel Pet Shoplar
-
-| # | İşletme Adı | İlçe / Adres | Web Sitesi Durumu | Telefon / WhatsApp | Notlar |
-|---|---|---|---|---|---|
-| 5 | **Duru Petshop** | Çukurova / Belediye Evleri Mah. Hilmi Kürklü Blv. Eren Sit. No:48-3C | Yok | `0544 124 25 37` | Ceyhan'da da şubesi var (`0530 131 67 88`) — çok şubeli potansiyel |
-| 6 | **Sunrise Pet Shop / Pet Home** | Çukurova / Yüzüncüyıl Mah. 85064. Sk. No:3 | Yok | `0546 224 23 01` | Yüreğir şubesi de var (`0534 219 07 22`) — 2 şubeli potansiyel |
-| 7 | **PetClub PetShop** | Çukurova / Beyazevler Mah. Beyazevler Cad. No:3/A | Yok | `0544 319 19 90` | Yerel pet shop |
-| 8 | **Medusa Petshop & Pet Kuaför** | Çukurova / Huzurevleri Mah. 77232. Sk. No:8/A | Yok | `0542 153 98 90` | Pet shop & kuaför |
-| 9 | **Nespati Pet Kuaför & Pet Market** | Çukurova / Yurt - Güzelyalı Mah. Anadolu Lisesi Cad. No:14/A | Yok | `0530 567 97 49` | Pet kuaför & pet market |
-| 10 | **Truva Pet Market & Pet Kuaför** | Çukurova / Güzelyalı Mah. 81166. Sk. No:1/C-D | Yok | `0322 232 19 03` | Sabit hat (Çanakkale'deki Truva ile ayrı) |
-| 11 | **Eva Pet Market** | Seyhan / Yeşilyurt Mah. 70001. Sk. No:28/B | Yok | `0552 344 93 94` | Pet market |
-| 12 | **Ada Petshop** | Seyhan / Gazipaşa Mah. 66007. Sk. | Yok | `0541 854 30 40` | Merkezi konum (Gazipaşa) |
-| 13 | **Bize Bırak Pet Otel & Pet Shop** | Sarıçam / Gültepe - Çarkıpare Mah. | Yok | `0532 113 30 38` / `0543 651 31 99` | Pet otel + pet shop (online rezervasyon ihtiyacı yüksek) |
-| 14 | **Sarıçam Petshop** | Sarıçam / Şahintepe - Yeşiltepe Mah. Kozan Cad. No:270/A | Yok | `0545 136 08 00` | Yerel pet shop |
-| 15 | **Kral Petshop** | Sarıçam / Gültepe Mah. Kanuni Sultan Süleyman Cad. No:63/B | Yok | `0551 042 81 43` | Yerel pet shop |
-| 16 | **Aksu Petshop** | Yüreğir / Dervişler Mah. 2496. Sk. No:3/A | Yok | `0505 656 56 14` | Yerel pet shop |
+| 1 | **Lucky Pet Shop & Pet Kuaför** | Seyhan / Reşatbey | `0501 651 46 01` | @luckypetshop001 | volkan@luckypetshop.com.tr | [Site](https://bayramcinar.github.io/adana-petshoplar/demos/lucky-pet-shop/) |
+| 2 | **Senna Pet Kuaför & Petshop** | Çukurova / Toros Mah. | `0536 260 93 67` | @sennapetkuafor | senarlma67@gmail.com | [Site](https://bayramcinar.github.io/adana-petshoplar/demos/senna-pet-kuafor/) |
+| 3 | **İlk Pati Pet Kuaför** | Çukurova / Güzelyalı | `0541 580 89 03` | @ilkpati | - | [Site](https://bayramcinar.github.io/adana-petshoplar/demos/ilk-pati/) |
+| 4 | **Lena Pet Grooming & Shop** | Çukurova / Huzurevleri | `0533 561 73 28` | @lenagrooming | - | [Site](https://bayramcinar.github.io/adana-petshoplar/demos/lena-pet-grooming/) |
+| 5 | **Duru Petshop** | Çukurova & Ceyhan / Adana | `0544 124 25 37` | - | - | [Site](https://bayramcinar.github.io/adana-petshoplar/demos/duru-petshop/) |
+| 6 | **Sunrise Pet Shop & Pet Home** | Çukurova & Yüreğir / Adana | `0546 224 23 01` | @sunrisepethome | - | [Site](https://bayramcinar.github.io/adana-petshoplar/demos/sunrise-pet-shop/) |
+| 7 | **PetClub PetShop** | Çukurova / Beyazevler | `0544 319 19 90` | - | - | [Site](https://bayramcinar.github.io/adana-petshoplar/demos/petclub-petshop/) |
+| 8 | **Medusa Petshop & Kuaför** | Çukurova / Huzurevleri | `0542 153 98 90` | @medusapetshop | - | [Site](https://bayramcinar.github.io/adana-petshoplar/demos/medusa-petshop/) |
+| 9 | **Nespati Pet Kuaför & Market** | Çukurova / Güzelyalı - Yurt | `0530 567 97 49` | @nespatipet | - | [Site](https://bayramcinar.github.io/adana-petshoplar/demos/nespati-pet/) |
+| 10 | **Truva Pet Market & Kuaför** | Çukurova / Güzelyalı | `(0322) 232 19 03` | - | - | [Site](https://bayramcinar.github.io/adana-petshoplar/demos/truva-pet/) |
+| 11 | **Eva Pet Market** | Seyhan / Yeşilyurt | `0552 344 93 94` | @evapetmarket | - | [Site](https://bayramcinar.github.io/adana-petshoplar/demos/eva-pet-market/) |
+| 12 | **Ada Petshop** | Seyhan / Gazipaşa | `0541 854 30 40` | - | - | [Site](https://bayramcinar.github.io/adana-petshoplar/demos/ada-petshop/) |
+| 13 | **Bize Bırak Pet Otel & Shop** | Sarıçam / Gültepe | `0532 113 30 38` | - | - | [Site](https://bayramcinar.github.io/adana-petshoplar/demos/bize-birak-pet-otel/) |
+| 14 | **Sarıçam Petshop & Kuaför** | Sarıçam / Şahintepe | `0545 136 08 00` | - | - | [Site](https://bayramcinar.github.io/adana-petshoplar/demos/saricam-petshop/) |
+| 15 | **Kral Petshop** | Sarıçam / Gültepe | `0551 042 81 43` | - | - | [Site](https://bayramcinar.github.io/adana-petshoplar/demos/kral-petshop/) |
+| 16 | **Aksu Petshop** | Yüreğir / Dervişler | `0505 656 56 14` | - | - | [Site](https://bayramcinar.github.io/adana-petshoplar/demos/aksu-petshop/) |
+| 17 | **Adasa Pet Market** | Seyhan / Gürselpaşa | `0533 367 56 01` | @adasapetmarket | - | [Site](https://bayramcinar.github.io/adana-petshoplar/demos/adasa-pet-market/) |
+| 18 | **Dilek Yaka Pet Kuaför** | Seyhan / Kurtuluş Mah. | `0544 461 03 27` | @dilekyaka_pet_kuafor | - | [Site](https://bayramcinar.github.io/adana-petshoplar/demos/dilek-yaka-pet/) |
+| 19 | **Mavi Bulvar Pet Shop** | Seyhan / Yeşilyurt | `0541 833 26 84` | - | - | [Site](https://bayramcinar.github.io/adana-petshoplar/demos/mavi-bulvar-petshop/) |
+| 20 | **Larin Petshop** | Çukurova / Mavi Bulvar | `0543 814 27 92` | - | - | [Site](https://bayramcinar.github.io/adana-petshoplar/demos/larin-petshop/) |
+| 21 | **Mavi Pet Shop** | Çukurova / Beyazevler | `0507 583 66 94` | - | - | [Site](https://bayramcinar.github.io/adana-petshoplar/demos/mavi-pet-shop/) |
+| 22 | **Yavuz Petshop & Akvaryum** | Seyhan / Tellidere | `0543 786 53 23` | - | - | [Site](https://bayramcinar.github.io/adana-petshoplar/demos/yavuz-petshop/) |
+| 23 | **Pet Kapında Pet-Shop** | Çukurova / Toros Mah. | `(0322) 234 58 06` | - | - | [Site](https://bayramcinar.github.io/adana-petshoplar/demos/pet-kapinda/) |
+| 24 | **Alyem Pet Market** | Yüreğir / 19 Mayıs - Koza | `0543 285 01 02` | - | - | [Site](https://bayramcinar.github.io/adana-petshoplar/demos/alyem-pet-market/) |
+| 25 | **Salcanlar Petshop** | Yüreğir / Kozan Cad. | `0538 851 52 35` | - | - | [Site](https://bayramcinar.github.io/adana-petshoplar/demos/salcanlar-petshop/) |

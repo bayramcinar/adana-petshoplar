@@ -1,17 +1,26 @@
-Oncelik,Isletme Adi,Ilce,Adres,Web Sitesi Durumu,E-posta,Telefon,Instagram,Hizmetler,Iletisim Durumu
-1,Lucky Pet Shop & Pet Kuafor,Seyhan,"Resatbey Mah. Sairler Parki civari, Seyhan / Adana",Yapim asamasinda (luckypetshop.com.tr),volkan@luckypetshop.com.tr,0501 651 46 01 / 0535 206 59 72,@luckypetshop001,Pet shop & Pet kuafor,Bekliyor
-1,Senna Pet Kuafor & Petshop,Cukurova,"Toros Mah. 78149. Sk. No:6/1B, Cukurova / Adana",Yok,senarlma67@gmail.com,0536 260 93 67,@sennapetkuafor,Pet kuafor & Pet shop,Bekliyor
-2,Ilk Pati Pet Kuafor,Cukurova,"Guzelyali Mah. Turgut Ozal Blv. 81056. Sk. No:34/C, Cukurova / Adana",Yok,,0541 580 89 03 / 0543 894 05 03,@ilkpati,Pet kuafor & Bakim,Bekliyor
-2,Lena Pet Grooming & Shop,Cukurova,"Huzurevleri Mah. 77203. Sk. No:6, Cukurova / Adana",Yok,,0533 561 73 28,@lenagrooming,Pet kuafor & Pet shop,Bekliyor
-3,Duru Petshop,Cukurova,"Belediye Evleri Mah. Hilmi Kurklu Blv. No:48-3C, Cukurova / Adana",Yok,,0544 124 25 37,,Pet shop (Ceyhan subesi de var),Bekliyor
-3,Sunrise Pet Shop / Pet Home,Cukurova,"Yuzuncuyil Mah. 85064. Sk. No:3, Cukurova / Adana",Yok,,0546 224 23 01,,Pet shop (Yuregir subesi de var),Bekliyor
-3,PetClub PetShop,Cukurova,"Beyazevler Mah. Beyazevler Cad. No:3/A, Cukurova / Adana",Yok,,0544 319 19 90,,Pet shop,Bekliyor
-3,Medusa Petshop & Pet Kuafor,Cukurova,"Huzurevleri Mah. 77232. Sk. No:8/A, Cukurova / Adana",Yok,,0542 153 98 90,,Pet shop & Pet kuafor,Bekliyor
-3,Nespati Pet Kuafor & Pet Market,Cukurova,"Guzelyali / Yurt Mah. Anadolu Lisesi Cad. No:14/A, Cukurova / Adana",Yok,,0530 567 97 49,,Pet kuafor & Pet market,Bekliyor
-3,Truva Pet Market & Pet Kuafor,Cukurova,"Guzelyali Mah. 81166. Sk. No:1/C-D, Cukurova / Adana",Yok,,0322 232 19 03,,Pet market & Pet kuafor,Bekliyor
-3,Eva Pet Market,Seyhan,"Yesilyurt Mah. 70001. Sk. No:28/B, Seyhan / Adana",Yok,,0552 344 93 94,,Pet market,Bekliyor
-3,Ada Petshop,Seyhan,"Gazipasa Mah. 66007. Sk., Seyhan / Adana",Yok,,0541 854 30 40,,Pet shop,Bekliyor
-3,Bize Birak Pet Otel & Pet Shop,Saricam,"Gultepe / Carkipare Mah., Saricam / Adana",Yok,,0532 113 30 38 / 0543 651 31 99,,Pet otel & Pet shop,Bekliyor
-3,Saricam Petshop,Saricam,"Sahintepe / Yesiltepe Mah. Kozan Cad. No:270/A, Saricam / Adana",Yok,,0545 136 08 00,,Pet shop,Bekliyor
-3,Kral Petshop,Saricam,"Gultepe Mah. Kanuni Sultan Suleyman Cad. No:63/B, Saricam / Adana",Yok,,0551 042 81 43,,Pet shop,Bekliyor
-3,Aksu Petshop,Yuregir,"Dervisler Mah. 2496. Sk. No:3/A, Yuregir / Adana",Yok,,0505 656 56 14,,Pet shop,Bekliyor
+No,Isletme Adi,Ilce,Adres,Telefon,Instagram,E-posta,Canli Site
+1,"Lucky Pet Shop & Pet Kuaför","Seyhan / Reşatbey","Reşatbey Mah., Stadyum Cad. 62029. Sk., Şairler Parkı İçi (Muhtarlık Yanı), Seyhan / Adana","0501 651 46 01","@luckypetshop001","volkan@luckypetshop.com.tr","https://bayramcinar.github.io/adana-petshoplar/demos/lucky-pet-shop/"
+2,"Senna Pet Kuaför & Petshop","Çukurova / Toros Mah.","Toros Mah. 78149. Sk. No:6/1B (Hayal Park civarı), Çukurova / Adana","0536 260 93 67","@sennapetkuafor","senarlma67@gmail.com","https://bayramcinar.github.io/adana-petshoplar/demos/senna-pet-kuafor/"
+3,"İlk Pati Pet Kuaför","Çukurova / Güzelyalı","Güzelyalı Mah. Turgut Özal Blv. (Mado yanı) 81056. Sk. No:34/C, Çukurova / Adana","0541 580 89 03","@ilkpati","","https://bayramcinar.github.io/adana-petshoplar/demos/ilk-pati/"
+4,"Lena Pet Grooming & Shop","Çukurova / Huzurevleri","Huzurevleri Mah. 77203. Sk. (77204 Sk. Cenkçi 2 Apt.) No:6, Çukurova / Adana","0533 561 73 28","@lenagrooming","","https://bayramcinar.github.io/adana-petshoplar/demos/lena-pet-grooming/"
+5,"Duru Petshop","Çukurova & Ceyhan / Adana","Belediye Evleri Mah. Hilmi Kürklü Blv. Eren Sit. No:48-3C, Çukurova / Adana","0544 124 25 37","","","https://bayramcinar.github.io/adana-petshoplar/demos/duru-petshop/"
+6,"Sunrise Pet Shop & Pet Home","Çukurova & Yüreğir / Adana","Yüzüncüyıl Mah. 85064. Sk. No:3, Çukurova / Adana","0546 224 23 01","@sunrisepethome","","https://bayramcinar.github.io/adana-petshoplar/demos/sunrise-pet-shop/"
+7,"PetClub PetShop","Çukurova / Beyazevler","Beyazevler Mah. Beyazevler Cad. Erhan Apt. No:3/A, Çukurova / Adana","0544 319 19 90","","","https://bayramcinar.github.io/adana-petshoplar/demos/petclub-petshop/"
+8,"Medusa Petshop & Kuaför","Çukurova / Huzurevleri","Huzurevleri Mah. 77232. Sk. No:8/A, Çukurova / Adana","0542 153 98 90","@medusapetshop","","https://bayramcinar.github.io/adana-petshoplar/demos/medusa-petshop/"
+9,"Nespati Pet Kuaför & Market","Çukurova / Güzelyalı - Yurt","Güzelyalı / Yurt Mah. Anadolu Lisesi Cad. Mert Anıl Apt. Altı No:14/A, Çukurova / Adana","0530 567 97 49","@nespatipet","","https://bayramcinar.github.io/adana-petshoplar/demos/nespati-pet/"
+10,"Truva Pet Market & Kuaför","Çukurova / Güzelyalı","Güzelyalı Mah. 81166. Sk. No:1/C-D, Çukurova / Adana","(0322) 232 19 03","","","https://bayramcinar.github.io/adana-petshoplar/demos/truva-pet/"
+11,"Eva Pet Market","Seyhan / Yeşilyurt","Yeşilyurt Mah. 70001. Sk. No:28/B (İbo Osman Cad. civarı), Seyhan / Adana","0552 344 93 94","@evapetmarket","","https://bayramcinar.github.io/adana-petshoplar/demos/eva-pet-market/"
+12,"Ada Petshop","Seyhan / Gazipaşa","Gazipaşa Mah. 66007. Sk., Seyhan / Adana","0541 854 30 40","","","https://bayramcinar.github.io/adana-petshoplar/demos/ada-petshop/"
+13,"Bize Bırak Pet Otel & Shop","Sarıçam / Gültepe","Gültepe Mah. 821/823. Sk. Tanrıverdi 2 Sit. A Blok Altı No:56/A, Sarıçam / Adana","0532 113 30 38","","","https://bayramcinar.github.io/adana-petshoplar/demos/bize-birak-pet-otel/"
+14,"Sarıçam Petshop & Kuaför","Sarıçam / Şahintepe","Şahintepe / Yeşiltepe Mah. Kozan Cad. No:270/A, Sarıçam / Adana","0545 136 08 00","","","https://bayramcinar.github.io/adana-petshoplar/demos/saricam-petshop/"
+15,"Kral Petshop","Sarıçam / Gültepe","Gültepe Mah. Kanuni Sultan Süleyman Blv. No:63/B-H, Sarıçam / Adana","0551 042 81 43","","","https://bayramcinar.github.io/adana-petshoplar/demos/kral-petshop/"
+16,"Aksu Petshop","Yüreğir / Dervişler","Dervişler Mah. Yaşar Doğu Cad. 2496. Sk. No:3/A, Yüreğir / Adana","0505 656 56 14","","","https://bayramcinar.github.io/adana-petshoplar/demos/aksu-petshop/"
+17,"Adasa Pet Market","Seyhan / Gürselpaşa","Gürselpaşa Mah. 6. Cad. No:84/B (75702. Sk.), Seyhan / Adana","0533 367 56 01","@adasapetmarket","","https://bayramcinar.github.io/adana-petshoplar/demos/adasa-pet-market/"
+18,"Dilek Yaka Pet Kuaför","Seyhan / Kurtuluş Mah.","Kurtuluş Mah. Mehmet Nuri Sabuncu Blv. Mayıs Apt. No:62/19, Seyhan / Adana","0544 461 03 27","@dilekyaka_pet_kuafor","","https://bayramcinar.github.io/adana-petshoplar/demos/dilek-yaka-pet/"
+19,"Mavi Bulvar Pet Shop","Seyhan / Yeşilyurt","Yeşilyurt Mah. 70685. Sk. No:3/3 (Mavi Bulvar civarı), Seyhan / Adana","0541 833 26 84","","","https://bayramcinar.github.io/adana-petshoplar/demos/mavi-bulvar-petshop/"
+20,"Larin Petshop","Çukurova / Mavi Bulvar","Mavi Bulvar No:79/C, Çukurova / Adana","0543 814 27 92","","","https://bayramcinar.github.io/adana-petshoplar/demos/larin-petshop/"
+21,"Mavi Pet Shop","Çukurova / Beyazevler","Beyazevler Mah. 80054. Sk., Çukurova / Adana","0507 583 66 94","","","https://bayramcinar.github.io/adana-petshoplar/demos/mavi-pet-shop/"
+22,"Yavuz Petshop & Akvaryum","Seyhan / Tellidere","Tellidere Mah. 72084. Sk. No:10/1, Seyhan / Adana","0543 786 53 23","","","https://bayramcinar.github.io/adana-petshoplar/demos/yavuz-petshop/"
+23,"Pet Kapında Pet-Shop","Çukurova / Toros Mah.","Toros Mah. Şehitler Blv. Eroğlu Apt. No:85/J, Çukurova / Adana","(0322) 234 58 06","","","https://bayramcinar.github.io/adana-petshoplar/demos/pet-kapinda/"
+24,"Alyem Pet Market","Yüreğir / 19 Mayıs - Koza","19 Mayıs / Koza Mah. Bahar Cad. No:4, Yüreğir / Adana","0543 285 01 02","","","https://bayramcinar.github.io/adana-petshoplar/demos/alyem-pet-market/"
+25,"Salcanlar Petshop","Yüreğir / Kozan Cad.","Kozan Cad. No:11, Yüreğir / Adana","0538 851 52 35","","","https://bayramcinar.github.io/adana-petshoplar/demos/salcanlar-petshop/"
