@@ -18,58 +18,74 @@
       --muted: #52606d;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
     body {
       font-family: 'Nunito', sans-serif;
       background: var(--bg);
       color: var(--ink);
       line-height: 1.65;
+      overflow-x: hidden;
     }
     h1, h2, h3, h4, .brand-title { font-family: 'Comfortaa', cursive, sans-serif; }
     a { text-decoration: none; color: inherit; }
 
-    .demo-bar {
-      background: var(--primary-dark);
-      color: #fff;
-      text-align: center;
-      font-size: 0.82rem;
-      padding: 8px 14px;
-    }
-    .demo-bar strong { color: #fde68a; }
-
     .topbar {
-      background: #fff;
-      border-bottom: 1px solid rgba(0,0,0,0.06);
+      background: var(--primary-dark);
+      color: #f8fafc;
       font-size: 0.82rem;
-      color: var(--muted);
-      padding: 7px 20px;
+      padding: 8px 16px;
       display: flex;
       justify-content: center;
-      gap: 22px;
+      gap: 10px 22px;
       flex-wrap: wrap;
+      text-align: center;
     }
-    .topbar strong { color: var(--primary-dark); }
+    .topbar strong { color: #fde68a; }
 
     header {
       position: sticky; top: 0; z-index: 50;
-      background: rgba(255,255,255,0.94);
+      background: rgba(255,255,255,0.96);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(0,0,0,0.06);
     }
     .nav {
-      max-width: 1160px; margin: 0 auto; padding: 13px 20px;
-      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      max-width: 1160px; margin: 0 auto; padding: 12px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .brand-title { font-size: 1.38rem; font-weight: 700; color: var(--primary-dark); line-height: 1.05; }
-    .brand small { display: block; font-size: 0.75rem; color: var(--muted); font-weight: 600; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand svg { flex-shrink: 0; }
+    .brand-title { font-size: 1.32rem; font-weight: 700; color: var(--primary-dark); line-height: 1.1; }
+    .brand small { display: block; font-size: 0.74rem; color: var(--muted); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px; }
     nav { display: flex; gap: 22px; font-weight: 700; font-size: 0.93rem; }
     nav a:hover { color: var(--primary); }
+
+    .mobile-nav {
+      display: none;
+      background: #fff;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      padding: 8px 14px;
+      gap: 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .mobile-nav::-webkit-scrollbar { display: none; }
+    .mobile-nav a {
+      flex-shrink: 0;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--soft);
+      color: var(--primary-dark);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
 
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       padding: 12px 22px; border-radius: 999px; font-weight: 700; font-size: 0.92rem;
       border: none; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+      white-space: nowrap;
     }
     .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 10px 24px rgba(0,0,0,0.14); }
     .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
@@ -146,7 +162,7 @@
     }
     .tab.active, .tab:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 18px; }
     .card {
       background: #fff; border-radius: 24px; padding: 24px;
       border: 2px solid var(--soft); display: flex; flex-direction: column; justify-content: space-between;
@@ -165,7 +181,7 @@
     }
 
     /* Gallery */
-    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 18px; }
     .gal-item {
       position: relative; border-radius: 22px; overflow: hidden;
       aspect-ratio: 4/3; border: 4px solid #fff; box-shadow: 0 12px 26px rgba(0,0,0,0.07);
@@ -183,7 +199,7 @@
     }
 
     /* Reviews */
-    .rev-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .rev-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 18px; }
     .rev-card {
       background: #fff; border-radius: 22px; padding: 24px; border: 2px solid var(--soft);
     }
@@ -210,7 +226,8 @@
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 0.84rem; font-weight: 700; margin-bottom: 5px; color: var(--primary-dark); }
     .field input, .field select {
-      width: 100%; padding: 11px 14px; border-radius: 14px; border: 1.5px solid #e2e8f0; font-family: inherit;
+      width: 100%; padding: 12px 14px; border-radius: 14px; border: 1.5px solid #e2e8f0;
+      font-family: inherit; font-size: 16px; background: #fff;
     }
     .map-frame {
       width: 100%; height: 240px; border: 0; border-radius: 18px; margin-top: 14px;
@@ -233,17 +250,53 @@
     @media (max-width: 860px) {
       .hero, .contact-split { grid-template-columns: 1fr; }
       nav { display: none; }
+      .mobile-nav { display: flex; }
+    }
+
+    @media (max-width: 640px) {
+      .topbar { font-size: 0.75rem; padding: 6px 12px; gap: 4px 12px; }
+      .topbar .hide-sm { display: none; }
+      .nav { padding: 10px 14px; }
+      .brand svg { width: 38px; height: 38px; }
+      .brand-title { font-size: 1.05rem; }
+      .brand small { font-size: 0.68rem; max-width: 150px; }
+      header .btn { padding: 8px 13px; font-size: 0.8rem; }
+      .hero { padding: 26px 16px 34px; gap: 24px; }
+      .pill { font-size: 0.76rem; padding: 6px 12px; margin-bottom: 12px; }
+      .hero h1 { font-size: 1.85rem; margin-bottom: 12px; }
+      .hero p { font-size: 0.96rem; margin-bottom: 18px; }
+      .cta-row { flex-direction: column; gap: 10px; }
+      .cta-row .btn { width: 100%; padding: 13px 18px; }
+      .hero-photo-wrap { border-width: 4px; border-radius: 22px; }
+      .hero-float { bottom: 10px; left: 10px; right: 10px; padding: 9px 12px; font-size: 0.78rem; flex-wrap: wrap; }
+      .ribbon { padding: 14px 12px; }
+      .ribbon-inner { gap: 8px; }
+      .brand-chip { font-size: 0.78rem; padding: 6px 12px; }
+      section { padding: 42px 16px; }
+      .sec-head { margin-bottom: 24px; }
+      .sec-head h2 { font-size: 1.55rem; }
+      .tabs { gap: 7px; margin-bottom: 20px; }
+      .tab { padding: 7px 13px; font-size: 0.8rem; }
+      .card { padding: 20px; border-radius: 20px; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .gal-item { border-width: 3px; border-radius: 16px; }
+      .gal-cap { padding: 14px 10px 8px; font-size: 0.78rem; }
+      .ig-banner { padding: 16px; border-radius: 18px; }
+      .ig-banner .btn { width: 100%; }
+      .rev-card { padding: 18px; border-radius: 18px; }
+      details { padding: 14px 16px; }
+      .panel { padding: 20px; border-radius: 20px; }
+      .map-frame { height: 210px; }
+      .wa-fab { right: 14px; bottom: 14px; padding: 11px 15px; font-size: 0.84rem; }
+      footer { padding: 26px 16px 82px; font-size: 0.84rem; }
     }
   </style>
 </head>
 <body>
-  <div class="demo-bar">
-    🐾 Bu sayfa <strong>Ada Petshop (Seyhan / Gazipaşa)</strong> için özel olarak hazırlanmış örnek web sitesi tasarımıdır.
-  </div>
   <div class="topbar">
     <span>📍 <strong>Seyhan / Gazipaşa</strong></span>
-    <span>🕒 Pazartesi – Pazar: 09:30 – 20:30</span>
-    <span>📞 <strong>0541 854 30 40</strong></span>
+    <span class="hide-sm">🕒 Pazartesi – Pazar: 09:30 – 20:30</span>
+    <span>📞 <a href="tel:+905418543040"><strong>0541 854 30 40</strong></a></span>
   </div>
 
   <header>
@@ -262,6 +315,13 @@
         <a href="#iletisim">İletişim &amp; Harita</a>
       </nav>
       <a class="btn btn-primary" href="https://wa.me/905418543040?text=Merhaba%20Ada%20Petshop%2C%20bilgi%20almak%20istiyorum." target="_blank">💬 WhatsApp</a>
+    </div>
+    <div class="mobile-nav">
+      <a href="#urunler">🐾 Ürünler</a>
+      <a href="#galeri">📸 Galeri</a>
+      <a href="#yorumlar">⭐ Yorumlar</a>
+      <a href="#sss">❓ S.S.S.</a>
+      <a href="#iletisim">📍 İletişim &amp; Harita</a>
     </div>
   </header>
 
@@ -320,7 +380,7 @@
         <div class="sec-head">
           <small>Görsel Vitrin</small>
           <h2>Mutlu Patiler &amp; Hizmetlerimizden Kareler</h2>
-          <p>Kendi mağaza ve müşteri fotoğraflarınız yayına alma aşamasında bu alana birebir yerleştirilecektir.</p>
+          <p>Dostlarınız için özenle sunduğumuz ürün ve bakım hizmetlerimizden öne çıkanlar.</p>
         </div>
         <div class="gallery-grid">
           <div class="gal-item"><img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=900&q=80" alt="Kedi Ürünleri" loading="lazy" /><div class="gal-cap">Kedi Ürünleri</div></div><div class="gal-item"><img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=900&q=80" alt="Köpek Mamaları" loading="lazy" /><div class="gal-cap">Köpek Mamaları</div></div><div class="gal-item"><img src="https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?auto=format&fit=crop&w=900&q=80" alt="Akvaryum Köşesi" loading="lazy" /><div class="gal-cap">Akvaryum Köşesi</div></div><div class="gal-item"><img src="https://images.unsplash.com/photo-1552728089-57bdde30beb3?auto=format&fit=crop&w=900&q=80" alt="Kuş Yemleri" loading="lazy" /><div class="gal-cap">Kuş Yemleri</div></div>
@@ -341,7 +401,7 @@
       </div>
     </section>
 
-    <section style="padding-top:0;">
+    <section id="sss" style="padding-top:0;">
       <div class="container">
         <div class="sec-head">
           <small>Merak Edilenler</small>
