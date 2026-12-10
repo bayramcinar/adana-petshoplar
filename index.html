@@ -9,46 +9,24 @@
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Nunito', sans-serif;
-      background: #fffdf7;
-      color: #1f2937;
-      padding: 44px 20px 64px;
-    }
+    body { font-family: 'Nunito', sans-serif; background: #fffdf7; color: #1f2937; padding: 44px 20px 64px; }
     h1, h2 { font-family: 'Fredoka', sans-serif; }
     .wrap { max-width: 1200px; margin: 0 auto; }
     header { text-align: center; max-width: 720px; margin: 0 auto 42px; }
-    .pill {
-      display: inline-block; background: #fef3c7; color: #92400e;
-      padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 0.85rem; margin-bottom: 12px;
-    }
+    .pill { display: inline-block; background: #fef3c7; color: #92400e; padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 0.85rem; margin-bottom: 12px; }
     h1 { font-size: clamp(2rem, 4vw, 3rem); color: #14532d; margin-bottom: 10px; }
     header p { color: #52606d; font-size: 1.02rem; }
-    .grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 22px;
-    }
-    .card {
-      background: #fff; border: 2px solid #f3f4f6; border-radius: 24px; padding: 24px;
-      display: flex; flex-direction: column; justify-content: space-between;
-      box-shadow: 0 12px 28px rgba(0,0,0,0.04); transition: transform 0.2s, border-color 0.2s;
-    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 22px; }
+    .card { background: #fff; border: 2px solid #f3f4f6; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 12px 28px rgba(0,0,0,0.04); transition: transform 0.2s, border-color 0.2s; }
     .card:hover { transform: translateY(-4px); border-color: #fde68a; }
-    .bar { height: 10px; border-radius: 999px; margin-bottom: 14px; }
-    .badge {
-      display: inline-block; background: #f3f4f6; color: #374151;
-      font-size: 0.76rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; margin-bottom: 8px;
-    }
-    h2 { font-size: 1.28rem; color: #111827; margin-bottom: 4px; }
+    .thumb { border-radius: 16px; overflow: hidden; aspect-ratio: 16/9; margin-bottom: 14px; background: #f3f4f6; }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .badge { display: inline-block; background: #f3f4f6; color: #374151; font-size: 0.76rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; margin-bottom: 8px; }
+    h2 { font-size: 1.26rem; color: #111827; margin-bottom: 4px; }
     .dist { font-size: 0.86rem; color: #6b7280; margin-bottom: 12px; }
-    .info {
-      background: #f9fafb; border-radius: 14px; padding: 10px 12px;
-      font-size: 0.83rem; color: #374151; line-height: 1.6; margin-bottom: 16px;
-    }
+    .info { background: #f9fafb; border-radius: 14px; padding: 10px 12px; font-size: 0.83rem; color: #374151; line-height: 1.6; margin-bottom: 16px; }
     .actions { display: grid; gap: 8px; }
-    .btn {
-      display: flex; align-items: center; justify-content: center;
-      padding: 10px 14px; border-radius: 12px; font-weight: 700; font-size: 0.88rem; text-decoration: none;
-    }
+    .btn { display: flex; align-items: center; justify-content: center; padding: 10px 14px; border-radius: 12px; font-weight: 700; font-size: 0.88rem; text-decoration: none; }
     .btn-demo { background: #14532d; color: #fff; }
     .btn-demo:hover { background: #166534; }
     .btn-wa { background: #dcfce7; color: #166534; }
@@ -58,15 +36,14 @@
 <body>
   <div class="wrap">
     <header>
-      <div class="pill">🐾 Adana Pet Shop Web Vitrini • 16 Özel Tasarım</div>
+      <div class="pill">🐾 Adana Pet Shop Web Vitrini • 16 Detaylı Özel Tasarım</div>
       <h1>Tüm Firmalar İçin Özel Demo Web Siteleri</h1>
-      <p>Her işletmenin kendi rengi, özel logosu ve hizmet yapısıyla hazırlanmış 16 farklı pet shop web sitesi. Aşağıdan hem canlı demoyu inceleyebilir hem de tek tıkla WhatsApp mesajı başlatabilirsiniz.</p>
+      <p>Her işletmenin kendi rengi, özel logosu, görsel galerisi, canlı haritası ve WhatsApp randevu/sipariş sistemiyle hazırlanmış 16 farklı pet shop web sitesi.</p>
     </header>
     <div class="grid">
-      
         <article class="card">
           <div>
-            <div class="bar" style="background:linear-gradient(90deg,#166534,#f59e0b);"></div>
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=900&q=80" alt="Lucky Pet Shop & Pet Kuaför" loading="lazy" /></div>
             <span class="badge">🔥 1. Öncelik</span>
             <h2>Lucky Pet Shop & Pet Kuaför</h2>
             <p class="dist">📍 Seyhan / Reşatbey</p>
@@ -76,17 +53,17 @@
         </article>
         <article class="card">
           <div>
-            <div class="bar" style="background:linear-gradient(90deg,#9f1239,#fda4af);"></div>
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=900&q=80" alt="Senna Pet Kuaför & Petshop" loading="lazy" /></div>
             <span class="badge">🔥 1. Öncelik</span>
             <h2>Senna Pet Kuaför & Petshop</h2>
-            <p class="dist">📍 Çukurova / Toros</p>
+            <p class="dist">📍 Çukurova / Toros Mah.</p>
             <div class="info">✉️ senarlma67@gmail.com<br>📞 0536 260 93 67<br>📸 @sennapetkuafor</div>
           </div>
           <div class="actions"><a class="btn btn-demo" href="./demos/senna-pet-kuafor/index.html" target="_blank">🐾 Demo Siteyi Aç</a><a class="btn btn-wa" href="https://wa.me/905362609367?text=Merhaba%20Senna%20Pet%20Kuaf%C3%B6r%20%26%20Petshop%21%20Adana%27daki%20yerel%20i%C5%9Fletmeler%20i%C3%A7in%20web%20sitesi%20tasarl%C4%B1yorum.%20Toros%20Mah.%20salonunuz%20i%C3%A7in%20kedi/k%C3%B6pek%20se%C3%A7meli%20WhatsApp%20randevu%20%C3%B6zellikli%20%C3%B6zel%20bir%20%C3%B6rnek%20web%20sitesi%20haz%C4%B1rlad%C4%B1m%3A%20https%3A//bayramcinar.github.io/adana-petshoplar/demos/senna-pet-kuafor/%20Hi%C3%A7bir%20ba%C4%9Flay%C4%B1c%C4%B1l%C4%B1%C4%9F%C4%B1%20yoktur%2C%20inceleyip%20be%C4%9Fenirseniz%20detaylar%C4%B1%20ve%20uygun%20fiyat%20teklifini%20payla%C5%9Fmak%20isterim.%20%C4%B0yi%20%C3%A7al%C4%B1%C5%9Fmalar%21" target="_blank">💬 WhatsApp Mesaj Gönder</a></div>
         </article>
         <article class="card">
           <div>
-            <div class="bar" style="background:linear-gradient(90deg,#0f172a,#0284c7);"></div>
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1591946614720-90a587da4a36?auto=format&fit=crop&w=900&q=80" alt="İlk Pati Pet Kuaför" loading="lazy" /></div>
             <span class="badge">⭐ 2. Öncelik</span>
             <h2>İlk Pati Pet Kuaför</h2>
             <p class="dist">📍 Çukurova / Güzelyalı</p>
@@ -96,7 +73,7 @@
         </article>
         <article class="card">
           <div>
-            <div class="bar" style="background:linear-gradient(90deg,#4c1d95,#c28e3a);"></div>
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=900&q=80" alt="Lena Pet Grooming & Shop" loading="lazy" /></div>
             <span class="badge">⭐ 2. Öncelik</span>
             <h2>Lena Pet Grooming & Shop</h2>
             <p class="dist">📍 Çukurova / Huzurevleri</p>
@@ -106,27 +83,27 @@
         </article>
         <article class="card">
           <div>
-            <div class="bar" style="background:linear-gradient(90deg,#0d9488,#f97316);"></div>
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=900&q=80" alt="Duru Petshop" loading="lazy" /></div>
             <span class="badge">🐾 3. Öncelik</span>
             <h2>Duru Petshop</h2>
-            <p class="dist">📍 Çukurova & Ceyhan</p>
+            <p class="dist">📍 Çukurova & Ceyhan / Adana</p>
             <div class="info">📞 0544 124 25 37</div>
           </div>
           <div class="actions"><a class="btn btn-demo" href="./demos/duru-petshop/index.html" target="_blank">🐾 Demo Siteyi Aç</a><a class="btn btn-wa" href="https://wa.me/905441242537?text=Merhaba%20Duru%20Petshop%21%20Adana%27daki%20yerel%20i%C5%9Fletmeler%20i%C3%A7in%20web%20sitesi%20tasarl%C4%B1yorum.%20%C3%87ukurova%20ve%20Ceyhan%20%C5%9Fubelerinizi%20bir%20arada%20tan%C4%B1tan%20%C3%B6zel%20bir%20%C3%B6rnek%20web%20sitesi%20haz%C4%B1rlad%C4%B1m%3A%20https%3A//bayramcinar.github.io/adana-petshoplar/demos/duru-petshop/%20Hi%C3%A7bir%20ba%C4%9Flay%C4%B1c%C4%B1l%C4%B1%C4%9F%C4%B1%20yoktur%2C%20inceleyip%20be%C4%9Fenirseniz%20detaylar%C4%B1%20ve%20uygun%20fiyat%20teklifini%20payla%C5%9Fmak%20isterim.%20%C4%B0yi%20%C3%A7al%C4%B1%C5%9Fmalar%21" target="_blank">💬 WhatsApp Mesaj Gönder</a></div>
         </article>
         <article class="card">
           <div>
-            <div class="bar" style="background:linear-gradient(90deg,#ea580c,#eab308);"></div>
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=900&q=80" alt="Sunrise Pet Shop & Pet Home" loading="lazy" /></div>
             <span class="badge">🐾 3. Öncelik</span>
-            <h2>Sunrise Pet Shop / Pet Home</h2>
-            <p class="dist">📍 Çukurova & Yüreğir</p>
-            <div class="info">📞 0546 224 23 01</div>
+            <h2>Sunrise Pet Shop & Pet Home</h2>
+            <p class="dist">📍 Çukurova & Yüreğir / Adana</p>
+            <div class="info">📞 0546 224 23 01<br>📸 @sunrisepethome</div>
           </div>
-          <div class="actions"><a class="btn btn-demo" href="./demos/sunrise-pet-shop/index.html" target="_blank">🐾 Demo Siteyi Aç</a><a class="btn btn-wa" href="https://wa.me/905462242301?text=Merhaba%20Sunrise%20Pet%20Shop%20/%20Pet%20Home%21%20Adana%27daki%20yerel%20i%C5%9Fletmeler%20i%C3%A7in%20web%20sitesi%20tasarl%C4%B1yorum.%20Y%C3%BCz%C3%BCnc%C3%BCy%C4%B1l%20ve%20Y%C3%BCre%C4%9Fir%20%C5%9Fubelerinizi%20tan%C4%B1tan%20%C3%B6zel%20bir%20%C3%B6rnek%20web%20sitesi%20haz%C4%B1rlad%C4%B1m%3A%20https%3A//bayramcinar.github.io/adana-petshoplar/demos/sunrise-pet-shop/%20Hi%C3%A7bir%20ba%C4%9Flay%C4%B1c%C4%B1l%C4%B1%C4%9F%C4%B1%20yoktur%2C%20inceleyip%20be%C4%9Fenirseniz%20detaylar%C4%B1%20ve%20uygun%20fiyat%20teklifini%20payla%C5%9Fmak%20isterim.%20%C4%B0yi%20%C3%A7al%C4%B1%C5%9Fmalar%21" target="_blank">💬 WhatsApp Mesaj Gönder</a></div>
+          <div class="actions"><a class="btn btn-demo" href="./demos/sunrise-pet-shop/index.html" target="_blank">🐾 Demo Siteyi Aç</a><a class="btn btn-wa" href="https://wa.me/905462242301?text=Merhaba%20Sunrise%20Pet%20Shop%20%26%20Pet%20Home%21%20Adana%27daki%20yerel%20i%C5%9Fletmeler%20i%C3%A7in%20web%20sitesi%20tasarl%C4%B1yorum.%20Y%C3%BCz%C3%BCnc%C3%BCy%C4%B1l%20ve%20Y%C3%BCre%C4%9Fir%20%C5%9Fubelerinizi%20tan%C4%B1tan%20%C3%B6zel%20bir%20%C3%B6rnek%20web%20sitesi%20haz%C4%B1rlad%C4%B1m%3A%20https%3A//bayramcinar.github.io/adana-petshoplar/demos/sunrise-pet-shop/%20Hi%C3%A7bir%20ba%C4%9Flay%C4%B1c%C4%B1l%C4%B1%C4%9F%C4%B1%20yoktur%2C%20inceleyip%20be%C4%9Fenirseniz%20detaylar%C4%B1%20ve%20uygun%20fiyat%20teklifini%20payla%C5%9Fmak%20isterim.%20%C4%B0yi%20%C3%A7al%C4%B1%C5%9Fmalar%21" target="_blank">💬 WhatsApp Mesaj Gönder</a></div>
         </article>
         <article class="card">
           <div>
-            <div class="bar" style="background:linear-gradient(90deg,#2563eb,#facc15);"></div>
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?auto=format&fit=crop&w=900&q=80" alt="PetClub PetShop" loading="lazy" /></div>
             <span class="badge">🐾 3. Öncelik</span>
             <h2>PetClub PetShop</h2>
             <p class="dist">📍 Çukurova / Beyazevler</p>
@@ -136,27 +113,27 @@
         </article>
         <article class="card">
           <div>
-            <div class="bar" style="background:linear-gradient(90deg,#059669,#a855f7);"></div>
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=900&q=80" alt="Medusa Petshop & Kuaför" loading="lazy" /></div>
             <span class="badge">🐾 3. Öncelik</span>
             <h2>Medusa Petshop & Kuaför</h2>
             <p class="dist">📍 Çukurova / Huzurevleri</p>
-            <div class="info">📞 0542 153 98 90</div>
+            <div class="info">📞 0542 153 98 90<br>📸 @medusapetshop</div>
           </div>
           <div class="actions"><a class="btn btn-demo" href="./demos/medusa-petshop/index.html" target="_blank">🐾 Demo Siteyi Aç</a><a class="btn btn-wa" href="https://wa.me/905421539890?text=Merhaba%20Medusa%20Petshop%20%26%20Kuaf%C3%B6r%21%20Adana%27daki%20yerel%20i%C5%9Fletmeler%20i%C3%A7in%20web%20sitesi%20tasarl%C4%B1yorum.%20hem%20pet%20kuaf%C3%B6r%20randevusu%20hem%20de%20petshop%20%C3%BCr%C3%BCnleri%20sunan%20%C3%B6zel%20bir%20%C3%B6rnek%20web%20sitesi%20haz%C4%B1rlad%C4%B1m%3A%20https%3A//bayramcinar.github.io/adana-petshoplar/demos/medusa-petshop/%20Hi%C3%A7bir%20ba%C4%9Flay%C4%B1c%C4%B1l%C4%B1%C4%9F%C4%B1%20yoktur%2C%20inceleyip%20be%C4%9Fenirseniz%20detaylar%C4%B1%20ve%20uygun%20fiyat%20teklifini%20payla%C5%9Fmak%20isterim.%20%C4%B0yi%20%C3%A7al%C4%B1%C5%9Fmalar%21" target="_blank">💬 WhatsApp Mesaj Gönder</a></div>
         </article>
         <article class="card">
           <div>
-            <div class="bar" style="background:linear-gradient(90deg,#16a34a,#fb7185);"></div>
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=900&q=80" alt="Nespati Pet Kuaför & Market" loading="lazy" /></div>
             <span class="badge">🐾 3. Öncelik</span>
             <h2>Nespati Pet Kuaför & Market</h2>
-            <p class="dist">📍 Çukurova / Güzelyalı</p>
-            <div class="info">📞 0530 567 97 49</div>
+            <p class="dist">📍 Çukurova / Güzelyalı - Yurt</p>
+            <div class="info">📞 0530 567 97 49<br>📸 @nespatipet</div>
           </div>
           <div class="actions"><a class="btn btn-demo" href="./demos/nespati-pet/index.html" target="_blank">🐾 Demo Siteyi Aç</a><a class="btn btn-wa" href="https://wa.me/905305679749?text=Merhaba%20Nespati%20Pet%20Kuaf%C3%B6r%20%26%20Market%21%20Adana%27daki%20yerel%20i%C5%9Fletmeler%20i%C3%A7in%20web%20sitesi%20tasarl%C4%B1yorum.%20Anadolu%20Lisesi%20Cad.%20ma%C4%9Fazan%C4%B1z%20i%C3%A7in%20sevimli%20ve%20h%C4%B1zl%C4%B1%20%C3%B6zel%20bir%20%C3%B6rnek%20web%20sitesi%20haz%C4%B1rlad%C4%B1m%3A%20https%3A//bayramcinar.github.io/adana-petshoplar/demos/nespati-pet/%20Hi%C3%A7bir%20ba%C4%9Flay%C4%B1c%C4%B1l%C4%B1%C4%9F%C4%B1%20yoktur%2C%20inceleyip%20be%C4%9Fenirseniz%20detaylar%C4%B1%20ve%20uygun%20fiyat%20teklifini%20payla%C5%9Fmak%20isterim.%20%C4%B0yi%20%C3%A7al%C4%B1%C5%9Fmalar%21" target="_blank">💬 WhatsApp Mesaj Gönder</a></div>
         </article>
         <article class="card">
           <div>
-            <div class="bar" style="background:linear-gradient(90deg,#c2410c,#d97706);"></div>
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=900&q=80" alt="Truva Pet Market & Kuaför" loading="lazy" /></div>
             <span class="badge">🐾 3. Öncelik</span>
             <h2>Truva Pet Market & Kuaför</h2>
             <p class="dist">📍 Çukurova / Güzelyalı</p>
@@ -166,17 +143,17 @@
         </article>
         <article class="card">
           <div>
-            <div class="bar" style="background:linear-gradient(90deg,#db2777,#10b981);"></div>
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=900&q=80" alt="Eva Pet Market" loading="lazy" /></div>
             <span class="badge">🐾 3. Öncelik</span>
             <h2>Eva Pet Market</h2>
             <p class="dist">📍 Seyhan / Yeşilyurt</p>
-            <div class="info">📞 0552 344 93 94</div>
+            <div class="info">📞 0552 344 93 94<br>📸 @evapetmarket</div>
           </div>
           <div class="actions"><a class="btn btn-demo" href="./demos/eva-pet-market/index.html" target="_blank">🐾 Demo Siteyi Aç</a><a class="btn btn-wa" href="https://wa.me/905523449394?text=Merhaba%20Eva%20Pet%20Market%21%20Adana%27daki%20yerel%20i%C5%9Fletmeler%20i%C3%A7in%20web%20sitesi%20tasarl%C4%B1yorum.%20Ye%C5%9Filyurt%27taki%20mahalle%20pet%20marketiniz%20i%C3%A7in%20%C3%B6zel%20bir%20%C3%B6rnek%20web%20sitesi%20haz%C4%B1rlad%C4%B1m%3A%20https%3A//bayramcinar.github.io/adana-petshoplar/demos/eva-pet-market/%20Hi%C3%A7bir%20ba%C4%9Flay%C4%B1c%C4%B1l%C4%B1%C4%9F%C4%B1%20yoktur%2C%20inceleyip%20be%C4%9Fenirseniz%20detaylar%C4%B1%20ve%20uygun%20fiyat%20teklifini%20payla%C5%9Fmak%20isterim.%20%C4%B0yi%20%C3%A7al%C4%B1%C5%9Fmalar%21" target="_blank">💬 WhatsApp Mesaj Gönder</a></div>
         </article>
         <article class="card">
           <div>
-            <div class="bar" style="background:linear-gradient(90deg,#0284c7,#f59e0b);"></div>
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=900&q=80" alt="Ada Petshop" loading="lazy" /></div>
             <span class="badge">🐾 3. Öncelik</span>
             <h2>Ada Petshop</h2>
             <p class="dist">📍 Seyhan / Gazipaşa</p>
@@ -186,27 +163,27 @@
         </article>
         <article class="card">
           <div>
-            <div class="bar" style="background:linear-gradient(90deg,#b45309,#15803d);"></div>
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=900&q=80" alt="Bize Bırak Pet Otel & Shop" loading="lazy" /></div>
             <span class="badge">🐾 3. Öncelik</span>
             <h2>Bize Bırak Pet Otel & Shop</h2>
-            <p class="dist">📍 Sarıçam</p>
+            <p class="dist">📍 Sarıçam / Gültepe</p>
             <div class="info">📞 0532 113 30 38</div>
           </div>
           <div class="actions"><a class="btn btn-demo" href="./demos/bize-birak-pet-otel/index.html" target="_blank">🐾 Demo Siteyi Aç</a><a class="btn btn-wa" href="https://wa.me/905321133038?text=Merhaba%20Bize%20B%C4%B1rak%20Pet%20Otel%20%26%20Shop%21%20Adana%27daki%20yerel%20i%C5%9Fletmeler%20i%C3%A7in%20web%20sitesi%20tasarl%C4%B1yorum.%20kedi%20oteli%20ve%20pet%20pansiyon%20rezervasyonlar%C4%B1n%C4%B1%20kolayla%C5%9Ft%C4%B1ran%20%C3%B6zel%20bir%20%C3%B6rnek%20web%20sitesi%20haz%C4%B1rlad%C4%B1m%3A%20https%3A//bayramcinar.github.io/adana-petshoplar/demos/bize-birak-pet-otel/%20Hi%C3%A7bir%20ba%C4%9Flay%C4%B1c%C4%B1l%C4%B1%C4%9F%C4%B1%20yoktur%2C%20inceleyip%20be%C4%9Fenirseniz%20detaylar%C4%B1%20ve%20uygun%20fiyat%20teklifini%20payla%C5%9Fmak%20isterim.%20%C4%B0yi%20%C3%A7al%C4%B1%C5%9Fmalar%21" target="_blank">💬 WhatsApp Mesaj Gönder</a></div>
         </article>
         <article class="card">
           <div>
-            <div class="bar" style="background:linear-gradient(90deg,#15803d,#f97316);"></div>
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=900&q=80" alt="Sarıçam Petshop & Kuaför" loading="lazy" /></div>
             <span class="badge">🐾 3. Öncelik</span>
-            <h2>Sarıçam Petshop</h2>
+            <h2>Sarıçam Petshop & Kuaför</h2>
             <p class="dist">📍 Sarıçam / Şahintepe</p>
             <div class="info">📞 0545 136 08 00</div>
           </div>
-          <div class="actions"><a class="btn btn-demo" href="./demos/saricam-petshop/index.html" target="_blank">🐾 Demo Siteyi Aç</a><a class="btn btn-wa" href="https://wa.me/905451360800?text=Merhaba%20Sar%C4%B1%C3%A7am%20Petshop%21%20Adana%27daki%20yerel%20i%C5%9Fletmeler%20i%C3%A7in%20web%20sitesi%20tasarl%C4%B1yorum.%20Kozan%20Caddesi%27ndeki%20ma%C4%9Fazan%C4%B1z%20i%C3%A7in%20%C3%B6zel%20bir%20%C3%B6rnek%20web%20sitesi%20haz%C4%B1rlad%C4%B1m%3A%20https%3A//bayramcinar.github.io/adana-petshoplar/demos/saricam-petshop/%20Hi%C3%A7bir%20ba%C4%9Flay%C4%B1c%C4%B1l%C4%B1%C4%9F%C4%B1%20yoktur%2C%20inceleyip%20be%C4%9Fenirseniz%20detaylar%C4%B1%20ve%20uygun%20fiyat%20teklifini%20payla%C5%9Fmak%20isterim.%20%C4%B0yi%20%C3%A7al%C4%B1%C5%9Fmalar%21" target="_blank">💬 WhatsApp Mesaj Gönder</a></div>
+          <div class="actions"><a class="btn btn-demo" href="./demos/saricam-petshop/index.html" target="_blank">🐾 Demo Siteyi Aç</a><a class="btn btn-wa" href="https://wa.me/905451360800?text=Merhaba%20Sar%C4%B1%C3%A7am%20Petshop%20%26%20Kuaf%C3%B6r%21%20Adana%27daki%20yerel%20i%C5%9Fletmeler%20i%C3%A7in%20web%20sitesi%20tasarl%C4%B1yorum.%20Kozan%20Caddesi%27ndeki%20ma%C4%9Fazan%C4%B1z%20i%C3%A7in%20%C3%B6zel%20bir%20%C3%B6rnek%20web%20sitesi%20haz%C4%B1rlad%C4%B1m%3A%20https%3A//bayramcinar.github.io/adana-petshoplar/demos/saricam-petshop/%20Hi%C3%A7bir%20ba%C4%9Flay%C4%B1c%C4%B1l%C4%B1%C4%9F%C4%B1%20yoktur%2C%20inceleyip%20be%C4%9Fenirseniz%20detaylar%C4%B1%20ve%20uygun%20fiyat%20teklifini%20payla%C5%9Fmak%20isterim.%20%C4%B0yi%20%C3%A7al%C4%B1%C5%9Fmalar%21" target="_blank">💬 WhatsApp Mesaj Gönder</a></div>
         </article>
         <article class="card">
           <div>
-            <div class="bar" style="background:linear-gradient(90deg,#7e22ce,#eab308);"></div>
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=900&q=80" alt="Kral Petshop" loading="lazy" /></div>
             <span class="badge">🐾 3. Öncelik</span>
             <h2>Kral Petshop</h2>
             <p class="dist">📍 Sarıçam / Gültepe</p>
@@ -216,15 +193,14 @@
         </article>
         <article class="card">
           <div>
-            <div class="bar" style="background:linear-gradient(90deg,#0369a1,#f43f5e);"></div>
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?auto=format&fit=crop&w=900&q=80" alt="Aksu Petshop" loading="lazy" /></div>
             <span class="badge">🐾 3. Öncelik</span>
             <h2>Aksu Petshop</h2>
             <p class="dist">📍 Yüreğir / Dervişler</p>
             <div class="info">📞 0505 656 56 14</div>
           </div>
           <div class="actions"><a class="btn btn-demo" href="./demos/aksu-petshop/index.html" target="_blank">🐾 Demo Siteyi Aç</a><a class="btn btn-wa" href="https://wa.me/905056565614?text=Merhaba%20Aksu%20Petshop%21%20Adana%27daki%20yerel%20i%C5%9Fletmeler%20i%C3%A7in%20web%20sitesi%20tasarl%C4%B1yorum.%20Y%C3%BCre%C4%9Fir%27deki%20ma%C4%9Fazan%C4%B1z%20i%C3%A7in%20samimi%20ve%20mobil%20uyumlu%20%C3%B6zel%20bir%20%C3%B6rnek%20web%20sitesi%20haz%C4%B1rlad%C4%B1m%3A%20https%3A//bayramcinar.github.io/adana-petshoplar/demos/aksu-petshop/%20Hi%C3%A7bir%20ba%C4%9Flay%C4%B1c%C4%B1l%C4%B1%C4%9F%C4%B1%20yoktur%2C%20inceleyip%20be%C4%9Fenirseniz%20detaylar%C4%B1%20ve%20uygun%20fiyat%20teklifini%20payla%C5%9Fmak%20isterim.%20%C4%B0yi%20%C3%A7al%C4%B1%C5%9Fmalar%21" target="_blank">💬 WhatsApp Mesaj Gönder</a></div>
-        </article>
-    </div>
+        </article></div>
   </div>
 </body>
 </html>

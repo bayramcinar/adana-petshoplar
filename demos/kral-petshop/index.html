@@ -13,7 +13,6 @@
       --primary-dark: #3b0764;
       --accent: #eab308;
       --bg: #faf5ff;
-      --card: #ffffff;
       --soft: #f3e8ff;
       --ink: #1f2937;
       --muted: #52606d;
@@ -26,7 +25,7 @@
       color: var(--ink);
       line-height: 1.65;
     }
-    h1, h2, h3, .brand-title { font-family: 'Baloo 2', cursive, sans-serif; }
+    h1, h2, h3, h4, .brand-title { font-family: 'Baloo 2', cursive, sans-serif; }
     a { text-decoration: none; color: inherit; }
 
     .demo-bar {
@@ -38,100 +37,201 @@
     }
     .demo-bar strong { color: #fde68a; }
 
+    .topbar {
+      background: #fff;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      font-size: 0.82rem;
+      color: var(--muted);
+      padding: 7px 20px;
+      display: flex;
+      justify-content: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+    .topbar strong { color: var(--primary-dark); }
+
     header {
-      position: sticky; top: 0; z-index: 40;
-      background: rgba(255,255,255,0.92);
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255,255,255,0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(0,0,0,0.06);
     }
     .nav {
-      max-width: 1140px; margin: 0 auto; padding: 14px 20px;
+      max-width: 1160px; margin: 0 auto; padding: 13px 20px;
       display: flex; align-items: center; justify-content: space-between; gap: 14px;
     }
     .brand { display: flex; align-items: center; gap: 12px; }
-    .brand-title { font-size: 1.4rem; font-weight: 700; color: var(--primary-dark); line-height: 1.05; }
+    .brand-title { font-size: 1.38rem; font-weight: 700; color: var(--primary-dark); line-height: 1.05; }
     .brand small { display: block; font-size: 0.75rem; color: var(--muted); font-weight: 600; }
-    nav { display: flex; gap: 22px; font-weight: 700; font-size: 0.94rem; }
+    nav { display: flex; gap: 22px; font-weight: 700; font-size: 0.93rem; }
     nav a:hover { color: var(--primary); }
 
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 12px 22px; border-radius: 999px; font-weight: 700; font-size: 0.93rem;
+      padding: 12px 22px; border-radius: 999px; font-weight: 700; font-size: 0.92rem;
       border: none; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
     }
-    .btn-primary {
-      background: var(--primary); color: #fff;
-      box-shadow: 0 10px 24px rgba(0,0,0,0.14);
-    }
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 10px 24px rgba(0,0,0,0.14); }
     .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
-    .btn-accent { background: var(--accent); color: #fff; }
-    .btn-accent:hover { opacity: 0.92; transform: translateY(-2px); }
     .btn-soft { background: var(--soft); color: var(--primary-dark); }
+    .btn-soft:hover { filter: brightness(0.96); }
 
+    /* Hero */
     .hero {
-      max-width: 1140px; margin: 0 auto; padding: 58px 20px;
-      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center;
+      max-width: 1160px; margin: 0 auto; padding: 54px 20px 60px;
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 44px; align-items: center;
     }
     .pill {
       display: inline-flex; align-items: center; gap: 8px;
       background: #fff; border: 2px solid var(--soft); color: var(--primary-dark);
       padding: 7px 15px; border-radius: 999px; font-weight: 700; font-size: 0.84rem;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
-    .hero h1 { font-size: clamp(2.1rem, 4.2vw, 3.35rem); line-height: 1.12; color: var(--primary-dark); margin-bottom: 16px; }
+    .hero h1 { font-size: clamp(2.1rem, 4.1vw, 3.3rem); line-height: 1.12; color: var(--primary-dark); margin-bottom: 16px; }
     .hero h1 span { color: var(--primary); }
-    .hero p { color: var(--muted); font-size: 1.05rem; margin-bottom: 26px; max-width: 550px; }
-    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero p { color: var(--muted); font-size: 1.04rem; margin-bottom: 24px; max-width: 560px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
 
-    .quick-card {
-      background: #fff; border-radius: 28px; padding: 28px;
-      box-shadow: 0 20px 44px rgba(0,0,0,0.07);
-      border: 2px solid var(--soft);
+    .hero-photo-wrap {
+      position: relative;
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow: 0 24px 50px rgba(0,0,0,0.12);
+      border: 6px solid #fff;
+      background: var(--soft);
+      aspect-ratio: 4 / 3;
     }
-    .quick-card h3 { font-size: 1.45rem; color: var(--primary-dark); margin-bottom: 6px; }
-    .quick-card .sub { font-size: 0.9rem; color: var(--muted); margin-bottom: 18px; }
-    .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 0.84rem; font-weight: 700; margin-bottom: 5px; color: var(--primary-dark); }
-    .field input, .field select {
-      width: 100%; padding: 11px 14px; border-radius: 14px;
-      border: 1.5px solid #e2e8f0; font-family: inherit; font-size: 0.94rem;
+    .hero-photo-wrap img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .hero-float {
+      position: absolute; bottom: 16px; left: 16px; right: 16px;
+      background: rgba(255,255,255,0.94); backdrop-filter: blur(8px);
+      padding: 12px 16px; border-radius: 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-size: 0.86rem; font-weight: 700; color: var(--primary-dark);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.1);
     }
 
-    section { padding: 62px 20px; }
-    .container { max-width: 1140px; margin: 0 auto; }
-    .sec-head { text-align: center; max-width: 640px; margin: 0 auto 36px; }
+    /* Brand Ribbon */
+    .ribbon {
+      background: #fff;
+      border-top: 1px solid rgba(0,0,0,0.05);
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+      padding: 18px 20px;
+    }
+    .ribbon-inner {
+      max-width: 1160px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap;
+    }
+    .brand-chip {
+      background: var(--bg); border: 1.5px solid var(--soft);
+      color: var(--primary-dark); padding: 7px 16px; border-radius: 999px;
+      font-weight: 700; font-size: 0.85rem;
+    }
+
+    /* Sections */
+    section { padding: 64px 20px; }
+    .container { max-width: 1160px; margin: 0 auto; }
+    .sec-head { text-align: center; max-width: 660px; margin: 0 auto 36px; }
     .sec-head small { color: var(--primary); font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; }
-    .sec-head h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); color: var(--primary-dark); margin: 6px 0 8px; }
+    .sec-head h2 { font-size: clamp(1.8rem, 3vw, 2.45rem); color: var(--primary-dark); margin: 6px 0 8px; }
     .sec-head p { color: var(--muted); }
 
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    /* Filterable Catalog */
+    .tabs { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 26px; }
+    .tab {
+      padding: 9px 18px; border-radius: 999px; border: 2px solid var(--soft);
+      background: #fff; color: var(--primary-dark); font-weight: 700; font-size: 0.88rem; cursor: pointer;
+    }
+    .tab.active, .tab:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
     .card {
-      background: var(--card); border-radius: 24px; padding: 26px;
-      border: 2px solid var(--soft); transition: transform 0.2s;
+      background: #fff; border-radius: 24px; padding: 24px;
+      border: 2px solid var(--soft); display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 0.2s;
     }
     .card:hover { transform: translateY(-4px); }
     .card-ico {
-      width: 54px; height: 54px; border-radius: 18px; background: var(--soft);
-      display: grid; place-items: center; font-size: 1.65rem; margin-bottom: 14px;
+      width: 52px; height: 52px; border-radius: 16px; background: var(--soft);
+      display: grid; place-items: center; font-size: 1.55rem; margin-bottom: 14px;
     }
-    .card h3 { font-size: 1.25rem; color: var(--primary-dark); margin-bottom: 8px; }
-    .card p { font-size: 0.93rem; color: var(--muted); }
+    .card h3 { font-size: 1.22rem; color: var(--primary-dark); margin-bottom: 8px; }
+    .card p { font-size: 0.92rem; color: var(--muted); margin-bottom: 16px; }
+    .card-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-weight: 700; font-size: 0.86rem; color: var(--primary);
+    }
 
-    .contact-wrap {
-      background: #fff; border-radius: 28px; padding: 32px;
-      border: 2px solid var(--soft);
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 22px;
+    /* Gallery */
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
+    .gal-item {
+      position: relative; border-radius: 22px; overflow: hidden;
+      aspect-ratio: 4/3; border: 4px solid #fff; box-shadow: 0 12px 26px rgba(0,0,0,0.07);
     }
-    .contact-wrap h4 { font-family: 'Baloo 2', sans-serif; color: var(--primary-dark); font-size: 1.15rem; margin-bottom: 6px; }
-    .contact-wrap p { color: var(--muted); font-size: 0.93rem; }
+    .gal-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; display: block; }
+    .gal-item:hover img { transform: scale(1.05); }
+    .gal-cap {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,0.72));
+      color: #fff; padding: 18px 14px 12px; font-weight: 700; font-size: 0.9rem;
+    }
+    .ig-banner {
+      margin-top: 26px; background: #fff; border: 2px solid var(--soft); border-radius: 22px;
+      padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+
+    /* Reviews */
+    .rev-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .rev-card {
+      background: #fff; border-radius: 22px; padding: 24px; border: 2px solid var(--soft);
+    }
+    .stars { color: #f59e0b; font-size: 1rem; margin-bottom: 10px; }
+    .rev-card p { font-size: 0.93rem; color: var(--ink); margin-bottom: 14px; }
+    .rev-author { font-size: 0.84rem; color: var(--muted); font-weight: 700; }
+
+    /* FAQ */
+    .faq-list { max-width: 780px; margin: 0 auto; display: grid; gap: 12px; }
+    details {
+      background: #fff; border: 2px solid var(--soft); border-radius: 18px; padding: 16px 20px;
+    }
+    summary { font-weight: 700; cursor: pointer; color: var(--primary-dark); }
+    details p { margin-top: 10px; color: var(--muted); font-size: 0.93rem; }
+
+    /* Contact + Map + Form */
+    .contact-split {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: stretch;
+    }
+    .panel {
+      background: #fff; border-radius: 26px; padding: 28px; border: 2px solid var(--soft);
+    }
+    .panel h3 { font-size: 1.45rem; color: var(--primary-dark); margin-bottom: 8px; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.84rem; font-weight: 700; margin-bottom: 5px; color: var(--primary-dark); }
+    .field input, .field select {
+      width: 100%; padding: 11px 14px; border-radius: 14px; border: 1.5px solid #e2e8f0; font-family: inherit;
+    }
+    .map-frame {
+      width: 100%; height: 240px; border: 0; border-radius: 18px; margin-top: 14px;
+    }
+
+    /* Floating WA */
+    .wa-fab {
+      position: fixed; right: 20px; bottom: 20px; z-index: 60;
+      background: #16a34a; color: #fff; padding: 13px 18px; border-radius: 999px;
+      font-weight: 700; font-size: 0.9rem; box-shadow: 0 14px 30px rgba(22, 163, 74, 0.35);
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .wa-fab:hover { background: #15803d; transform: translateY(-2px); }
 
     footer {
       background: var(--primary-dark); color: #f8fafc; text-align: center;
-      padding: 28px 20px; font-size: 0.9rem; margin-top: 20px;
+      padding: 30px 20px; font-size: 0.9rem;
     }
 
     @media (max-width: 860px) {
-      .hero { grid-template-columns: 1fr; }
+      .hero, .contact-split { grid-template-columns: 1fr; }
       nav { display: none; }
     }
   </style>
@@ -140,15 +240,16 @@
   <div class="demo-bar">
     🐾 Bu sayfa <strong>Kral Petshop (Sarıçam / Gültepe)</strong> için özel olarak hazırlanmış örnek web sitesi tasarımıdır.
   </div>
+  <div class="topbar">
+    <span>📍 <strong>Sarıçam / Gültepe</strong></span>
+    <span>🕒 Her Gün: 09:30 – 21:00</span>
+    <span>📞 <strong>0551 042 81 43</strong></span>
+  </div>
 
   <header>
     <div class="nav">
       <a href="#" class="brand">
-        <svg width="46" height="46" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect width="64" height="64" rx="20" fill="#7e22ce"/>
-          <path d="M16 42L14 23L25 30L32 17L39 30L50 23L48 42H16Z" fill="#facc15"/>
-          <rect x="16" y="44" width="32" height="5" rx="2.5" fill="#f3e8ff"/>
-        </svg>
+        <svg width="46" height="46" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="20" fill="#7e22ce"/><path d="M16 42L14 23L25 30L32 17L39 30L50 23L48 42H16Z" fill="#facc15"/><rect x="16" y="44" width="32" height="5" rx="2.5" fill="#f3e8ff"/></svg>
         <div>
           <div class="brand-title">Kral Petshop</div>
           <small>Patilerin Kralına Yakışan Kalite • Sarıçam</small>
@@ -156,7 +257,9 @@
       </a>
       <nav>
         <a href="#urunler">Ürün &amp; Hizmetler</a>
-        <a href="#iletisim">İletişim &amp; Konum</a>
+        <a href="#galeri">Galeri</a>
+        <a href="#yorumlar">Yorumlar</a>
+        <a href="#iletisim">İletişim &amp; Harita</a>
       </nav>
       <a class="btn btn-primary" href="https://wa.me/905510428143?text=Merhaba%20Kral%20Petshop%2C%20bilgi%20almak%20istiyorum." target="_blank">💬 WhatsApp</a>
     </div>
@@ -169,93 +272,141 @@
         <h1>Patili Dostlarınıza <span>Kraliyet</span> Konforunda Ürünler!</h1>
         <p>Kanuni Sultan Süleyman Bulvarı'ndaki Kral Petshop'ta kediniz ve köpeğiniz için birinci sınıf mamalar, şık aksesuarlar ve taze ödül ürünleri sizleri bekliyor.</p>
         <div class="cta-row">
-          <a href="#urunler" class="btn btn-primary">🐾 Ürünleri İncele</a>
-          <a href="tel:+905510428143" class="btn btn-soft">📞 0551 042 81 43</a>
+          <a href="#iletisim" class="btn btn-primary">💬 WhatsApp'tan Ulaş</a>
+          <a href="#urunler" class="btn btn-soft">Ürün &amp; Hizmetleri Gör</a>
         </div>
       </div>
 
-      <div class="quick-card">
-        <h3>Hızlı WhatsApp Sipariş & Bilgi</h3>
-        <p class="sub">Bilgileri girin, mesajınız tek tıkla WhatsApp'ta açılsın.</p>
-        <form id="quickForm">
-          <div class="field">
-            <label for="cname">Adınız Soyadınız</label>
-            <input id="cname" type="text" placeholder="Örn: Ayşe Demir" required />
-          </div>
-          <div class="field">
-            <label for="ctopic">Konu / Talep</label>
-            <select id="ctopic">
-              <option>Mama Siparişi</option>
-<option>Stok & Fiyat Sor</option>
-<option>Yatak & Aksesuar Bilgi</option>
-<option>WhatsApp Hızlı Destek</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="cnote">Kısa Notunuz</label>
-            <input id="cnote" type="text" placeholder="Örn: Yavru kedi maması veya randevu bilgisi..." required />
-          </div>
-          <button type="submit" class="btn btn-primary" style="width:100%;">💬 WhatsApp ile Gönder</button>
-        </form>
+      <div class="hero-photo-wrap">
+        <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=900&q=80" alt="Kral Petshop - Sarıçam / Gültepe" loading="eager" />
+        <div class="hero-float">
+          <span>🐾 Kanuni Sultan Süleyman Blv. • Gültepe</span>
+          <a href="tel:+905510428143" style="color:var(--primary);">0551 042 81 43</a>
+        </div>
       </div>
     </section>
+
+    <div class="ribbon">
+      <div class="ribbon-inner">
+        <span class="brand-chip">✨ Royal Canin</span><span class="brand-chip">✨ Pro Plan</span><span class="brand-chip">✨ N&D</span><span class="brand-chip">✨ Brit Care</span><span class="brand-chip">✨ Reflex</span><span class="brand-chip">✨ Acana</span>
+      </div>
+    </div>
 
     <section id="urunler">
       <div class="container">
         <div class="sec-head">
-          <small>Patili Dostlar İçin</small>
-          <h2>Öne Çıkan Ürün ve Hizmetlerimiz</h2>
-          <p>Dostunuzun mutluluğu ve sağlığı için özenle seçilmiş ürünler mağazamızda.</p>
+          <small>Özenle Seçilmiş</small>
+          <h2>Ürün ve Hizmetlerimiz</h2>
+          <p>Kategoriye göre inceleyin, tek tıkla anlık stok, fiyat veya randevu bilgisi alın.</p>
         </div>
-        <div class="grid-4">
-          <div class="card">
-            <div class="card-ico">👑</div>
-            <h3>Premium Kedi & Köpek Mamaları</h3>
-            <p>Tüy ve sindirim sağlığını destekleyen seçkin kuru ve yaş mamalar.</p>
-          </div>
-<div class="card">
-            <div class="card-ico">🛏️</div>
-            <h3>Konforlu Yatak & Yuvalar</h3>
-            <p>Yıkanabilir, yumuşak kedi-köpek yatakları ve tırmalama kuleleri.</p>
-          </div>
-<div class="card">
-            <div class="card-ico">🎀</div>
-            <h3>Özel Tasmalar & Oyuncaklar</h3>
-            <p>Şık tasmalar, dayanıklı kayışlar ve eğlenceli oyun setleri.</p>
-          </div>
-<div class="card">
-            <div class="card-ico">🦜</div>
-            <h3>Kuş & Balık Bakım Ürünleri</h3>
-            <p>Taze yemler, vitaminler, kafes ekipmanları ve akvaryum malzemeleri.</p>
-          </div>
+        <div class="tabs">
+          <button class="tab active" data-cat="all">Tümü</button>
+          <button class="tab" data-cat="kedi">🐱 Kedi</button>
+          <button class="tab" data-cat="kopek">🐶 Köpek</button>
+          <button class="tab" data-cat="kuafor">✂️ Kuaför / Otel</button>
+          <button class="tab" data-cat="kus">🦜 Kuş &amp; Akvaryum</button>
+        </div>
+        <div class="grid-cards" id="catalog">
+          <article class="card" data-cat="kedi"><div><div class="card-ico">👑</div><h3>Premium Kedi & Köpek Mamaları</h3><p>Tüy ve sindirim sağlığını destekleyen seçkin kuru ve yaş mamalar.</p></div><a class="card-link" href="https://wa.me/905510428143?text=Merhaba%20Kral%20Petshop%2C%20Premium%20Kedi%20%26%20K%C3%B6pek%20Mamalar%C4%B1%20hakk%C4%B1nda%20bilgi%20alabilir%20miyim%3F" target="_blank">💬 WhatsApp'tan Sor →</a></article>
+<article class="card" data-cat="kopek"><div><div class="card-ico">🛏️</div><h3>Konforlu Yatak & Yuvalar</h3><p>Yıkanabilir, yumuşak kedi-köpek yatakları ve tırmalama kuleleri.</p></div><a class="card-link" href="https://wa.me/905510428143?text=Merhaba%20Kral%20Petshop%2C%20Konforlu%20Yatak%20%26%20Yuvalar%20hakk%C4%B1nda%20bilgi%20alabilir%20miyim%3F" target="_blank">💬 WhatsApp'tan Sor →</a></article>
+<article class="card" data-cat="kopek"><div><div class="card-ico">🎀</div><h3>Özel Tasmalar & Oyuncaklar</h3><p>Şık tasmalar, dayanıklı kayışlar ve eğlenceli oyun setleri.</p></div><a class="card-link" href="https://wa.me/905510428143?text=Merhaba%20Kral%20Petshop%2C%20%C3%96zel%20Tasmalar%20%26%20Oyuncaklar%20hakk%C4%B1nda%20bilgi%20alabilir%20miyim%3F" target="_blank">💬 WhatsApp'tan Sor →</a></article>
+<article class="card" data-cat="kus"><div><div class="card-ico">🦜</div><h3>Kuş & Balık Bakım Ürünleri</h3><p>Taze yemler, vitaminler, kafes ekipmanları ve akvaryum malzemeleri.</p></div><a class="card-link" href="https://wa.me/905510428143?text=Merhaba%20Kral%20Petshop%2C%20Ku%C5%9F%20%26%20Bal%C4%B1k%20Bak%C4%B1m%20%C3%9Cr%C3%BCnleri%20hakk%C4%B1nda%20bilgi%20alabilir%20miyim%3F" target="_blank">💬 WhatsApp'tan Sor →</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="galeri" style="background:#fff; border-top:1px solid rgba(0,0,0,0.05); border-bottom:1px solid rgba(0,0,0,0.05);">
+      <div class="container">
+        <div class="sec-head">
+          <small>Görsel Vitrin</small>
+          <h2>Mutlu Patiler &amp; Hizmetlerimizden Kareler</h2>
+          <p>Kendi mağaza ve müşteri fotoğraflarınız yayına alma aşamasında bu alana birebir yerleştirilecektir.</p>
+        </div>
+        <div class="gallery-grid">
+          <div class="gal-item"><img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=900&q=80" alt="Konforlu Yataklar" loading="lazy" /><div class="gal-cap">Konforlu Yataklar</div></div><div class="gal-item"><img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=900&q=80" alt="Premium Mamalar" loading="lazy" /><div class="gal-cap">Premium Mamalar</div></div><div class="gal-item"><img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=900&q=80" alt="Özel Aksesuarlar" loading="lazy" /><div class="gal-cap">Özel Aksesuarlar</div></div><div class="gal-item"><img src="https://images.unsplash.com/photo-1552728089-57bdde30beb3?auto=format&fit=crop&w=900&q=80" alt="Kuş & Akvaryum" loading="lazy" /><div class="gal-cap">Kuş & Akvaryum</div></div>
+        </div>
+        
+      </div>
+    </section>
+
+    <section id="yorumlar">
+      <div class="container">
+        <div class="sec-head">
+          <small>Müşteri Memnuniyeti</small>
+          <h2>Adana'dan Mutlu Pati Sahipleri</h2>
+        </div>
+        <div class="rev-grid">
+          <div class="rev-card"><div class="stars">★★★★★</div><p>"Kedi yatağı ve tırmalama kulesi aldık, kalitesi şahane. Çok ilgili bir mağaza."</p><div class="rev-author">— Cansu Y. • Gültepe</div></div><div class="rev-card"><div class="stars">★★★★★</div><p>"Bulvar üzerinde olduğu için ulaşımı çok kolay, ürün çeşitliliği çok iyi."</p><div class="rev-author">— İbrahim K. • Sarıçam</div></div><div class="rev-card"><div class="stars">★★★★★</div><p>"Kedimizin sevdiği tüm yaş mama çeşitlerini burada bulabiliyoruz."</p><div class="rev-author">— Esra M. • Gültepe</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top:0;">
+      <div class="container">
+        <div class="sec-head">
+          <small>Merak Edilenler</small>
+          <h2>Sıkça Sorulan Sorular</h2>
+        </div>
+        <div class="faq-list">
+          <details open><summary>Mağazanız akşam kaça kadar açık?</summary><p>Haftanın her günü 21:00'e kadar açığız.</p></details><details ><summary>WhatsApp üzerinden ürün fotoğrafı ve fiyat alabilir miyim?</summary><p>Evet, 0551 042 81 43 hattımıza yazmanız yeterli, hemen dönüş yapıyoruz.</p></details>
         </div>
       </div>
     </section>
 
     <section id="iletisim" style="padding-top:10px;">
-      <div class="container contact-wrap">
-        <div>
-          <h4>📍 Adresimiz</h4>
-          <p>Gültepe Mah. Kanuni Sultan Süleyman Blv. No:63/B-H, Sarıçam / Adana</p>
+      <div class="container contact-split">
+        <div class="panel">
+          <h3>💬 Hızlı WhatsApp Sipariş & Randevu</h3>
+          <p style="color:var(--muted);font-size:0.92rem;margin-bottom:16px;">Bilgileri girin, mesajınız tek tıkla WhatsApp'ta hazır açılsın.</p>
+          <form id="quickForm">
+            <div class="field">
+              <label for="cname">Adınız Soyadınız</label>
+              <input id="cname" type="text" placeholder="Örn: Ayşe Demir" required />
+            </div>
+            <div class="field">
+              <label for="ctopic">Konu / Hizmet</label>
+              <select id="ctopic"><option>Mama Siparişi</option><option>Stok & Fiyat Sor</option><option>Yatak & Aksesuar Bilgi</option><option>WhatsApp Hızlı Destek</option></select>
+            </div>
+            <div class="field">
+              <label for="cnote">Kısa Notunuz</label>
+              <input id="cnote" type="text" placeholder="Örn: Kısır kedi maması veya uygun randevu saati..." required />
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">💬 WhatsApp ile Gönder</button>
+          </form>
+        </div>
+
+        <div class="panel">
+          <h3>📍 İletişim &amp; Konum</h3>
+          <p style="color:var(--muted);font-size:0.93rem;margin-bottom:8px;"><strong>Adres:</strong> Gültepe Mah. Kanuni Sultan Süleyman Blv. No:63/B-H, Sarıçam / Adana</p>
           
-        </div>
-        <div>
-          <h4>📞 Telefon</h4>
-          <p><a href="tel:+905510428143"><strong>0551 042 81 43</strong></a></p>
-        </div>
-        <div>
-          <h4>🐾 Ziyaret &amp; Bilgi</h4>
-          <p>Güncel stok, mama çeşitleri ve fiyat bilgisi için bizi arayabilir veya mesaj gönderebilirsiniz.</p>
+          <p style="color:var(--muted);font-size:0.93rem;margin-bottom:6px;"><strong>Telefon:</strong> <a href="tel:+905510428143" style="color:var(--primary);font-weight:700;">0551 042 81 43</a></p>
+          
+          <iframe class="map-frame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=G%C3%BCltepe%20Kanuni%20Sultan%20S%C3%BCleyman%20Bulvar%C4%B1%20Sar%C4%B1%C3%A7am%20Adana&t=&z=15&ie=UTF8&iwloc=&output=embed" title="Kral Petshop Konum Haritası"></iframe>
         </div>
       </div>
     </section>
   </main>
 
+  <a class="wa-fab" href="https://wa.me/905510428143?text=Merhaba%20Kral%20Petshop%2C%20bilgi%20almak%20istiyorum." target="_blank">💬 WhatsApp</a>
+
   <footer>
-    <strong>Kral Petshop</strong> — Sarıçam / Gültepe © 2026
+    <strong>Kral Petshop</strong> — Sarıçam / Gültepe • Tüm Hakları Saklıdır © 2026
   </footer>
 
   <script>
+    const tabs = document.querySelectorAll('.tab');
+    const cards = document.querySelectorAll('#catalog .card');
+    tabs.forEach(t => {
+      t.addEventListener('click', () => {
+        tabs.forEach(x => x.classList.remove('active'));
+        t.classList.add('active');
+        const c = t.dataset.cat;
+        cards.forEach(card => {
+          card.style.display = (c === 'all' || card.dataset.cat === c) ? 'flex' : 'none';
+        });
+      });
+    });
+
     document.getElementById('quickForm').addEventListener('submit', function(e) {
       e.preventDefault();
       const name = document.getElementById('cname').value.trim();
